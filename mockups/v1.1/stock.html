@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock levels · Samran One mockup</title>
+  <meta name="description" content="Samran One stock levels: what each product has in stock at the active branch, with low and out of stock flags.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+</head>
+<body data-shell="app" data-nav="stock" data-title="Stock levels" data-states="default,empty,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Stock levels</h1>
+      <p class="lede">What you have in stock at T. Nagar (main).</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href="stock-movements.html"><i data-icon="arrows"></i>Stock movements</a>
+      <button class="btn btn-primary" type="button" data-open-modal="opening"><i data-icon="plus"></i>Set opening stock</button>
+    </div>
+  </div>
+
+  <!-- Source: src/modules/inventory/lib/quantity.ts. One threshold (5) applies to every product; there is no reorder level per product in v1. -->
+  <p class="small muted" style="margin-block-end: var(--s-3)" data-state-only="default loading">Low stock is 5 or fewer. Stock can go below zero when you sell more than recorded.</p>
+
+  <!-- Default -->
+  <div class="table-wrap" data-state-only="default">
+    <table class="table table--stack">
+      <caption class="sr-only">Stock levels at T. Nagar (main)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Unit</th>
+          <th scope="col" class="num">Quantity</th>
+          <th scope="col">Level</th>
+          <th scope="col">Last change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Sona masoori rice 5 kg</a></td>
+          <td data-label="Unit">Pack</td>
+          <td data-label="Quantity" class="num">42</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">27/11/2026 10:42</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Toor dal 1 kg</a></td>
+          <td data-label="Unit">Pack</td>
+          <td data-label="Quantity" class="num">4</td>
+          <td data-label="Level"><span class="chip chip-warning"><i data-icon="alert"></i>Low stock</span></td>
+          <td data-label="Last change">27/11/2026 10:42</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Sunflower oil 1 L</a></td>
+          <td data-label="Unit">Piece</td>
+          <td data-label="Quantity" class="num">64</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">27/11/2026 09:30</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Milk 500 ml</a></td>
+          <td data-label="Unit">Pack</td>
+          <td data-label="Quantity" class="num">5</td>
+          <td data-label="Level"><span class="chip chip-warning"><i data-icon="alert"></i>Low stock</span></td>
+          <td data-label="Last change">27/11/2026 09:12</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Sugar 1 kg</a></td>
+          <td data-label="Unit">Pack</td>
+          <td data-label="Quantity" class="num">0</td>
+          <td data-label="Level"><span class="chip chip-danger"><i data-icon="ban"></i>Out of stock</span></td>
+          <td data-label="Last change">26/11/2026 18:40</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Tea powder 250 g</a></td>
+          <td data-label="Unit">Pack</td>
+          <td data-label="Quantity" class="num">31</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">26/11/2026 17:05</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Bath soap 100 g</a></td>
+          <td data-label="Unit">Piece</td>
+          <td data-label="Quantity" class="num">96</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">25/11/2026 16:20</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Toothpaste 150 g</a></td>
+          <td data-label="Unit">Piece</td>
+          <td data-label="Quantity" class="num">27</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">26/11/2026 12:10</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Biscuits 200 g</a></td>
+          <td data-label="Unit">Pack</td>
+          <td data-label="Quantity" class="num">120</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">27/11/2026 10:05</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Coconut oil 500 ml</a></td>
+          <td data-label="Unit">Piece</td>
+          <td data-label="Quantity" class="num">22</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">24/11/2026 11:45</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Wheat flour 5 kg</a></td>
+          <td data-label="Unit">Pack</td>
+          <td data-label="Quantity" class="num">3</td>
+          <td data-label="Level"><span class="chip chip-warning"><i data-icon="alert"></i>Low stock</span></td>
+          <td data-label="Last change">27/11/2026 08:55</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Onions (loose)</a></td>
+          <td data-label="Unit">Kilogram (kg)</td>
+          <td data-label="Quantity" class="num">38.5</td>
+          <td data-label="Level"><span class="chip chip-success chip-dot">In stock</span></td>
+          <td data-label="Last change">27/11/2026 10:20</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <span>12 products</span>
+    </div>
+  </div>
+
+  <!-- Empty -->
+  <section class="card" data-state-only="empty" aria-labelledby="empty-h">
+    <div class="empty">
+      <div data-pictogram="box"></div>
+      <h2 id="empty-h">No stock recorded yet</h2>
+      <p>Set the opening stock of a product to start tracking it here. Sales then reduce it automatically.</p>
+      <div class="cluster">
+        <button class="btn btn-primary" type="button" data-open-modal="opening"><i data-icon="plus"></i>Set opening stock</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div class="table-wrap" data-state-only="loading" aria-busy="true" aria-label="Loading stock levels">
+    <table class="table">
+      <thead>
+        <tr><th scope="col">Product</th><th scope="col">Unit</th><th scope="col" class="num">Quantity</th><th scope="col">Level</th><th scope="col">Last change</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="skeleton sk-line" style="width:70%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:40%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:60%"></span></td><td><span class="skeleton sk-line" style="width:80%"></span></td></tr>
+        <tr><td><span class="skeleton sk-line" style="width:55%"></span></td><td><span class="skeleton sk-line" style="width:45%"></span></td><td><span class="skeleton sk-line" style="width:30%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:60%"></span></td><td><span class="skeleton sk-line" style="width:75%"></span></td></tr>
+        <tr><td><span class="skeleton sk-line" style="width:65%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:35%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:60%"></span></td><td><span class="skeleton sk-line" style="width:80%"></span></td></tr>
+        <tr><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:40%"></span></td><td><span class="skeleton sk-line" style="width:30%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:60%"></span></td><td><span class="skeleton sk-line" style="width:70%"></span></td></tr>
+        <tr><td><span class="skeleton sk-line" style="width:60%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:40%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:60%"></span></td><td><span class="skeleton sk-line" style="width:80%"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Error -->
+  <div class="banner banner-danger" role="alert" data-state-only="error">
+    <i data-icon="alert"></i>
+    <div class="body"><span class="title">Stock levels didn't load</span><span class="text-2">Your stock is safe. Only this list is missing. Check your connection and try again.</span></div>
+    <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+  </div>
+
+</main>
+
+<!-- Set opening stock (side sheet). Source: src/modules/inventory/components/opening-stock-drawer.tsx -->
+<div class="overlay" data-modal="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title" aria-describedby="opening-desc" hidden>
+  <aside class="sheet">
+    <div class="sheet-header">
+      <h2 id="opening-title">Set opening stock</h2>
+      <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="sheet-body">
+      <p id="opening-desc" class="small text-2">The quantity you have at T. Nagar (main) now. The difference from the current level is recorded as opening stock.</p>
+      <div class="field">
+        <label class="label" for="opening-product">Product</label>
+        <div class="select-wrap">
+          <select class="select" id="opening-product">
+            <option value="">Choose a product</option>
+            <option selected>Toor dal 1 kg</option>
+            <option>Sona masoori rice 5 kg</option>
+            <option>Sunflower oil 1 L</option>
+            <option>Milk 500 ml</option>
+            <option>Sugar 1 kg</option>
+            <option>Wheat flour 5 kg</option>
+          </select>
+        </div>
+      </div>
+      <p class="small muted" role="status">Current stock: 4 pack</p>
+      <div class="field">
+        <label class="label" for="opening-qty">Opening quantity</label>
+        <input class="input" id="opening-qty" inputmode="decimal" autocomplete="off" placeholder="0" required>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" type="button">Save opening stock</button>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

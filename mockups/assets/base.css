@@ -1,0 +1,123 @@
+/*
+  Samran One · "Carbon Copy" base layer: fonts, reset, type, focus, motion.
+  Load order on every page: design-vars.css → base.css → components.css.
+  Fonts: IBM Plex Sans and Mono (SIL OFL 1.1) from Google Fonts; Samran Sans and the Noto
+  Indic and Arabic faces (SIL OFL 1.1) from the repo's own public/ folder.
+*/
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@font-face {
+  font-family: "Samran Sans";
+  src: url("../../../public/samran-sans-variable-v3.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Samran Indic";
+  src: url("../../../public/fonts/notosanstamil.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0B80-0BFF, U+11FC0-11FFF;
+}
+@font-face {
+  font-family: "Samran Indic";
+  src: url("../../../public/fonts/notosansarabic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--topbar-h) + var(--s-4));
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; }
+svg { flex: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+table { border-collapse: collapse; }
+[hidden] { display: none !important; }
+
+/* ── Type ── */
+h1, h2, h3, h4 { margin: 0; font-weight: var(--fw-semibold); color: var(--text); text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: -0.01em; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -0.005em; }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+h4 { font-size: var(--fs-body); line-height: var(--lh-body); }
+p { margin: 0; text-wrap: pretty; }
+small { font-size: var(--fs-xs); line-height: var(--lh-xs); }
+strong, b { font-weight: var(--fw-semibold); }
+
+a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Tamil and other Indic scripts need a little more line height and never fake bold. */
+:lang(ta), :lang(hi), :lang(ml), :lang(te), :lang(kn) { line-height: 1.65; font-synthesis: none; }
+
+/* Numbers in money and quantity columns line up. */
+.num, .amount, .tabular { font-variant-numeric: tabular-nums; }
+
+/* ── Focus: one rule for the whole product (accent #3: the signal focus) ── */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--focus-halo);
+  border-radius: var(--r-sm);
+}
+
+::selection { background: var(--carbon-100); color: var(--grey-900); }
+[data-theme="dark"] ::selection { background: #2a3a8a; color: #ffffff; }
+
+/* ── Helpers ── */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--s-2);
+  inset-inline-start: var(--s-2);
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* ── Motion: answers actions only; reduced motion rests everything ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 80ms !important;
+    transition-property: opacity !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+}

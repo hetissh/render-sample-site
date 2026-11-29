@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock movements · Samran One mockup</title>
+  <meta name="description" content="Samran One stock movements: every stock change at the active branch, newest first, with the bill it came from.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+</head>
+<body data-shell="app" data-nav="movements" data-title="Stock movements" data-states="default,empty,no-match,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Stock movements</h1>
+      <p class="lede">Every stock change at T. Nagar (main), newest first.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href="stock.html"><i data-icon="warehouse"></i>View stock levels</a>
+    </div>
+  </div>
+
+  <!-- Filter. Source: src/modules/inventory/pages/stock-movements.tsx (one "Reason" select, "All reasons" by default) -->
+  <div class="toolbar" data-state-only="default no-match loading error">
+    <div class="cluster">
+      <label class="label" for="reason">Reason</label>
+      <div class="select-wrap">
+        <select class="select" id="reason">
+          <option value="" selected>All reasons</option>
+          <option value="opening">Opening stock</option>
+          <option value="sale">Sale</option>
+          <option value="return">Return</option>
+          <option value="adjustment">Adjustment</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Default -->
+  <div class="table-wrap" data-state-only="default">
+    <table class="table table--stack">
+      <caption class="sr-only">Stock movements at T. Nagar (main), newest first</caption>
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Date</th>
+          <th scope="col">Reason</th>
+          <th scope="col" class="num">Quantity</th>
+          <th scope="col">Source</th>
+          <th scope="col">Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- proposal: the real Source column shows the words "Bill" / "Return bill" / "Manual"; showing the bill number needs branchMovements to return it -->
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Toor dal 1 kg</a></td>
+          <td data-label="Date">27/11/2026 10:42</td>
+          <td data-label="Reason"><span class="chip">Sale</span></td>
+          <td data-label="Quantity" class="num">−2 <span class="muted">pack</span></td>
+          <td data-label="Source"><a class="mono" href="bill.html">INV/26-27/0042</a></td>
+          <td data-label="Note">—</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Sona masoori rice 5 kg</a></td>
+          <td data-label="Date">27/11/2026 10:42</td>
+          <td data-label="Reason"><span class="chip">Sale</span></td>
+          <td data-label="Quantity" class="num">−1 <span class="muted">pack</span></td>
+          <td data-label="Source"><a class="mono" href="bill.html">INV/26-27/0042</a></td>
+          <td data-label="Note">—</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Biscuits 200 g</a></td>
+          <td data-label="Date">27/11/2026 10:05</td>
+          <td data-label="Reason"><span class="chip chip-success">Return</span></td>
+          <td data-label="Quantity" class="num">+2 <span class="muted">pack</span></td>
+          <td data-label="Source"><a class="mono" href="bill.html">RET/26-27/0003</a></td>
+          <td data-label="Note">—</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Milk 500 ml</a></td>
+          <td data-label="Date">27/11/2026 09:12</td>
+          <td data-label="Reason"><span class="chip chip-outline">Adjustment</span></td>
+          <td data-label="Quantity" class="num">−3 <span class="muted">pack</span></td>
+          <td data-label="Source">Manual</td>
+          <td data-label="Note">Damaged packets</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Sugar 1 kg</a></td>
+          <td data-label="Date">26/11/2026 18:40</td>
+          <td data-label="Reason"><span class="chip">Sale</span></td>
+          <td data-label="Quantity" class="num">−4 <span class="muted">pack</span></td>
+          <td data-label="Source"><a class="mono" href="bill.html">INV/26-27/0035</a></td>
+          <td data-label="Note">—</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Wheat flour 5 kg</a></td>
+          <td data-label="Date">25/11/2026 09:00</td>
+          <td data-label="Reason"><span class="chip chip-outline">Adjustment</span></td>
+          <td data-label="Quantity" class="num">+40 <span class="muted">pack</span></td>
+          <td data-label="Source">Manual</td>
+          <td data-label="Note">Delivery from supplier</td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="stock-product.html">Sona masoori rice 5 kg</a></td>
+          <td data-label="Date">01/11/2026 08:00</td>
+          <td data-label="Reason"><span class="chip chip-info">Opening stock</span></td>
+          <td data-label="Quantity" class="num">+60 <span class="muted">pack</span></td>
+          <td data-label="Source">Manual</td>
+          <td data-label="Note">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <span>Showing 7 movements</span>
+      <button class="btn btn-secondary btn-sm" type="button">Load more</button>
+    </div>
+  </div>
+
+  <!-- Empty: nothing recorded at this branch yet -->
+  <section class="card" data-state-only="empty" aria-labelledby="empty-h">
+    <div class="empty">
+      <div data-pictogram="arrows"></div>
+      <h2 id="empty-h">No movements yet</h2>
+      <p>Opening stock, sales, returns and adjustments at this branch appear here.</p>
+      <div class="cluster">
+        <a class="btn btn-primary" href="stock.html"><i data-icon="warehouse"></i>Set opening stock</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtered, nothing matches -->
+  <section class="card" data-state-only="no-match" aria-labelledby="nomatch-h">
+    <div class="empty">
+      <div data-pictogram="search"></div>
+      <h2 id="nomatch-h">No movements match</h2>
+      <p>Choose another reason or clear the filter.</p>
+      <div class="cluster">
+        <button class="btn btn-secondary" type="button">Clear filter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div class="table-wrap" data-state-only="loading" aria-busy="true" aria-label="Loading stock movements">
+    <table class="table">
+      <thead>
+        <tr><th scope="col">Date</th><th scope="col">Product</th><th scope="col">Reason</th><th scope="col" class="num">Quantity</th><th scope="col">Source</th><th scope="col">Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="skeleton sk-line" style="width:80%"></span></td><td><span class="skeleton sk-line" style="width:70%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:40%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:75%"></span></td><td><span class="skeleton sk-line" style="width:30%"></span></td></tr>
+        <tr><td><span class="skeleton sk-line" style="width:80%"></span></td><td><span class="skeleton sk-line" style="width:55%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:30%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:75%"></span></td><td><span class="skeleton sk-line" style="width:45%"></span></td></tr>
+        <tr><td><span class="skeleton sk-line" style="width:80%"></span></td><td><span class="skeleton sk-line" style="width:65%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:35%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:60%"></span></td><td><span class="skeleton sk-line" style="width:30%"></span></td></tr>
+        <tr><td><span class="skeleton sk-line" style="width:80%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:50%"></span></td><td><span class="skeleton sk-line" style="width:30%;margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:75%"></span></td><td><span class="skeleton sk-line" style="width:55%"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Error -->
+  <div class="banner banner-danger" role="alert" data-state-only="error">
+    <i data-icon="alert"></i>
+    <div class="body"><span class="title">Stock movements didn't load</span><span class="text-2">Nothing was lost. Only this list is missing. Check your connection and try again.</span></div>
+    <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+  </div>
+
+</main>
+</body>
+</html>

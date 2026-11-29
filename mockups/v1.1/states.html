@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>States · Samran One mockup</title>
+  <meta name="description" content="Samran One shared states: empty, loading, error, no access, module states, read-only, suspended, 404, toast, dialog, sheet, focus, Tamil and RTL.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+  <style>
+    /* States gallery (page-level) */
+    .st-intro { margin-block-end: var(--s-3); max-width: 72ch; }
+    .st-toc { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-block-start: var(--s-4); }
+    /* Demo box: overlays render inside it instead of over the page */
+    .demo { position: relative; overflow: hidden; min-height: 200px; border: 1px dashed var(--border-control); border-radius: var(--r-md); background: var(--bg); }
+    .demo-dialog { min-height: 400px; }
+    .demo-sheet { min-height: 600px; }
+    .demo-toast { min-height: 140px; }
+    .demo .overlay { position: absolute; z-index: auto; }
+    .demo .sheet { position: absolute; z-index: auto; }
+    .demo .toast-region { position: absolute; z-index: auto; inset-block-end: var(--s-4); inset-inline: auto var(--s-4); }
+    /* Same ring as :focus-visible in base.css, forced on for review */
+    .demo-focus { outline: 2px solid var(--focus-ring); outline-offset: 2px; box-shadow: var(--focus-halo); border-radius: var(--r-sm); }
+    .input.demo-focus, .select.demo-focus { border-color: var(--primary); }
+    .switch.demo-focus { border-radius: var(--r-full); }
+    .no-accents .demo-focus { box-shadow: none; }
+    .focus-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-5); }
+    .focus-row .field { width: 13rem; }
+    .suspended { max-width: 560px; }
+    .suspended .card-header { justify-content: flex-start; }
+    .suspended .card-header svg { width: 20px; height: 20px; }
+    .ta-sample { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+    .ta-sample .nav-group { padding: var(--s-2); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+    .rtl-sample { max-width: 420px; display: grid; gap: var(--s-4); }
+    @media (max-width: 767px) {
+      .demo .toast-region { inset-inline: var(--s-3); }
+      .ta-sample { grid-template-columns: minmax(0, 1fr); }
+      .focus-row .field { width: 100%; }
+    }
+    /* v1.1 signature demos */
+    .ht-swatch { margin: 0; overflow: hidden; }
+    .ht-demo { height: 140px; border-block-end: 1px solid var(--border); }
+    .ht-swatch figcaption { display: grid; gap: 2px; padding: var(--s-3) var(--s-4); }
+    .stage-demo { overflow: hidden; border: 0; }
+    .stage-demo-field { height: 260px; background: var(--ht-stage); border-radius: var(--r-md); display: flex; align-items: flex-end; padding: var(--s-5); }
+    .stage-demo-copy { display: grid; gap: 2px; color: #e8ebf4; font-size: var(--fs-sm); text-shadow: 0 0 16px var(--ht-stage); max-width: 60%; }
+    .stage-demo-copy strong { color: #ffffff; font-size: var(--fs-body); }
+    @media (max-width: 1023px) { .ht-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body data-shell="app" data-nav="home" data-title="States">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>States</h1>
+      <p class="lede">Every shared state, shown in place so they can be compared. Overlays render inside dashed demo boxes here; in the product they cover the page.</p>
+    </div>
+  </div>
+
+  <div class="banner banner-info">
+    <i data-icon="info"></i>
+    <div class="body">
+      <span class="title">Accents off</span>
+      <span class="text-2">Add <span class="mono">?accents=0</span> to any mockup address, or press Accents off in the mockup controls, to switch off the four accents: registration marks, mono figures, the live dot and focus halo, and the halftone (every halftone field disappears and pictograms turn grey). The signal green stays: in v1.1 it is a core colour, not an accent. Every state on this page should still read clearly without them.</span>
+    </div>
+    <div class="actions"><a class="btn btn-secondary btn-sm" href="states.html?accents=0">View with accents off</a></div>
+  </div>
+
+  <nav class="st-toc" aria-label="On this page">
+    <a class="btn btn-ghost btn-sm" href="#signatures">v1.1 signatures</a>
+    <a class="btn btn-ghost btn-sm" href="#empty">Empty</a>
+    <a class="btn btn-ghost btn-sm" href="#loading">Loading</a>
+    <a class="btn btn-ghost btn-sm" href="#error">Inline error</a>
+    <a class="btn btn-ghost btn-sm" href="#no-access">No access</a>
+    <a class="btn btn-ghost btn-sm" href="#modules">Module states</a>
+    <a class="btn btn-ghost btn-sm" href="#read-only">Read-only</a>
+    <a class="btn btn-ghost btn-sm" href="#suspended">Suspended</a>
+    <a class="btn btn-ghost btn-sm" href="#not-found">404</a>
+    <a class="btn btn-ghost btn-sm" href="#toast">Toast</a>
+    <a class="btn btn-ghost btn-sm" href="#dialog">Confirm dialog</a>
+    <a class="btn btn-ghost btn-sm" href="#sheet">Side sheet</a>
+    <a class="btn btn-ghost btn-sm" href="#focus">Focus ring</a>
+    <a class="btn btn-ghost btn-sm" href="#tamil">Tamil</a>
+    <a class="btn btn-ghost btn-sm" href="#rtl">Right to left</a>
+  </nav>
+
+  <!-- ═════ v1.1 signatures: signal green and halftone ═════ -->
+  <section class="section" id="signatures" aria-labelledby="sig-h">
+    <div class="section-title"><h2 id="sig-h">v1.1 signatures</h2></div>
+    <p class="small muted st-intro">Signal green <span class="mono">#AADE4A</span> marks the main action and every selected state, always with ink text or marks on it. Halftone dots change size across a field: large and green where something matters, small and blue as they fade.</p>
+
+    <div class="grid grid-3">
+      <div class="card card-pad stack">
+        <h3 class="card-title">The tick</h3>
+        <div class="cluster" style="gap: var(--s-4)"><span class="tick" aria-hidden="true"></span><span class="tick tick-lg" aria-hidden="true"></span><span class="tick tick-xl" aria-hidden="true"></span></div>
+        <p class="small text-2">A green disc with an ink check. It means done or included, never decoration.</p>
+      </div>
+      <div class="card card-pad stack">
+        <h3 class="card-title">Actions and selection</h3>
+        <div class="cluster"><button class="btn btn-primary" type="button">Complete bill</button><button class="btn btn-secondary" type="button">Save draft</button></div>
+        <div class="cluster">
+          <div class="segmented" role="group" aria-label="Period"><button type="button" aria-pressed="true">Today</button><button type="button" aria-pressed="false">This week</button></div>
+          <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Print receipt after each bill"></button>
+          <span class="chip chip-signal">Current plan</span>
+        </div>
+        <div class="meter" role="img" aria-label="Bills used: 64%"><span style="--v:64%"></span></div>
+      </div>
+      <div class="card" style="overflow: hidden; display: grid">
+        <div class="stats" style="grid-template-columns: minmax(0, 1fr)">
+          <div class="stat stat-signal" style="align-content: center" data-ht="corner" data-ht-origin="tr" data-ht-color="ink" data-ht-gap="8" data-ht-max="0.42" data-ht-alpha="0.14" data-ht-reach="0.85"><div class="stat-label">Net sales <span class="live">Live</span></div><div class="stat-value">₹48,265.00</div><div class="stat-meta">One green figure per screen, at most</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-4 ht-swatches" style="margin-block-start: var(--s-4)">
+      <figure class="card ht-swatch"><div class="ht-demo" data-ht="corner" data-ht-origin="tr" data-ht-color="mix" data-ht-gap="10" data-ht-max="0.46" data-ht-reach="0.95" data-ht-gamma="1.3" data-ht-alpha="0.6"></div><figcaption class="small"><strong>Corner</strong><span class="muted">Page backgrounds</span></figcaption></figure>
+      <figure class="card ht-swatch"><div class="ht-demo" data-ht="radial" data-ht-color="mix" data-ht-gap="9" data-ht-max="0.5" data-ht-inner="0.15" data-ht-reach="1" data-ht-alpha="0.7"></div><figcaption class="small"><strong>Radial</strong><span class="muted">Empty states, done moments</span></figcaption></figure>
+      <figure class="card ht-swatch"><div class="ht-demo" data-ht="wave" data-ht-origin="tr" data-ht-color="signal" data-ht-gap="9" data-ht-max="0.46" data-ht-reach="1.3" data-ht-gamma="1" data-ht-wavelength="90" data-ht-alpha="0.7"></div><figcaption class="small"><strong>Wave</strong><span class="muted">Decorative bands</span></figcaption></figure>
+      <figure class="card ht-swatch"><div class="ht-demo" data-ht="band" data-ht-origin="start" data-ht-color="primary" data-ht-gap="8" data-ht-max="0.4" data-ht-reach="1" data-ht-gamma="1.1" data-ht-alpha="0.6"></div><figcaption class="small"><strong>Band</strong><span class="muted">Dividers and strips</span></figcaption></figure>
+    </div>
+
+    <div class="card stage-demo" style="margin-block-start: var(--s-4)" data-ht-pointer-root>
+      <div class="stage-demo-field" data-ht="stage" data-ht-motion="interactive" data-ht-color="stage" data-ht-origin="br" data-ht-gap="12" data-ht-max="0.42" data-ht-reach="1.1" data-ht-gamma="1.1" data-ht-alpha="0.9" data-ht-angle="0">
+        <div class="stage-demo-copy"><strong>The interactive field</strong><span>Move the cursor over it, click or tap. It also runs on sign-in and sign-up.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Empty ═══ -->
+  <section class="section" id="empty" aria-labelledby="empty-h">
+    <div class="section-title"><h2 id="empty-h">Empty</h2></div>
+    <p class="small muted st-intro">A dot-matrix pictogram, one line that says what will appear here, and one action.</p>
+    <div class="card">
+      <div class="empty">
+        <div data-pictogram="receipt"></div>
+        <h3>No bills yet</h3>
+        <p>Bills completed at the counter appear here.</p>
+        <div class="cluster"><a class="btn btn-primary" href="pos.html"><i data-icon="scan"></i>Open the counter</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Loading ═══ -->
+  <section class="section" id="loading" aria-labelledby="loading-h">
+    <div class="section-title"><h2 id="loading-h">Loading skeleton</h2></div>
+    <p class="small muted st-intro">Skeletons take the shape of the final layout, so nothing jumps when data arrives. No spinners.</p>
+    <div class="stack">
+      <div class="card">
+        <div class="stats" aria-busy="true" aria-label="Loading figures">
+          <div class="stat"><span class="skeleton sk-line" style="width:50%"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line" style="width:70%"></span></div>
+          <div class="stat"><span class="skeleton sk-line" style="width:40%"></span><span class="skeleton sk-value" style="width:30%"></span><span class="skeleton sk-line" style="width:60%"></span></div>
+          <div class="stat"><span class="skeleton sk-line" style="width:55%"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line" style="width:45%"></span></div>
+          <div class="stat"><span class="skeleton sk-line" style="width:40%"></span><span class="skeleton sk-value" style="width:45%"></span><span class="skeleton sk-line" style="width:35%"></span></div>
+        </div>
+      </div>
+      <div class="table-wrap" aria-busy="true" aria-label="Loading bills">
+        <table class="table">
+          <thead><tr><th scope="col">Bill</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td><span class="skeleton sk-line" style="width:110px"></span></td><td><span class="skeleton sk-line" style="width:140px"></span></td><td><span class="skeleton sk-line" style="width:80px"></span></td><td class="num"><span class="skeleton sk-line" style="width:72px; margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:56px"></span></td></tr>
+            <tr><td><span class="skeleton sk-line" style="width:110px"></span></td><td><span class="skeleton sk-line" style="width:96px"></span></td><td><span class="skeleton sk-line" style="width:80px"></span></td><td class="num"><span class="skeleton sk-line" style="width:64px; margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:56px"></span></td></tr>
+            <tr><td><span class="skeleton sk-line" style="width:110px"></span></td><td><span class="skeleton sk-line" style="width:124px"></span></td><td><span class="skeleton sk-line" style="width:80px"></span></td><td class="num"><span class="skeleton sk-line" style="width:80px; margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:56px"></span></td></tr>
+            <tr><td><span class="skeleton sk-line" style="width:110px"></span></td><td><span class="skeleton sk-line" style="width:88px"></span></td><td><span class="skeleton sk-line" style="width:80px"></span></td><td class="num"><span class="skeleton sk-line" style="width:56px; margin-inline-start:auto"></span></td><td><span class="skeleton sk-line" style="width:56px"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Inline error ═══ -->
+  <section class="section" id="error" aria-labelledby="error-h">
+    <div class="section-title"><h2 id="error-h">Inline error with Try again</h2></div>
+    <p class="small muted st-intro">The error stays inside the region that failed. The rest of the page keeps working; the whole-workspace error page is a last resort.</p>
+    <section class="card" aria-labelledby="error-demo-h">
+      <div class="card-header"><h3 id="error-demo-h">Recent bills</h3></div>
+      <div class="card-body">
+        <div class="banner banner-danger" role="alert">
+          <i data-icon="alert"></i>
+          <div class="body"><span class="title">Recent bills didn't load</span><span class="text-2">Your bills are saved. Only this list is missing. Check your connection and try again.</span></div>
+          <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ═══ No access ═══ -->
+  <!-- Real AccessNotice (src/components/ui/query-boundary.tsx) says: "You do not have access to this yet. Ask a workspace owner or admin to give you access." and has no button for access errors. -->
+  <section class="section" id="no-access" aria-labelledby="noaccess-h">
+    <div class="section-title"><h2 id="noaccess-h">No access</h2></div>
+    <p class="small muted st-intro">One notice for every missing permission or branch grant. It names what is blocked and who can fix it.</p>
+    <div class="card">
+      <div class="notice" role="status">
+        <div data-pictogram="lock"></div>
+        <h3>You don't have access to Stock</h3>
+        <p>Ask an owner or admin to give you access.</p>
+        <a class="btn btn-secondary" href="home.html">Go to home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Module states (src/core/modules/module-route.tsx) ═══ -->
+  <section class="section" id="modules" aria-labelledby="modules-h">
+    <div class="section-title"><h2 id="modules-h">Module being set up and not installed</h2></div>
+    <p class="small muted st-intro">Shown on a module's own address when its screens aren't in this build yet, or when the workspace hasn't installed it.</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="notice">
+          <div data-pictogram="setup"></div>
+          <h3>Expenses is being set up</h3>
+          <p>This module is installed and connected to your other modules. Its screens are on their way and will appear here automatically.</p>
+          <a class="btn btn-secondary" href="home.html">Back to home</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="notice">
+          <div data-pictogram="box"></div>
+          <h3>Stock tracking is not installed</h3>
+          <p>Install it from Modules in Settings. Everything it needs is installed with it.</p>
+          <a class="btn btn-primary" href="settings.html?section=modules">Open Modules settings</a>
+          <p class="xsmall muted">Members see instead: “Ask a workspace owner or admin to install it.” with no button.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Read-only ═══ -->
+  <section class="section" id="read-only" aria-labelledby="readonly-h">
+    <div class="section-title"><h2 id="readonly-h">Read-only banner (trial ended)</h2></div>
+    <p class="small muted st-intro">Sits at the top of every page. Records stay readable; write actions are shown but disabled.</p>
+    <div class="stack">
+      <div class="banner banner-warning" role="status">
+        <i data-icon="lock"></i>
+        <div class="body"><span class="title">Your trial has ended</span><span class="text-2">You can still see every bill and report. Choose a plan to bill, edit records and move stock again.</span></div>
+        <div class="actions"><a class="btn btn-primary btn-sm" href="settings.html?section=billing">Choose a plan</a></div>
+      </div>
+      <div class="cluster">
+        <span class="btn btn-primary" aria-disabled="true"><i data-icon="plus"></i>New bill</span>
+        <a class="btn btn-secondary" href="bills.html"><i data-icon="receipt"></i>View bills</a>
+        <span class="small muted">New bill is disabled until a plan is chosen.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Suspended (src/core/hub/workspace-suspended.tsx) ═══ -->
+  <section class="section" id="suspended" aria-labelledby="suspended-h">
+    <div class="section-title"><h2 id="suspended-h">Suspended workspace</h2></div>
+    <p class="small muted st-intro">Replaces the workspace when a platform admin suspends it.</p>
+    <section class="card suspended" aria-labelledby="suspended-demo-h">
+      <div class="card-header"><i data-icon="building"></i><h3 id="suspended-demo-h">Anbu Stores</h3></div>
+      <div class="card-body">
+        <p class="small text-2" role="status">This workspace is suspended. <a href="mailto:contact@samranone.com">Contact support</a>.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ═══ 404 (proposed app/not-found.tsx; none exists today) ═══ -->
+  <section class="section" id="not-found" aria-labelledby="notfound-h">
+    <div class="section-title"><h2 id="notfound-h">Page not found (404)</h2></div>
+    <p class="small muted st-intro">Branded, with one way back.</p>
+    <div class="card">
+      <div class="notice">
+        <div data-pictogram="unknown"></div>
+        <h3>This page doesn't exist</h3>
+        <p>Check the address, or go to your workspace home.</p>
+        <a class="btn btn-primary" href="home.html"><i data-icon="home"></i>Go to home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Toast ═══ -->
+  <section class="section" id="toast" aria-labelledby="toast-h">
+    <div class="section-title"><h2 id="toast-h">Toast</h2></div>
+    <p class="small muted st-intro">Confirms a finished action and repeats its verb. The lime check is a fill, never text.</p>
+    <div class="demo demo-toast">
+      <div class="toast-region">
+        <div class="toast" role="status">
+          <span class="ok"><i data-icon="check"></i></span>
+          <div><div class="title">Bill <span class="mono">INV/26-27/0042</span> saved</div></div>
+          <a class="btn btn-ghost btn-sm" href="bill.html">View bill</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Confirm dialog (danger), copy from src/modules/invoicing/components/invoice-actions.tsx ═══ -->
+  <section class="section" id="dialog" aria-labelledby="dialog-h">
+    <div class="section-title"><h2 id="dialog-h">Confirm dialog (danger)</h2></div>
+    <p class="small muted st-intro">Names the record, says what changes and what doesn't, and uses a red button that repeats the action.</p>
+    <div class="demo demo-dialog">
+      <div class="overlay">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="void-h" aria-describedby="void-d">
+          <div class="dialog-header">
+            <h3 id="void-h">Void <span class="mono">INV/26-27/0042</span>?</h3>
+          </div>
+          <div class="dialog-body">
+            <p id="void-d">The bill keeps its number but no longer counts in sales reports. Stock is not changed. This cannot be undone.</p>
+            <div class="field">
+              <label class="label" for="void-reason">Reason <span class="optional">(required)</span></label>
+              <textarea class="textarea" id="void-reason" maxlength="300" required>Customer was billed twice for the same purchase.</textarea>
+            </div>
+          </div>
+          <div class="dialog-footer">
+            <button class="btn btn-secondary" type="button">Cancel</button>
+            <button class="btn btn-danger" type="button"><i data-icon="ban"></i>Void bill</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Side sheet, fields from src/modules/customers/components/customer-fields.tsx ═══ -->
+  <section class="section" id="sheet" aria-labelledby="sheet-h">
+    <div class="section-title"><h2 id="sheet-h">Side sheet</h2></div>
+    <p class="small muted st-intro">For quick create and edit without leaving the list. Full width on phones.</p>
+    <div class="demo demo-sheet">
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-demo-h">
+        <div class="sheet-header">
+          <h3 id="sheet-demo-h">New customer</h3>
+          <button class="btn btn-ghost btn-icon" type="button" aria-label="Close"><i data-icon="x"></i></button>
+        </div>
+        <div class="sheet-body">
+          <div class="field">
+            <label class="label" for="sh-name">Name <span class="optional">(required)</span></label>
+            <input class="input" id="sh-name" type="text" autocomplete="off" value="Lakshmi Traders" required>
+          </div>
+          <div class="field">
+            <label class="label" for="sh-phone">Phone <span class="optional">(optional)</span></label>
+            <input class="input" id="sh-phone" type="tel" inputmode="tel" value="90000 54321">
+          </div>
+          <div class="field">
+            <label class="label" for="sh-email">Email <span class="optional">(optional)</span></label>
+            <input class="input" id="sh-email" type="email" inputmode="email">
+          </div>
+          <div class="field">
+            <label class="label" for="sh-gstin">GSTIN <span class="optional">(optional)</span></label>
+            <input class="input mono" id="sh-gstin" type="text" maxlength="15" autocapitalize="characters" spellcheck="false" value="33BBBBB1111B1Z2">
+          </div>
+          <div class="field">
+            <label class="label" for="sh-state">State <span class="optional">(optional)</span></label>
+            <div class="select-wrap">
+              <select class="select" id="sh-state">
+                <option>Karnataka (29)</option>
+                <option>Kerala (32)</option>
+                <option selected>Tamil Nadu (33)</option>
+                <option>Puducherry (34)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="button">Save customer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Focus ring ═══ -->
+  <section class="section" id="focus" aria-labelledby="focus-h">
+    <div class="section-title"><h2 id="focus-h">Focus ring</h2></div>
+    <p class="small muted st-intro">One rule for the whole product (<span class="mono">:focus-visible</span> in base.css): a 2px carbon-blue outline with a 2px offset plus the shared halo. This row forces it on for review; press Tab anywhere to see the real one.</p>
+    <div class="card card-pad">
+      <div class="focus-row">
+        <button class="btn btn-primary demo-focus" type="button">Save customer</button>
+        <button class="btn btn-secondary demo-focus" type="button"><i data-icon="printer"></i>Print bill</button>
+        <div class="field">
+          <label class="label" for="fx-search">Search products</label>
+          <input class="input demo-focus" id="fx-search" type="search" value="Toor dal">
+        </div>
+        <div class="field">
+          <label class="label" for="fx-branch">Branch</label>
+          <div class="select-wrap"><select class="select demo-focus" id="fx-branch"><option>T. Nagar (main)</option><option>Adyar</option></select></div>
+        </div>
+        <div class="cluster" style="min-height: 40px">
+          <label class="label" for="fx-gst">GST registered</label>
+          <button class="switch demo-focus" id="fx-gst" type="button" role="switch" aria-checked="true"></button>
+        </div>
+        <a class="demo-focus small" href="bill.html" style="padding-block: var(--s-2)">View bill</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Tamil ═══ -->
+  <section class="section" id="tamil" aria-labelledby="tamil-h">
+    <div class="section-title"><h2 id="tamil-h">Tamil text sample</h2></div>
+    <p class="small muted st-intro">Tamil renders in Samran Indic (Noto Sans Tamil) with looser line height and no faked bold. Labels are longer than English, so nav and buttons must not clip.</p>
+    <div class="card card-pad ta-sample">
+      <nav aria-label="Tamil navigation sample">
+        <div class="nav-group" lang="ta">
+          <a class="nav-item" href="home.html" aria-current="page"><i data-icon="home"></i><span class="label">முகப்பு</span></a>
+          <a class="nav-item" href="pos.html"><i data-icon="scan"></i><span class="label">கவுண்டர்</span></a>
+          <a class="nav-item" href="bills.html"><i data-icon="receipt"></i><span class="label">பில்கள்</span></a>
+          <a class="nav-item" href="customers.html"><i data-icon="users"></i><span class="label">வாடிக்கையாளர்கள்</span></a>
+          <a class="nav-item" href="products.html"><i data-icon="package"></i><span class="label">பொருட்கள்</span></a>
+          <a class="nav-item" href="stock.html"><i data-icon="warehouse"></i><span class="label">இருப்பு</span></a>
+          <a class="nav-item" href="reports.html"><i data-icon="chart"></i><span class="label">அறிக்கைகள்</span></a>
+        </div>
+      </nav>
+      <div class="stack" lang="ta">
+        <div class="card">
+          <div class="stat"><div class="stat-label">நிகர விற்பனை</div><div class="stat-value">₹48,265.00</div></div>
+        </div>
+        <dl class="totals">
+          <dt>ரொக்கம்</dt><dd>₹500.00</dd>
+          <dt>மொத்தம்</dt><dd>₹1,110.00</dd>
+        </dl>
+        <div><button class="btn btn-primary btn-lg" type="button"><i data-icon="plus"></i>புதிய பில்</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RTL ═══ -->
+  <section class="section" id="rtl" aria-labelledby="rtl-h">
+    <div class="section-title"><h2 id="rtl-h">Right-to-left sample (Urdu)</h2></div>
+    <p class="small muted st-intro">Urdu, Sindhi and Kashmiri switch the page to right to left. Logical properties mirror the search icon, the ₹ addon and the button order; numbers stay left to right.</p>
+    <div class="card card-pad rtl-sample" dir="rtl" lang="ur">
+      <div class="field">
+        <label class="label" for="ur-search">تلاش</label>
+        <div class="search"><i data-icon="search"></i><input class="input" id="ur-search" type="search"></div>
+      </div>
+      <div class="field">
+        <label class="label" for="ur-amount">رقم</label>
+        <div class="affix"><span class="addon">₹</span><input class="input" id="ur-amount" type="text" inputmode="decimal" value="1,240.00"></div>
+      </div>
+      <div class="cluster">
+        <button class="btn btn-primary" type="button"><i data-icon="check"></i>محفوظ کریں</button>
+        <button class="btn btn-secondary btn-icon" type="button" lang="en" aria-label="Print"><i data-icon="printer"></i></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

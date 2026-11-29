@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill INV/26-27/0042 · Samran One mockup</title>
+  <meta name="description" content="Samran One bill INV/26-27/0042: printable GST tax invoice with status, payments, returns and void.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <style>
+    /* bill.html only. The bill needs about 700px for its eight columns, so the side column joins it from 1280px. */
+    @media (max-width: 1279px) { .bill-layout { grid-template-columns: minmax(0, 1fr); } }
+    .doc-scroll { overflow-x: auto; }
+    @media (min-width: 641px) { .doc .table th, .doc .table td { padding-inline: var(--s-2); } }
+    @media (min-width: 768px) { .doc-ident { text-align: end; } }
+  </style>
+</head>
+<body data-shell="app" data-nav="bills" data-title="Bill" data-states="default,due,void,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="bills.html">Bills</a>
+        <i data-icon="chevron-right"></i>
+        <span class="mono" aria-current="page" data-state-only="default due void">INV/26-27/0042</span>
+        <span aria-current="page" data-state-only="loading">Loading</span>
+        <span aria-current="page" data-state-only="error">Not found</span>
+      </nav>
+      <h1>
+        <span data-state-only="default due void">Bill <span class="mono">INV/26-27/0042</span></span>
+        <span data-state-only="loading"><span class="sr-only">Loading bill</span><span class="skeleton sk-title" style="width:280px"></span></span>
+        <span data-state-only="error">Bill not found</span>
+      </h1>
+      <p class="lede" data-state-only="default due void">Sale to Walk-in customer on 27/11/2026 at 10:42</p>
+    </div>
+    <div class="page-actions" data-state-only="default due void">
+      <div class="segmented" role="group" aria-label="Paper size">
+        <button type="button" aria-pressed="true">A4</button>
+        <button type="button" aria-pressed="false">Receipt</button>
+      </div>
+      <button class="btn btn-primary" type="button"><i data-icon="printer"></i>Print bill</button>
+    </div>
+  </div>
+
+  <!-- Not found -->
+  <div class="card" data-state-only="error">
+    <div class="notice">
+      <span class="icon-ring"><i data-icon="receipt"></i></span>
+      <p>This bill doesn't exist or was removed.</p>
+      <a class="btn btn-secondary" href="bills.html">View all bills</a>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side bill-layout" data-state-only="default due void loading">
+
+    <!-- ═════ The printable bill (accent 1: registration marks, this page only) ═════ -->
+    <div class="reg-marks" data-state-only="default due void">
+      <article class="doc" aria-labelledby="doc-title">
+        <header class="doc-head">
+          <div>
+            <div class="shop">Anbu Stores</div>
+            <div class="muted">T. Nagar (main)</div>
+            <div class="muted">Usman Road, T. Nagar, Chennai</div>
+            <div class="muted">GSTIN <span class="mono">33AAAAA0000A1Z5</span></div>
+          </div>
+          <div class="doc-ident">
+            <h2 class="kind" id="doc-title">Tax invoice</h2>
+            <div class="number">INV/26-27/0042</div>
+            <span class="chip chip-dot" data-state-only="void">Void</span>
+          </div>
+        </header>
+
+        <dl class="doc-meta">
+          <div><dt>Billed to</dt><dd>Walk-in customer</dd></div>
+          <div><dt>Bill date</dt><dd><time datetime="2026-11-27T10:42">27/11/2026, 10:42</time></dd></div>
+          <div><dt>Place of supply</dt><dd>Tamil Nadu (33)</dd></div>
+        </dl>
+
+        <div class="doc-scroll">
+          <table class="table table--stack">
+            <caption class="sr-only">Items on this bill</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Item</th>
+                <th scope="col" class="num">Qty</th>
+                <th scope="col" class="num">Rate</th>
+                <th scope="col" class="num">Discount</th>
+                <th scope="col" class="num">Taxable value</th>
+                <th scope="col" class="num">GST</th>
+                <th scope="col" class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-hide-sm">1</td>
+                <td class="cell-primary">Sona masoori rice 5 kg<span class="sub">Price includes tax</span></td>
+                <td class="num" data-label="Qty">1 pcs</td>
+                <td class="num" data-label="Rate">₹385.00</td>
+                <td class="num cell-hide-sm" data-label="Discount">—</td>
+                <td class="num" data-label="Taxable value">₹366.67</td>
+                <td class="num" data-label="GST"><span>5%<span class="sub">₹18.33</span></span></td>
+                <td class="num" data-label="Amount">₹385.00</td>
+              </tr>
+              <tr>
+                <td class="cell-hide-sm">2</td>
+                <td class="cell-primary">Toor dal 1 kg<span class="sub">Price includes tax</span></td>
+                <td class="num" data-label="Qty">2 pcs</td>
+                <td class="num" data-label="Rate">₹168.00</td>
+                <td class="num cell-hide-sm" data-label="Discount">—</td>
+                <td class="num" data-label="Taxable value">₹320.00</td>
+                <td class="num" data-label="GST"><span>5%<span class="sub">₹16.00</span></span></td>
+                <td class="num" data-label="Amount">₹336.00</td>
+              </tr>
+              <tr>
+                <td class="cell-hide-sm">3</td>
+                <td class="cell-primary">Sunflower oil 1 L<span class="sub">Price includes tax</span></td>
+                <td class="num" data-label="Qty">1 pcs</td>
+                <td class="num" data-label="Rate">₹155.00</td>
+                <td class="num cell-hide-sm" data-label="Discount">—</td>
+                <td class="num" data-label="Taxable value">₹147.62</td>
+                <td class="num" data-label="GST"><span>5%<span class="sub">₹7.38</span></span></td>
+                <td class="num" data-label="Amount">₹155.00</td>
+              </tr>
+              <tr>
+                <td class="cell-hide-sm">4</td>
+                <td class="cell-primary">Milk 500 ml</td>
+                <td class="num" data-label="Qty">4 pcs</td>
+                <td class="num" data-label="Rate">₹27.00</td>
+                <td class="num cell-hide-sm" data-label="Discount">—</td>
+                <td class="num" data-label="Taxable value">₹108.00</td>
+                <td class="num" data-label="GST"><span>0%<span class="sub">₹0.00</span></span></td>
+                <td class="num" data-label="Amount">₹108.00</td>
+              </tr>
+              <tr>
+                <td class="cell-hide-sm">5</td>
+                <td class="cell-primary">Bath soap 100 g<span class="sub">Price includes tax</span></td>
+                <td class="num" data-label="Qty">3 pcs</td>
+                <td class="num" data-label="Rate">₹42.00</td>
+                <td class="num cell-hide-sm" data-label="Discount">—</td>
+                <td class="num" data-label="Taxable value">₹106.78</td>
+                <td class="num" data-label="GST"><span>18%<span class="sub">₹19.22</span></span></td>
+                <td class="num" data-label="Amount">₹126.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="doc-totals">
+          <div class="doc-scroll">
+            <table class="table" aria-label="Tax summary">
+              <thead>
+                <tr>
+                  <th scope="col">GST rate</th>
+                  <th scope="col" class="num">Taxable value</th>
+                  <th scope="col" class="num">CGST</th>
+                  <th scope="col" class="num">SGST</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>0%</td><td class="num">₹108.00</td><td class="num">₹0.00</td><td class="num">₹0.00</td></tr>
+                <tr><td>5%</td><td class="num">₹834.29</td><td class="num">₹20.86</td><td class="num">₹20.85</td></tr>
+                <tr><td>18%</td><td class="num">₹106.78</td><td class="num">₹9.61</td><td class="num">₹9.61</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="stack-sm">
+            <dl class="totals">
+              <dt>Taxable value</dt><dd>₹1,049.07</dd>
+              <dt>CGST</dt><dd>₹30.47</dd>
+              <dt>SGST</dt><dd>₹30.46</dd>
+            </dl>
+            <hr class="divider">
+            <dl class="totals">
+              <dt><strong>Total</strong></dt><dd><strong>₹1,110.00</strong></dd>
+              <dt>Paid</dt>
+              <dd data-state-only="default void">₹1,110.00</dd>
+              <dd data-state-only="due">₹600.00</dd>
+              <dt data-state-only="due">Balance due</dt>
+              <dd data-state-only="due">₹510.00</dd>
+            </dl>
+            <hr class="divider">
+            <p class="xsmall muted">Payments</p>
+            <dl class="totals">
+              <dt>UPI</dt><dd>₹600.00</dd>
+              <dt data-state-only="default void">Cash</dt><dd data-state-only="default void">₹510.00</dd>
+            </dl>
+          </div>
+        </div>
+
+        <p class="small muted" data-state-only="void">Reason for void: Billed twice by mistake</p>
+
+        <footer class="doc-foot">
+          <span>This is a computer-generated bill and does not need a signature.</span>
+        </footer>
+      </article>
+    </div>
+
+    <!-- Loading: shaped like the bill -->
+    <div class="doc" data-state-only="loading" aria-busy="true">
+      <span class="sr-only">Loading bill</span>
+      <div class="between"><span class="skeleton sk-title"></span><span class="skeleton sk-line" style="width:140px"></span></div>
+      <span class="skeleton sk-line" style="width:60%"></span>
+      <span class="skeleton sk-block"></span>
+      <span class="skeleton sk-line" style="width:35%;margin-inline-start:auto"></span>
+      <span class="skeleton sk-line" style="width:25%;margin-inline-start:auto"></span>
+    </div>
+
+    <!-- ═════ Side column ═════ -->
+    <aside class="stack" aria-label="Bill actions" data-state-only="default due void">
+
+      <section class="card" aria-labelledby="status-h">
+        <div class="card-header">
+          <h2 id="status-h">Status</h2>
+          <span class="chip chip-success chip-dot" data-state-only="default">Paid</span>
+          <span class="chip chip-warning chip-dot" data-state-only="due">Part paid</span>
+          <span class="chip chip-dot" data-state-only="void">Void</span>
+        </div>
+        <div class="card-body stack-sm">
+          <dl class="totals">
+            <dt>Total</dt><dd><strong>₹1,110.00</strong></dd>
+            <dt data-state-only="default due">Paid</dt>
+            <dd data-state-only="default">₹1,110.00</dd>
+            <dd data-state-only="due">₹600.00</dd>
+            <dt data-state-only="default due">Balance due</dt>
+            <dd data-state-only="default"><strong>₹0.00</strong></dd>
+            <dd data-state-only="due"><strong>₹510.00</strong></dd>
+          </dl>
+          <p class="small text-2" data-state-only="void">Voided 27/11/2026 by Meena R. Billed twice by mistake.</p>
+          <!-- proposal: the bill stores who made it (createdBy) but the screen doesn't show it today -->
+          <p class="small muted">Billed by Karthik S. at T. Nagar (main)</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="pay-h">
+        <div class="card-header"><h2 id="pay-h">Payments</h2></div>
+        <ul class="list-plain list-rows">
+          <li><span class="cluster"><i data-icon="phone" class="icon-inline"></i>UPI</span><span class="num">₹600.00</span></li>
+          <li data-state-only="default void"><span class="cluster"><i data-icon="cash" class="icon-inline"></i>Cash</span><span class="num">₹510.00</span></li>
+        </ul>
+        <div class="card-footer" data-state-only="due">
+          <button class="btn btn-secondary btn-block" type="button" data-open-modal="payment" aria-haspopup="dialog"><i data-icon="plus"></i>Record payment</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ret-h" data-state-only="default due">
+        <div class="card-header"><h2 id="ret-h">Returns</h2></div>
+        <div class="card-body stack-sm">
+          <p class="small muted">No items returned from this bill yet.</p>
+          <a class="btn btn-secondary" href="pos.html?step=return"><i data-icon="undo"></i>Return items</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="fix-h" data-state-only="default due">
+        <div class="card-header"><h2 id="fix-h">Correct this bill</h2></div>
+        <div class="card-body stack-sm">
+          <p class="small text-2">Void a bill that was made by mistake. Use a return when goods come back.</p>
+          <button class="btn btn-danger-ghost" type="button" data-open-modal="void" aria-haspopup="dialog"><i data-icon="ban"></i>Void bill</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Loading: side column -->
+    <div class="stack" data-state-only="loading" aria-hidden="true">
+      <div class="card card-pad stack-sm"><span class="skeleton sk-line" style="width:40%"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line" style="width:70%"></span></div>
+      <div class="card card-pad stack-sm"><span class="skeleton sk-line" style="width:35%"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line" style="width:80%"></span></div>
+      <div class="card card-pad stack-sm"><span class="skeleton sk-line" style="width:50%"></span><span class="skeleton sk-line" style="width:90%"></span></div>
+    </div>
+  </div>
+
+  <!-- ═════ Void dialog ═════ -->
+  <div class="overlay" data-modal="void" role="dialog" aria-modal="true" aria-labelledby="void-h" aria-describedby="void-d" hidden>
+    <div class="dialog">
+      <div class="dialog-header">
+        <h2 id="void-h">Void bill <span class="mono">INV/26-27/0042</span>?</h2>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+      </div>
+      <div class="dialog-body">
+        <p id="void-d"><span class="mono">INV/26-27/0042</span> for ₹1,110.00 keeps its number but no longer counts in sales reports. Stock isn't changed, so if goods came back, return the items instead. This can't be undone.</p>
+        <div class="field">
+          <label class="label" for="void-reason">Reason</label>
+          <textarea class="textarea" id="void-reason" required maxlength="300" aria-describedby="void-reason-hint"></textarea>
+          <span class="hint" id="void-reason-hint">Required. Printed on the voided bill.</span>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal>Keep bill</button>
+        <button class="btn btn-danger" type="button" data-open-modal="toast-voided"><i data-icon="ban"></i>Void INV/26-27/0042</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ Record payment dialog (state "due": ₹510.00 still to collect) ═════ -->
+  <div class="overlay" data-modal="payment" role="dialog" aria-modal="true" aria-labelledby="rp-h" aria-describedby="rp-d" hidden>
+    <div class="dialog">
+      <div class="dialog-header">
+        <h2 id="rp-h">Record payment</h2>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+      </div>
+      <div class="dialog-body">
+        <p id="rp-d">Balance due on <span class="mono">INV/26-27/0042</span> is ₹510.00.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="rp-method">Method</label>
+            <div class="select-wrap">
+              <select class="select" id="rp-method">
+                <option selected>Cash</option>
+                <option>UPI</option>
+                <option>Card</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="rp-amount">Amount<span class="sr-only"> in rupees</span></label>
+            <div class="affix">
+              <span class="addon" aria-hidden="true">₹</span>
+              <input class="input" id="rp-amount" inputmode="decimal" value="510.00" autocomplete="off" aria-describedby="rp-amount-hint">
+            </div>
+            <span class="hint" id="rp-amount-hint">Up to ₹510.00</span>
+          </div>
+          <!-- Shown only when the method isn't Cash -->
+          <div class="field span-2">
+            <label class="label" for="rp-ref">Reference <span class="optional">(optional)</span></label>
+            <input class="input" id="rp-ref" maxlength="80" placeholder="UPI or card reference" autocomplete="off">
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" type="button" data-open-modal="toast-paid">Record ₹510.00</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ Toasts ═════ -->
+  <div class="toast-region" data-modal="toast-voided" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Bill INV/26-27/0042 voided</div><div>It no longer counts in sales reports.</div></div></div>
+  </div>
+  <div class="toast-region" data-modal="toast-paid" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Payment recorded</div><div>₹510.00 in cash. INV/26-27/0042 is now paid.</div></div></div>
+  </div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All screens · Samran One "Carbon Copy" mockups</title>
+  <meta name="description" content="Index of every Samran One mockup screen and state.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+  <style>
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4); }
+    .gallery .card { padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
+    .gallery h3 { font-size: var(--fs-body); }
+    .gallery .variants { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: var(--fs-sm); }
+    .gallery .file { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+    .intro { display: grid; gap: var(--s-3); max-width: 760px; margin-block-end: var(--s-10); }
+    .v11-new { margin-block: var(--s-5) var(--s-3); max-width: 72ch; }
+  </style>
+</head>
+<body data-page-ht>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="page">
+  <div class="intro">
+    <a class="brand" href="index.html" style="padding:0"><img src="../../../public/samran-one-mark.svg" alt="" width="26" height="26"><span>samran one</span></a>
+    <h1>Carbon Copy v1.1: every screen</h1>
+    <p class="text-2">Hi-fi HTML mockups for Samran One. Each screen is responsive and has light and dark themes. Add <span class="mono">?theme=dark</span>, <span class="mono">?state=empty</span>, <span class="mono">?accents=0</span> or <span class="mono">?chrome=0</span> to any link. The dashed panel at the bottom of each screen holds the mockup controls; it isn't part of the product.</p>
+    <ul class="tick-list small v11-new" aria-label="What changed in v1.1">
+      <li><span class="tick" aria-hidden="true"></span><span><strong>Signal green.</strong> <span class="mono">#AADE4A</span> is now the main action and every selected state: buttons, navigation, switches, choices, tabs, meters and one green feature figure per screen.</span></li>
+      <li><span class="tick" aria-hidden="true"></span><span><strong>Halftone everywhere, quietly.</strong> Dots that change size across a field, behind every page, around empty states and on the landing page.</span></li>
+      <li><span class="tick" aria-hidden="true"></span><span><strong>Interactive sign-in.</strong> The brand panel reacts to the cursor, clicks and typing, with a pause control and a still version for reduced motion.</span></li>
+    </ul>
+    <p class="cluster small" style="gap: var(--s-4)"><a href="states.html#signatures">See the signatures</a><a href="CHANGES.md">What changed and why</a><a href="../index.html">Previous version (v1.0)</a></p>
+  </div>
+
+  <section aria-labelledby="g1"><div class="section-title"><h2 id="g1">Public and first run</h2></div>
+    <div class="gallery">
+      <a class="card" href="landing.html"><span class="file">landing.html</span><h3>Landing page</h3><p class="small muted">Proposal. Hero with the live counter, billing, stock, reports, team and languages, close.</p></a>
+      <div class="card"><span class="file">sign-in.html, sign-up.html</span><h3>Sign in and create account</h3><div class="variants"><a href="sign-in.html">Sign in</a><a href="sign-up.html">Create account</a><a href="sign-in.html?state=error">Field error</a></div></div>
+      <div class="card"><span class="file">onboarding.html</span><h3>Onboarding</h3><div class="variants"><a href="onboarding.html">1 Start</a><a href="onboarding.html?step=business">2 Business</a><a href="onboarding.html?step=company">3 Company details</a><a href="onboarding.html?step=company&amp;state=error">3 with errors</a><a href="onboarding.html?step=review">4 Review</a></div></div>
+      <div class="card"><span class="file">invite.html</span><h3>Accept an invitation</h3><div class="variants"><a href="invite.html">Valid</a><a href="invite.html?state=expired">Expired</a><a href="invite.html?state=used">Already used</a></div></div>
+      <div class="card"><span class="file">privacy.html</span><h3>Privacy notice and data request</h3><div class="variants"><a href="privacy.html">Form</a><a href="privacy.html?state=sent">Sent</a><a href="privacy.html?state=error">Error</a></div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="g2"><div class="section-title"><h2 id="g2">Workspace</h2></div>
+    <div class="gallery">
+      <div class="card"><span class="file">home.html</span><h3>Home</h3><div class="variants"><a href="home.html">Default</a><a href="home.html?state=empty">New workspace</a><a href="home.html?state=loading">Loading</a><a href="home.html?state=error">Error</a><a href="home.html?state=readonly">Trial ended</a></div></div>
+      <div class="card"><span class="file">pos.html</span><h3>Counter</h3><div class="variants"><a href="pos.html">Bill</a><a href="pos.html?step=payment">Payment</a><a href="pos.html?step=receipt">Completed</a><a href="pos.html?step=return">Return</a><a href="pos.html?modal=discard">Discard</a><a href="pos.html?modal=recent">Recent bills</a><a href="pos.html?state=empty">Empty</a></div></div>
+      <div class="card"><span class="file">bills.html, bill.html</span><h3>Bills</h3><div class="variants"><a href="bills.html">List</a><a href="bills.html?state=empty">Empty</a><a href="bills.html?state=loading">Loading</a><a href="bill.html">Bill</a><a href="bill.html?modal=void">Void</a></div></div>
+      <div class="card"><span class="file">customers.html, customer.html</span><h3>Customers</h3><div class="variants"><a href="customers.html">List</a><a href="customers.html?state=empty">Empty</a><a href="customer.html">Customer</a></div></div>
+      <div class="card"><span class="file">products.html, product.html</span><h3>Products</h3><div class="variants"><a href="products.html">List</a><a href="products.html?state=empty">Empty</a><a href="product.html">Product</a></div></div>
+      <div class="card"><span class="file">stock*.html</span><h3>Stock</h3><div class="variants"><a href="stock.html">Levels</a><a href="stock-movements.html">Movements</a><a href="stock-product.html">One product</a></div></div>
+      <div class="card"><span class="file">reports.html</span><h3>Reports</h3><div class="variants"><a href="reports.html">This week</a><a href="reports.html?state=empty">Empty</a><a href="reports.html?state=loading">Loading</a><a href="reports.html?state=error">Error</a></div></div>
+      <div class="card"><span class="file">settings.html</span><h3>Settings</h3><div class="variants"><a href="settings.html">Business</a><a href="settings.html?section=branches">Branches</a><a href="settings.html?section=team">Team</a><a href="settings.html?section=permissions">Permissions</a><a href="settings.html?section=modules">Modules</a><a href="settings.html?section=billing">Plan and billing</a><a href="settings.html?section=referrals">Referrals</a><a href="settings.html?section=privacy">Privacy</a><a href="settings.html?section=personal">Personal</a><a href="settings.html?section=activity">Activity</a></div></div>
+      <div class="card"><span class="file">admin.html</span><h3>Platform admin</h3><div class="variants"><a href="admin.html">Overview</a><a href="admin.html?section=businesses">Businesses</a><a href="admin.html?state=denied">Not authorised</a></div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="g3"><div class="section-title"><h2 id="g3">States, phones and the system</h2></div>
+    <div class="gallery">
+      <a class="card" href="states.html"><span class="file">states.html</span><h3>Shared states</h3><p class="small muted">Empty, loading, error, no access, module states, read-only, 404, toast, dialog, sheet, focus, Tamil, RTL.</p></a>
+      <a class="card" href="mobile.html"><span class="file">mobile.html</span><h3>Phone views</h3><p class="small muted">Landing, home and the counter flow at 390 × 844.</p></a>
+      <a class="card" href="../DESIGN_SYSTEM.md"><span class="file">../DESIGN_SYSTEM.md</span><h3>Design system</h3><p class="small muted">Variables, components, accents, do and don't.</p></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

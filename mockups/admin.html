@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platform administration · Samran One mockup</title>
+  <meta name="description" content="Samran One platform administration for the Samran One team: businesses, privacy requests, registers, module catalogue, templates and administrators.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <style>
+    /* Page-only: someone who is not an administrator sees no admin navigation (?state=denied). */
+    [data-state="denied"] .sidebar,
+    [data-state="denied"] .menu-btn { display: none; }
+    [data-state="denied"] .app { grid-template-columns: minmax(0, 1fr); }
+  </style>
+</head>
+<body data-shell="admin" data-nav="admin" data-title="Platform admin" data-default-section="overview" data-states="default,denied">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Platform administration</h1>
+      <p class="lede">For the Samran One team.</p>
+    </div>
+  </div>
+
+  <!-- ═════════ Not authorised ═════════ Source: src/core/admin/platform-admin.tsx -->
+  <section class="card" data-state-only="denied" aria-labelledby="denied-h">
+    <div class="notice">
+      <span class="icon-ring"><i data-icon="lock"></i></span>
+      <h2 id="denied-h">You are not authorised to open platform administration</h2>
+      <p>Platform administration is for the Samran One team. If you were invited as an administrator by email, sign in with that verified email and claim your access.</p>
+      <div class="cluster">
+        <a class="btn btn-primary" href="home.html"><i data-icon="store"></i>Return to my businesses</a>
+        <button class="btn btn-secondary" type="button"><i data-icon="key"></i>Claim administrator access</button>
+      </div>
+    </div>
+  </section>
+
+  <div data-state-only="default">
+
+    <!-- ═════════ Overview ═════════ Source: src/core/admin/admin-overview.tsx -->
+    <section class="stack" data-section-only="overview" aria-labelledby="overview-h">
+      <div class="stack-sm">
+        <h2 id="overview-h">Overview</h2>
+        <p class="small muted">Businesses by status and plan, new signups and open work.</p>
+      </div>
+
+      <!-- The real tiles are by workspace status. The brief's "Active trials 41" and "Paying 63" appear in "Businesses by plan"; "Past due" is not in the overview query. -->
+      <div class="card stats">
+        <div class="stat"><div class="stat-label">Active businesses</div><div class="stat-value">128</div><div class="stat-meta"><a href="admin.html?section=businesses">View businesses</a></div></div>
+        <div class="stat"><div class="stat-label">Suspended businesses</div><div class="stat-value">2</div><div class="stat-meta">&nbsp;</div></div>
+        <div class="stat"><div class="stat-label">Closed businesses</div><div class="stat-value">3</div><div class="stat-meta">&nbsp;</div></div>
+        <div class="stat"><div class="stat-label">New privacy requests</div><div class="stat-value">2</div><div class="stat-meta"><a href="admin.html?section=privacy">View requests</a></div></div>
+      </div>
+
+      <div class="grid grid-main-side">
+        <section class="card" aria-labelledby="signups-h">
+          <div class="card-header"><h3 id="signups-h">Recent signups</h3></div>
+          <table class="table table--stack">
+            <caption class="sr-only">Recent signups</caption>
+            <thead><tr><th scope="col">Business</th><th scope="col">Address</th><th scope="col">Status</th><th scope="col">Created</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary"><a class="row-link" href="admin.html?section=businesses">Kaveri Textiles</a></td><td data-label="Address">kaveri-textiles</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">27/11/2026</td></tr>
+              <tr><td class="cell-primary"><a class="row-link" href="admin.html?section=businesses">Sri Murugan Bakery</a></td><td data-label="Address">sri-murugan-bakery</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">26/11/2026</td></tr>
+              <tr><td class="cell-primary"><a class="row-link" href="admin.html?section=businesses">Green Leaf Pharmacy</a></td><td data-label="Address">green-leaf-pharmacy</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">25/11/2026</td></tr>
+              <tr><td class="cell-primary"><a class="row-link" href="admin.html?section=businesses&amp;modal=business">Anbu Stores</a></td><td data-label="Address">anbu-stores</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">22/11/2026</td></tr>
+              <tr><td class="cell-primary"><a class="row-link" href="admin.html?section=businesses">Coastal Mobiles</a></td><td data-label="Address">coastal-mobiles</td><td data-label="Status"><span class="chip chip-warning"><i data-icon="ban"></i>Suspended</span></td><td data-label="Created">19/11/2026</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" aria-labelledby="byplan-h">
+          <div class="card-header"><h3 id="byplan-h">Businesses by plan</h3></div>
+          <table class="table table--stack">
+            <caption class="sr-only">Businesses by plan</caption>
+            <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Businesses</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">Trial</td><td data-label="Businesses" class="num">41</td></tr>
+              <tr><td class="cell-primary">Essential</td><td data-label="Businesses" class="num">24</td></tr>
+              <tr><td class="cell-primary">Growth</td><td data-label="Businesses" class="num">30</td></tr>
+              <tr><td class="cell-primary">Scale</td><td data-label="Businesses" class="num">9</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </section>
+
+    <!-- ═════════ Businesses ═════════ Source: src/core/admin/admin-workspaces.tsx -->
+    <section class="stack" data-section-only="businesses" aria-labelledby="biz-h">
+      <div class="stack-sm">
+        <h2 id="biz-h">Businesses</h2>
+        <p class="small muted">Find a business, review it, suspend or reactivate it and grant limits.</p>
+      </div>
+
+      <div class="toolbar" style="align-items: flex-end">
+        <div class="field" style="flex: 1 1 260px; max-width: 420px">
+          <label class="label" for="biz-search">Search businesses</label>
+          <div class="search"><i data-icon="search"></i><input class="input" id="biz-search" type="search" placeholder="Name or workspace address"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="biz-status">Status</label>
+          <div class="select-wrap"><select class="select" id="biz-status"><option selected>All statuses</option><option>Active</option><option>Suspended</option><option>Closed</option></select></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Businesses</caption>
+          <thead><tr><th scope="col">Business</th><th scope="col">Address</th><th scope="col">Product</th><th scope="col">Status</th><th scope="col">Created</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary"><strong>Kaveri Textiles</strong></td><td data-label="Address">kaveri-textiles</td><td data-label="Product">Point of sale (POS)</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">27/11/2026</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Open business: Kaveri Textiles">Open business</button></td></tr>
+            <tr><td class="cell-primary"><strong>Sri Murugan Bakery</strong></td><td data-label="Address">sri-murugan-bakery</td><td data-label="Product">Point of sale (POS)</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">26/11/2026</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Open business: Sri Murugan Bakery">Open business</button></td></tr>
+            <tr><td class="cell-primary"><strong>Green Leaf Pharmacy</strong></td><td data-label="Address">green-leaf-pharmacy</td><td data-label="Product">Point of sale (POS)</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">25/11/2026</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Open business: Green Leaf Pharmacy">Open business</button></td></tr>
+            <tr><td class="cell-primary"><strong>Anbu Stores</strong></td><td data-label="Address">anbu-stores</td><td data-label="Product">Point of sale (POS)</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Created">22/11/2026</td><td data-label="Actions" class="num"><button class="btn btn-secondary btn-sm" type="button" data-open-modal="business" aria-label="Open business: Anbu Stores">Open business</button></td></tr>
+            <tr><td class="cell-primary"><strong>Coastal Mobiles</strong></td><td data-label="Address">coastal-mobiles</td><td data-label="Product">Point of sale (POS)</td><td data-label="Status"><span class="chip chip-warning"><i data-icon="ban"></i>Suspended</span></td><td data-label="Created">19/11/2026</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Open business: Coastal Mobiles">Open business</button></td></tr>
+            <tr><td class="cell-primary"><strong>Velan Hardware</strong></td><td data-label="Address">velan-hardware</td><td data-label="Product">Point of sale (POS)</td><td data-label="Status"><span class="chip"><i data-icon="archive"></i>Closed</span></td><td data-label="Created">02/10/2026</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Open business: Velan Hardware">Open business</button></td></tr>
+          </tbody>
+        </table>
+        <div class="table-footer"><span>Showing 6 businesses</span><button class="btn btn-secondary btn-sm" type="button">Show more</button></div>
+      </div>
+    </section>
+
+    <!-- ═════════ Privacy requests ═════════ Source: src/core/admin/admin-privacy.tsx -->
+    <section class="stack" data-section-only="privacy" aria-labelledby="pr-h">
+      <div class="stack-sm">
+        <h2 id="pr-h">Privacy requests</h2>
+        <p class="small muted">Verify, route and complete personal data requests within their due dates.</p>
+      </div>
+      <div class="field" style="max-width: 240px">
+        <label class="label" for="pr-status">Status</label>
+        <div class="select-wrap"><select class="select" id="pr-status"><option selected>All statuses</option><option>Received</option><option>Verified</option><option>In progress</option><option>Completed</option><option>Declined</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Privacy requests</caption>
+          <thead><tr><th scope="col">Requester</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary">priya.n@example.com<span class="sub">Green Leaf Pharmacy</span></td><td data-label="Type">See my personal data</td><td data-label="Status"><span class="chip chip-outline">Received</span></td><td data-label="Due">26/12/2026</td><td data-label="Actions" class="num"><button class="btn btn-secondary btn-sm" type="button">Open request</button></td></tr>
+            <tr><td class="cell-primary">r.kumar@example.com<span class="sub">Anbu Stores</span></td><td data-label="Type">Erase my personal data</td><td data-label="Status"><span class="chip chip-info">In progress</span></td><td data-label="Due">20/12/2026</td><td data-label="Actions" class="num"><button class="btn btn-secondary btn-sm" type="button">Open request</button></td></tr>
+            <tr><td class="cell-primary">owner@kaveritextiles.example<span class="sub">Kaveri Textiles</span></td><td data-label="Type">Correct my personal data</td><td data-label="Status"><span class="chip chip-info">Verified</span></td><td data-label="Due">18/12/2026</td><td data-label="Actions" class="num"><button class="btn btn-secondary btn-sm" type="button">Open request</button></td></tr>
+            <tr><td class="cell-primary">s.devi@example.com<span class="sub">Sri Murugan Bakery</span></td><td data-label="Type">Raise a grievance</td><td data-label="Status"><span class="chip chip-success"><i data-icon="check"></i>Completed</span></td><td data-label="Due">—</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button">Open request</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═════════ Incidents and vendors ═════════ Source: src/core/admin/admin-registers.tsx -->
+    <section class="stack" data-section-only="registers" aria-labelledby="reg-h">
+      <div class="stack-sm">
+        <h2 id="reg-h">Incidents and vendors</h2>
+        <p class="small muted">Personal data breach incidents and the service providers that process personal data.</p>
+      </div>
+
+      <div class="section-title" style="margin-block-end: 0"><h3>Incidents</h3><button class="btn btn-secondary btn-sm" type="button"><i data-icon="plus"></i>Record incident</button></div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Incidents</caption>
+          <thead><tr><th scope="col">Incident</th><th scope="col">Detected</th><th scope="col">Board report due</th><th scope="col">Status</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary">Sign-in attempts from an unknown network</td><td data-label="Detected">25/11/2026 22:05</td><td data-label="Board report due">28/11/2026</td><td data-label="Status"><span class="chip chip-warning"><i data-icon="shield"></i>Contained</span></td><td data-label="Actions" class="num"><button class="btn btn-secondary btn-sm" type="button">Update incident</button></td></tr>
+            <tr><td class="cell-primary">Bill email sent to the wrong customer</td><td data-label="Detected">12/11/2026 14:20</td><td data-label="Board report due">15/11/2026</td><td data-label="Status"><span class="chip">Closed</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button">Update incident</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title" style="margin-block: var(--s-4) 0"><h3>Service providers</h3><button class="btn btn-secondary btn-sm" type="button"><i data-icon="plus"></i>Add service provider</button></div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Service providers</caption>
+          <thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">Status</th><th scope="col">Reviewed</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary">Razorpay</td><td data-label="Purpose">Subscription payments</td><td data-label="Status"><span class="chip chip-success"><i data-icon="check"></i>Approved</span></td><td data-label="Reviewed">01/10/2026</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button">Update provider</button></td></tr>
+            <tr><td class="cell-primary">Convex</td><td data-label="Purpose">Database and backend hosting</td><td data-label="Status"><span class="chip chip-success"><i data-icon="check"></i>Approved</span></td><td data-label="Reviewed">01/10/2026</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button">Update provider</button></td></tr>
+            <tr><td class="cell-primary">Cloudflare</td><td data-label="Purpose">Web hosting and content delivery</td><td data-label="Status"><span class="chip chip-outline">Not approved</span></td><td data-label="Reviewed">—</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button">Update provider</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═════════ Module catalogue ═════════ Source: src/core/admin/admin-catalogue.tsx, convex/core/modules/catalogue.ts -->
+    <section class="stack" data-section-only="catalogue" aria-labelledby="cat-h">
+      <div class="stack-sm">
+        <h2 id="cat-h">Module catalogue</h2>
+        <p class="small muted">Names, descriptions, status, dependencies and connections of modules.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Module catalogue</caption>
+          <thead><tr><th scope="col">Module</th><th scope="col">Status</th><th scope="col">Depends on</th><th scope="col">Provides</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary"><strong>Point of sale (POS)</strong> <span class="mono-sm">pos</span><span class="sub">For shops and counters that sell products.</span></td><td data-label="Status"><span class="chip chip-success chip-dot">Published</span></td><td data-label="Depends on"><span class="mono-sm">customers, catalogue, invoicing, inventory, reporting</span></td><td data-label="Provides"><span class="mono-sm">sale</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit module: Point of sale (POS)"><i data-icon="pencil"></i>Edit module</button></td></tr>
+            <tr><td class="cell-primary"><strong>Stock tracking</strong> <span class="mono-sm">inventory</span><span class="sub">Opening stock, stock counts and product movements.</span></td><td data-label="Status"><span class="chip chip-success chip-dot">Published</span></td><td data-label="Depends on"><span class="mono-sm">catalogue</span></td><td data-label="Provides"><span class="mono-sm">stockMovement</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit module: Stock tracking"><i data-icon="pencil"></i>Edit module</button></td></tr>
+            <tr><td class="cell-primary"><strong>Basic reports</strong> <span class="mono-sm">reporting</span><span class="sub">Sales and outstanding balances.</span></td><td data-label="Status"><span class="chip chip-success chip-dot">Published</span></td><td data-label="Depends on"><span class="mono-sm">invoicing</span></td><td data-label="Provides">—</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit module: Basic reports"><i data-icon="pencil"></i>Edit module</button></td></tr>
+            <tr><td class="cell-primary"><strong>Purchases and supplier bills</strong> <span class="mono-sm">purchasing</span><span class="sub">Buy stock and manage supplier bills and payments.</span></td><td data-label="Status"><span class="chip chip-success chip-dot">Published</span></td><td data-label="Depends on"><span class="mono-sm">catalogue</span></td><td data-label="Provides"><span class="mono-sm">supplierBill</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit module: Purchases and supplier bills"><i data-icon="pencil"></i>Edit module</button></td></tr>
+            <tr><td class="cell-primary"><strong>Voice billing</strong> <span class="mono-sm">voiceBilling</span><span class="sub">Voice bills, wallets and usage.</span></td><td data-label="Status"><span class="chip chip-outline">Draft</span></td><td data-label="Depends on"><span class="mono-sm">pos</span></td><td data-label="Provides"><span class="mono-sm">voiceBill</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit module: Voice billing"><i data-icon="pencil"></i>Edit module</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═════════ Templates ═════════ Source: src/core/admin/admin-templates.tsx -->
+    <section class="stack" data-section-only="templates" aria-labelledby="tpl-h">
+      <div class="between" style="flex-wrap: wrap">
+        <div class="stack-sm">
+          <h2 id="tpl-h">Templates</h2>
+          <p class="small muted">Industry setups, document layouts and notification texts.</p>
+        </div>
+        <button class="btn btn-primary" type="button"><i data-icon="plus"></i>Add template</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Templates</caption>
+          <thead><tr><th scope="col">Key</th><th scope="col">Kind</th><th scope="col">Module</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary"><span class="mono">retail-grocery</span></td><td data-label="Kind">Industry setup</td><td data-label="Module"><span class="mono-sm">pos</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit template retail-grocery"><i data-icon="pencil"></i>Edit template</button></td></tr>
+            <tr><td class="cell-primary"><span class="mono">gst-invoice-a4</span></td><td data-label="Kind">Document layout</td><td data-label="Module"><span class="mono-sm">invoicing</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit template gst-invoice-a4"><i data-icon="pencil"></i>Edit template</button></td></tr>
+            <tr><td class="cell-primary"><span class="mono">receipt-80mm</span></td><td data-label="Kind">Document layout</td><td data-label="Module"><span class="mono-sm">pos</span></td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit template receipt-80mm"><i data-icon="pencil"></i>Edit template</button></td></tr>
+            <tr><td class="cell-primary"><span class="mono">invitation-email</span></td><td data-label="Kind">Notification text</td><td data-label="Module">—</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit template invitation-email"><i data-icon="pencil"></i>Edit template</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═════════ Administrators ═════════ Source: src/core/admin/admin-admins.tsx -->
+    <section class="stack" data-section-only="admins" aria-labelledby="adm-h">
+      <div class="stack-sm">
+        <h2 id="adm-h">Administrators</h2>
+        <p class="small muted">Who can open platform administration, and with which role.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Administrators</caption>
+          <thead><tr><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Added</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary">arun@samranone.example</td><td data-label="Role">Platform owner</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Added">01/06/2026</td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Revoke access: arun@samranone.example">Revoke access</button></td></tr>
+            <tr><td class="cell-primary">meena.r@samranone.example</td><td data-label="Role">Support</td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Added">15/09/2026</td><td data-label="Actions" class="num"><span class="small muted">You</span></td></tr>
+            <tr><td class="cell-primary">finance@samranone.example</td><td data-label="Role">Finance</td><td data-label="Status"><span class="chip chip-warning"><i data-icon="hourglass"></i>Not claimed yet</span></td><td data-label="Added">20/11/2026</td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" data-open-modal="admin-revoke" aria-label="Revoke access: finance@samranone.example">Revoke access</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="card" aria-labelledby="add-admin-h">
+        <div class="card-header"><h3 id="add-admin-h">Add an administrator</h3></div>
+        <div class="card-body form-grid">
+          <div class="field"><label class="label" for="adm-email">Email</label><input class="input" id="adm-email" type="email"></div>
+          <div class="field"><label class="label" for="adm-role">Role</label><div class="select-wrap"><select class="select" id="adm-role"><option>Platform owner</option><option selected>Support</option><option>Finance</option></select></div></div>
+        </div>
+        <div class="card-footer"><button class="btn btn-primary" type="button">Add administrator</button></div>
+      </section>
+    </section>
+
+  </div>
+</main>
+
+<!-- ═════════ Business detail (side sheet) ═════════ Source: admin-workspaces.tsx, admin-entitlements.tsx -->
+<div class="overlay" data-modal="business" role="dialog" aria-modal="true" aria-labelledby="bizd-title" aria-describedby="bizd-desc" hidden>
+  <aside class="sheet">
+    <div class="sheet-header">
+      <h2 id="bizd-title">Anbu Stores</h2>
+      <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="sheet-body">
+      <p id="bizd-desc" class="small text-2">Review this business and act on it as the platform team.</p>
+      <dl class="dl">
+        <dt>Workspace address</dt><dd>anbu-stores</dd>
+        <dt>Status</dt><dd><span class="chip chip-success chip-dot">Active</span></dd>
+        <dt>Legal name</dt><dd>Anbu Stores</dd>
+        <dt>Owner</dt><dd>meena@anbustores.example</dd>
+        <dt>People</dt><dd>2 active, 1 invited, 1 disabled</dd>
+        <dt>Legal holds</dt><dd>0</dd>
+        <dt>Created</dt><dd>22/11/2026</dd>
+      </dl>
+
+      <div class="card card-pad stack-sm">
+        <div class="field">
+          <label class="label" for="suspend-reason">Reason for suspending (10-500 characters)</label>
+          <textarea class="textarea" id="suspend-reason" rows="2" minlength="10" maxlength="500"></textarea>
+        </div>
+        <!-- proposal: the code suspends straight from this form; the confirm dialog follows backlog #1 -->
+        <div><button class="btn btn-danger" type="button" data-open-modal="suspend"><i data-icon="ban"></i>Suspend business</button></div>
+      </div>
+
+      <h3>Subscriptions</h3>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Subscriptions</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col">Status</th><th scope="col" class="num">Quantity</th><th scope="col">Period</th><th scope="col">Provider</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary">Growth</td><td data-label="Status"><span class="chip chip-info">Trial</span></td><td data-label="Quantity" class="num">1</td><td data-label="Period">22/11/2026 to 06/12/2026</td><td data-label="Provider">Manual</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Modules</h3>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Installed modules</caption>
+          <thead><tr><th scope="col">Module</th><th scope="col">Status</th><th scope="col">Version</th><th scope="col">Installed</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary"><span class="mono-sm">pos</span></td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Version">1</td><td data-label="Installed">22/11/2026</td></tr>
+            <tr><td class="cell-primary"><span class="mono-sm">inventory</span></td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Version">1</td><td data-label="Installed">22/11/2026</td></tr>
+            <tr><td class="cell-primary"><span class="mono-sm">reporting</span></td><td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td><td data-label="Version">1</td><td data-label="Installed">22/11/2026</td></tr>
+            <tr><td class="cell-primary"><span class="mono-sm">purchasing</span></td><td data-label="Status"><span class="chip chip-warning"><i data-icon="hourglass"></i>Being set up</span></td><td data-label="Version">1</td><td data-label="Installed">25/11/2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Limits and overrides</h3>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Effective limits</caption>
+          <thead><tr><th scope="col">Module</th><th scope="col">Limit</th><th scope="col" class="num">Effective value</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary">General</td><td data-label="Limit"><span class="mono-sm">seats</span></td><td data-label="Effective value" class="num">5</td></tr>
+            <tr><td class="cell-primary">General</td><td data-label="Limit"><span class="mono-sm">branches</span></td><td data-label="Effective value" class="num">2</td></tr>
+            <tr><td class="cell-primary">General</td><td data-label="Limit"><span class="mono-sm">storage_gb</span></td><td data-label="Effective value" class="num">5</td></tr>
+            <tr><td class="cell-primary"><span class="mono-sm">ai</span></td><td data-label="Limit"><span class="mono-sm">credits_monthly</span></td><td data-label="Effective value" class="num">200</td></tr>
+            <tr><td class="cell-primary"><span class="mono-sm">reporting</span></td><td data-label="Limit"><span class="mono-sm">advanced_analytics</span></td><td data-label="Effective value" class="num">1</td></tr>
+            <tr><td class="cell-primary"><span class="mono-sm">voiceBilling</span></td><td data-label="Limit"><span class="mono-sm">voice_bills_monthly</span></td><td data-label="Effective value" class="num">1200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <caption class="sr-only">Overrides</caption>
+          <thead><tr><th scope="col">Override</th><th scope="col" class="num">Value</th><th scope="col">Valid until</th><th scope="col">Reference</th><th scope="col" class="num">Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary"><span class="mono-sm">ai.credits_monthly</span></td><td data-label="Value" class="num">200</td><td data-label="Valid until">31/12/2026</td><td data-label="Reference"><span class="mono-sm">SUP-1042</span></td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="End override ai.credits_monthly">End override</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card-pad stack-sm">
+        <h4>Grant an override</h4>
+        <div class="field"><label class="label" for="ov-key">Limit key</label><input class="input mono" id="ov-key" placeholder="branches"></div>
+        <div class="field"><label class="label" for="ov-module">Module key (blank for general limits)</label><input class="input mono" id="ov-module"></div>
+        <div class="field"><label class="label" for="ov-value">Value</label><input class="input" id="ov-value" inputmode="numeric"></div>
+        <div class="field"><label class="label" for="ov-until">Valid until (optional)</label><input class="input" id="ov-until" type="date"></div>
+        <div class="field"><label class="label" for="ov-ref">Operator reference</label><input class="input" id="ov-ref"></div>
+        <div><button class="btn btn-secondary" type="button">Grant override</button></div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Close details</button>
+    </div>
+  </aside>
+</div>
+
+<div class="overlay" data-modal="suspend" role="dialog" aria-modal="true" aria-labelledby="suspend-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="suspend-title">Suspend Anbu Stores?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body"><p>Everyone at Anbu Stores loses access to the workspace, including the counter at both branches, until a platform administrator reactivates it. Nothing is deleted, and you can reactivate it later with a reason.</p></div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-open-modal="business">Keep business active</button>
+      <button class="btn btn-danger" type="button">Suspend business</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" data-modal="admin-revoke" role="dialog" aria-modal="true" aria-labelledby="revoke-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="revoke-title">Revoke administrator access for finance@samranone.example?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body"><p>Their invitation stops working and they can't open platform administration. You can add them again later.</p></div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Keep access</button>
+      <button class="btn btn-danger" type="button">Revoke access</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

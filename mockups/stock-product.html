@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toor dal 1 kg stock · Samran One mockup</title>
+  <meta name="description" content="Samran One product stock: current stock of one product at the branch, an adjust form and its movement history.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+</head>
+<body data-shell="app" data-nav="stock" data-title="Toor dal 1 kg" data-states="default,untracked,loading,error">
+<main id="main" class="page">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="stock.html">Stock levels</a><i data-icon="chevron-right"></i><span aria-current="page">Toor dal 1 kg</span>
+  </nav>
+
+  <div class="page-header">
+    <div>
+      <h1>Toor dal 1 kg</h1>
+      <p class="lede">Stock at T. Nagar (main).</p>
+    </div>
+    <div class="page-actions" data-state-only="default loading error">
+      <button class="btn btn-secondary" type="button" data-open-modal="opening"><i data-icon="plus"></i>Set opening stock</button>
+    </div>
+  </div>
+
+  <!-- Untracked product. Source: src/modules/inventory/pages/stock-detail.tsx -->
+  <div class="banner banner-info" data-state-only="untracked" style="margin-block-end: var(--s-6)">
+    <i data-icon="info"></i>
+    <div class="body"><span class="title">This product does not track stock</span><span class="text-2">Turn on stock tracking in the catalogue to count it.</span></div>
+    <div class="actions"><a class="btn btn-secondary btn-sm" href="products.html">Open product</a></div>
+  </div>
+
+  <div class="grid grid-2">
+    <section class="card" aria-labelledby="current-h">
+      <div class="card-header"><h2 id="current-h">Current stock</h2></div>
+      <div class="card-body stack" data-state-only="default untracked">
+        <div class="between">
+          <span class="amount-xl">4 <span class="muted small">pack</span></span>
+          <span class="chip chip-warning"><i data-icon="alert"></i>Low stock</span>
+        </div>
+        <dl class="dl">
+          <dt>Last change</dt><dd>27/11/2026 10:42</dd>
+          <dt>Low stock at</dt><dd>5 or fewer</dd>
+        </dl>
+      </div>
+      <div class="card-body stack-sm" data-state-only="loading" aria-busy="true" aria-label="Loading current stock">
+        <span class="skeleton sk-value" style="width:35%"></span>
+        <span class="skeleton sk-line" style="width:60%"></span>
+        <span class="skeleton sk-line" style="width:45%"></span>
+      </div>
+      <div class="card-body" data-state-only="error"><p class="small muted">Not available until the stock level loads.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="adjust-h" data-state-only="default loading error">
+      <div class="card-header"><h2 id="adjust-h">Adjust stock</h2></div>
+      <div class="card-body stack">
+        <div class="field">
+          <label class="label" for="adjust-qty">Change in quantity</label>
+          <input class="input" id="adjust-qty" inputmode="decimal" autocomplete="off" placeholder="+5 / −2" aria-describedby="adjust-qty-hint" required>
+          <p class="hint" id="adjust-qty-hint">Add stock with a plain number. Remove stock with a minus sign, for example −2 for damaged items.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="adjust-note">Note</label>
+          <input class="input" id="adjust-note" maxlength="300" required>
+        </div>
+        <div><button class="btn btn-primary" type="button">Adjust stock</button></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" aria-labelledby="moves-h">
+    <div class="section-title"><h2 id="moves-h">Movements</h2><span class="small muted">All branches</span></div>
+
+    <div class="table-wrap" data-state-only="default untracked">
+      <table class="table table--stack">
+        <caption class="sr-only">Stock movements of Toor dal 1 kg, newest first</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Reason</th>
+            <th scope="col" class="num">Quantity</th>
+            <th scope="col">Branch</th>
+            <th scope="col">Source</th>
+            <th scope="col">Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-primary">27/11/2026 10:42</td>
+            <td data-label="Reason"><span class="chip">Sale</span></td>
+            <td data-label="Quantity" class="num">−2</td>
+            <td data-label="Branch">T. Nagar (main)</td>
+            <td data-label="Source"><a class="mono" href="bill.html">INV/26-27/0042</a></td>
+            <td data-label="Note">—</td>
+          </tr>
+          <tr>
+            <td class="cell-primary">26/11/2026 19:05</td>
+            <td data-label="Reason"><span class="chip">Sale</span></td>
+            <td data-label="Quantity" class="num">−3</td>
+            <td data-label="Branch">Adyar</td>
+            <td data-label="Source"><a class="mono" href="bill.html">INV/26-27/0038</a></td>
+            <td data-label="Note">—</td>
+          </tr>
+          <tr>
+            <td class="cell-primary">26/11/2026 11:20</td>
+            <td data-label="Reason"><span class="chip">Sale</span></td>
+            <td data-label="Quantity" class="num">−5</td>
+            <td data-label="Branch">T. Nagar (main)</td>
+            <td data-label="Source"><a class="mono" href="bill.html">INV/26-27/0029</a></td>
+            <td data-label="Note">—</td>
+          </tr>
+          <tr>
+            <td class="cell-primary">24/11/2026 12:30</td>
+            <td data-label="Reason"><span class="chip chip-success">Return</span></td>
+            <td data-label="Quantity" class="num">+1</td>
+            <td data-label="Branch">T. Nagar (main)</td>
+            <td data-label="Source"><a class="mono" href="bill.html">RET/26-27/0002</a></td>
+            <td data-label="Note">—</td>
+          </tr>
+          <tr>
+            <td class="cell-primary">20/11/2026 09:05</td>
+            <td data-label="Reason"><span class="chip chip-outline">Adjustment</span></td>
+            <td data-label="Quantity" class="num">−1</td>
+            <td data-label="Branch">T. Nagar (main)</td>
+            <td data-label="Source">Manual</td>
+            <td data-label="Note">Torn packet</td>
+          </tr>
+          <tr>
+            <td class="cell-primary">01/11/2026 08:10</td>
+            <td data-label="Reason"><span class="chip chip-info">Opening stock</span></td>
+            <td data-label="Quantity" class="num">+20</td>
+            <td data-label="Branch">Adyar</td>
+            <td data-label="Source">Manual</td>
+            <td data-label="Note">—</td>
+          </tr>
+          <tr>
+            <td class="cell-primary">01/11/2026 08:00</td>
+            <td data-label="Reason"><span class="chip chip-info">Opening stock</span></td>
+            <td data-label="Quantity" class="num">+30</td>
+            <td data-label="Branch">T. Nagar (main)</td>
+            <td data-label="Source">Manual</td>
+            <td data-label="Note">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <span>Showing 7 movements</span>
+        <button class="btn btn-secondary btn-sm" type="button">Load more</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" data-state-only="loading" aria-busy="true" aria-label="Loading movements">
+      <div class="card-body stack-sm">
+        <span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line" style="width:70%"></span><span class="skeleton sk-line" style="width:85%"></span>
+      </div>
+    </div>
+
+    <div class="banner banner-danger" role="alert" data-state-only="error">
+      <i data-icon="alert"></i>
+      <div class="body"><span class="title">This product's stock didn't load</span><span class="text-2">Nothing was lost. Check your connection and try again.</span></div>
+      <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Set opening stock (side sheet), product pre-selected. Source: opening-stock-drawer.tsx -->
+<div class="overlay" data-modal="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title" aria-describedby="opening-desc" hidden>
+  <aside class="sheet">
+    <div class="sheet-header">
+      <h2 id="opening-title">Set opening stock</h2>
+      <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="sheet-body">
+      <p id="opening-desc" class="small text-2">The quantity you have at T. Nagar (main) now. The difference from the current level is recorded as opening stock.</p>
+      <div class="field">
+        <label class="label" for="opening-product">Product</label>
+        <div class="select-wrap">
+          <select class="select" id="opening-product">
+            <option selected>Toor dal 1 kg</option>
+            <option>Sona masoori rice 5 kg</option>
+            <option>Sunflower oil 1 L</option>
+            <option>Milk 500 ml</option>
+            <option>Sugar 1 kg</option>
+            <option>Wheat flour 5 kg</option>
+          </select>
+        </div>
+      </div>
+      <p class="small muted" role="status">Current stock: 4 pack</p>
+      <div class="field">
+        <label class="label" for="opening-qty">Opening quantity</label>
+        <input class="input" id="opening-qty" inputmode="decimal" autocomplete="off" placeholder="0" required>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" type="button">Save opening stock</button>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

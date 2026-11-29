@@ -1,0 +1,238 @@
+/*
+  Samran One · "Carbon Copy" design variables · v1.1 "Signal green".
+  v1.1 adds the signal green #AADE4A (sampled from the reference tick) as the action and selection
+  colour, and halftone settings for assets/halftone.js. Carbon blue stays the ink: links, focus, info, charts.
+  Source of truth for every mockup and for design/vars/tailwind-theme.css.
+  (Named design-vars.css by agreement: file names containing "token" are blocked on this machine.)
+  Light is the default; dark is [data-theme="dark"] (shell.js sets it from ?theme=, a stored choice, or the OS).
+  Contrast ratios in comments were measured; see design/DESIGN_SYSTEM.md section 2.3.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* ── Primitive palette (sampled from the Canva mood board, tuned for WCAG 2.2 AA) ── */
+  --carbon-50: #eef1ff;
+  --carbon-100: #dce2ff;
+  --carbon-200: #b5bfee; /* board periwinkle */
+  --carbon-300: #8fa1f7;
+  --carbon-400: #5f79f6;
+  --carbon-500: #3960f5; /* board bright cobalt */
+  --carbon-600: #0119f4; /* board electric ultramarine = "carbon blue" */
+  --carbon-700: #0114c2;
+  --carbon-800: #0a1a8f;
+  --carbon-900: #000d30; /* board navy */
+
+  --grey-0: #ffffff;
+  --grey-25: #f6f7f8;
+  --grey-50: #eef0f2;
+  --grey-100: #e9eced; /* board */
+  --grey-200: #d7dadc;
+  --grey-300: #bcbcbd; /* board */
+  --grey-400: #868c90;
+  --grey-500: #6b7175;
+  --grey-600: #61676b;
+  --grey-700: #3f4447;
+  --grey-800: #252829; /* board */
+  --grey-900: #14171a;
+
+  /* Signal green, anchored on the reference tick #AADE4A (v1.1) */
+  --green-50: #f5fbe9;
+  --green-100: #e6f5ca; /* sampled from the reference edge */
+  --green-200: #d0ec9c;
+  --green-300: #bde572;
+  --green-400: #aade4a; /* THE brand green: ink on it 11.4:1; it is 1.6:1 on white, so fills only on light */
+  --green-500: #95c83a;
+  --green-600: #85ac3e; /* sampled */
+  --green-700: #607b32; /* sampled: 4.8:1 on white, the edge for green state fills */
+  --green-800: #3f5a14; /* 7.8:1 on white: green text on light */
+  --green-900: #22320b;
+  /* v1.0 names kept as aliases so nothing breaks */
+  --lime-300: var(--green-300);
+  --lime-500: var(--green-400);
+  --lime-800: var(--green-700);
+  --steel-500: #6e92a6; /* board duotone steel */
+
+  /* ── Semantic colour (light) ── */
+  --bg: var(--grey-25);
+  --surface: var(--grey-0);
+  --surface-2: var(--grey-50);
+  --text: var(--grey-900); /* 16.8:1 on bg */
+  --text-2: var(--grey-700); /* 9.2:1 */
+  --text-muted: var(--grey-600); /* 5.4:1 on bg, 5.0:1 on surface-2 */
+  --text-placeholder: var(--grey-500); /* 4.6:1 on bg */
+  --border: var(--grey-200); /* hairline, decorative */
+  --border-control: var(--grey-400); /* 3.2:1 on bg, WCAG 1.4.11 */
+
+  --primary: var(--carbon-600); /* 8.6:1 on white; white on it 8.6:1 */
+  --primary-hover: var(--carbon-700);
+  --primary-press: var(--carbon-800);
+  --on-primary: var(--grey-0);
+  --primary-soft: var(--carbon-50); /* primary text on it 7.6:1 */
+  --primary-soft-text: var(--carbon-600);
+
+  --success: #0e7a4d; /* 5.4:1 */
+  --success-soft: #e6f4ec; /* success on it 4.7:1 */
+  --warning: #9a5b00; /* 5.4:1 */
+  --warning-soft: #fdf1dc; /* 4.9:1 */
+  --danger: #c2262e; /* 5.8:1; white on it 5.8:1 */
+  --danger-hover: #a51f26;
+  --danger-soft: #fce8e9; /* 4.9:1 */
+  --on-danger: #ffffff;
+  --info: var(--primary);
+  --info-soft: var(--primary-soft);
+
+  /* Signal green: the main action and every selected state (v1.1) */
+  --signal: var(--green-400); /* fills only on light; never text on white (1.6:1) */
+  --signal-hover: var(--green-500); /* ink on it 9.1:1 */
+  --signal-press: var(--green-600); /* ink on it 6.8:1 */
+  --signal-ink: var(--grey-900); /* text and marks on green: 11.4:1 */
+  --signal-edge: var(--green-700); /* 4.8:1 on white: outlines a green state fill (WCAG 1.4.11) */
+  --signal-soft: var(--green-100); /* selected rows, active nav; ink on it 15.7:1 */
+  --signal-softer: var(--green-50); /* hover and wash */
+  --signal-text: var(--green-800); /* green words on light: 7.8:1 on white, 6.8:1 on soft */
+  --grad-signal: linear-gradient(135deg, var(--green-300) 0%, var(--green-400) 48%, var(--green-500) 100%);
+  --wash-signal: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--green-400) 22%, transparent) 0%, transparent 62%);
+  /* The reference tick: an ink check drawn on the green disc (used by .tick and the stepper) */
+  --tick-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314171a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+
+  --focus-ring: var(--primary); /* 8.0:1 on bg */
+  --focus-halo: 0 0 0 0 transparent;
+  --scrim: rgb(20 23 26 / 0.48);
+  --halftone-dot: rgb(1 25 244 / 0.16);
+  --reg-mark: var(--border-control);
+
+  /* Halftone (read by assets/halftone.js; re-read when the theme changes) */
+  --ht-signal: #8fc43a; /* green dots on light: a touch deeper than the fill so small dots still read */
+  --ht-primary: #0119f4;
+  --ht-ink: #14171a;
+  --ht-alpha: 0.5; /* page-level patterns; components pass their own */
+  --ht-stage: #0a0f24; /* the interactive auth panel is night carbon in both themes */
+  --ht-stage-dot: #3a4bb8;
+  --ht-stage-glow: #aade4a;
+
+  /* Charts: every series at least 3:1 against the surface it sits on */
+  --chart-1: var(--carbon-600);
+  --chart-2: var(--steel-500);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--carbon-400);
+  --pay-upi: var(--carbon-600);
+  --pay-cash: var(--success);
+  --pay-card: var(--steel-500);
+  --pay-other: var(--grey-500);
+
+  /* ── Typography ── */
+  --font-sans: "IBM Plex Sans", "Samran Indic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-brand: "Samran Sans", var(--font-sans);
+
+  --fs-display: 3rem;     --lh-display: 3.25rem;
+  --fs-h1: 2rem;          --lh-h1: 2.5rem;
+  --fs-h2: 1.5rem;        --lh-h2: 2rem;
+  --fs-h3: 1.25rem;       --lh-h3: 1.75rem;
+  --fs-body-lg: 1.125rem; --lh-body-lg: 1.75rem;
+  --fs-body: 1rem;        --lh-body: 1.5rem;
+  --fs-sm: 0.875rem;      --lh-sm: 1.25rem;
+  --fs-xs: 0.75rem;       --lh-xs: 1rem;
+  --fs-amount: 2.5rem;    --lh-amount: 2.75rem;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --tracking-display: -0.015em;
+
+  /* ── Space (4px grid) ── */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-20: 80px;
+
+  /* ── Radius: a hierarchy, not one value ── */
+  --r-sm: 4px;     /* chips, inputs, buttons */
+  --r-md: 8px;     /* cards, dialogs, POS panels */
+  --r-lg: 12px;    /* sheets, drawers */
+  --r-full: 999px; /* avatars, the live dot */
+
+  /* ── Elevation ── */
+  --e-1: 0 1px 2px rgb(20 23 26 / 0.06), 0 4px 12px rgb(20 23 26 / 0.08);
+  --e-2: 0 12px 32px rgb(20 23 26 / 0.16);
+
+  /* ── Motion ── */
+  --dur-1: 120ms; /* hover, press */
+  --dur-2: 180ms; /* menus, toasts */
+  --dur-3: 240ms; /* dialogs, sheets */
+  --dur-4: 320ms; /* one step of the landing entrance */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── Layout ── */
+  --sidebar-w: 248px;
+  --rail-w: 72px;
+  --topbar-h: 56px;
+  --bottombar-h: 64px;
+  --content-max: 1280px;
+  --gutter: 24px;
+  --tap: 44px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0a0f24; /* "Night carbon", from the board navy */
+  --surface: #111833;
+  --surface-2: #172042;
+  --text: #e8ebf4; /* 15.9:1 */
+  --text-2: #b4bacb; /* 9.8:1 */
+  --text-muted: #8b92a8; /* 6.1:1 on bg, 5.1:1 on surface-2 */
+  --text-placeholder: #8b92a8;
+  --border: #27304f;
+  --border-control: #6672a0; /* 3.7:1 on surface */
+
+  --primary: #7d93ff; /* 6.8:1 on bg; bg-coloured text on it 6.8:1 */
+  --primary-hover: #97a8ff;
+  --primary-press: #b5bfee;
+  --on-primary: #0a0f24;
+  --primary-soft: #1a2456; /* primary on it 5.2:1 */
+  --primary-soft-text: #a9b7ff;
+
+  --success: #3fd99a;
+  --success-soft: #0f2e2a;
+  --warning: #f2b544;
+  --warning-soft: #2e2614;
+  --danger: #ff6b6b; /* bg-coloured text on it 6.8:1 */
+  --danger-hover: #ff8a8a;
+  --danger-soft: #33171f;
+  --on-danger: #0a0f24;
+
+  --signal: var(--green-400); /* same exact green: 12:1 on bg; rings, dots and text allowed */
+  --signal-hover: var(--green-300);
+  --signal-press: var(--green-500);
+  --signal-ink: #0a0f24; /* 12:1 on the green */
+  --signal-edge: var(--green-400);
+  --signal-soft: #233036; /* 12% green over surface; text 11.4:1, green 8.6:1 */
+  --signal-softer: #1a2433;
+  --signal-text: var(--green-300);
+  --wash-signal: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--green-400) 12%, transparent) 0%, transparent 62%);
+
+  --focus-ring: #7d93ff;
+  --focus-halo: 0 0 0 6px rgb(170 222 74 / 0.3); /* the thin green glow: dark mode only */
+  --scrim: rgb(3 6 18 / 0.64);
+  --halftone-dot: rgb(125 147 255 / 0.2);
+  --reg-mark: var(--border-control);
+  --ht-signal: #aade4a;
+  --ht-primary: #7d93ff;
+  --ht-ink: #e8ebf4;
+  --ht-alpha: 0.42;
+  --ht-stage: #070b1c;
+
+  --chart-1: #7d93ff;
+  --chart-2: #8fb0c2;
+  --chart-3: #3fd99a;
+  --chart-4: #f2b544;
+  --chart-5: #b5bfee;
+  --pay-upi: #7d93ff;
+  --pay-cash: #3fd99a;
+  --pay-card: #8fb0c2;
+  --pay-other: #8b92a8;
+
+  --e-1: 0 0 0 1px var(--border);
+  --e-2: 0 0 0 1px var(--border), 0 16px 40px rgb(0 0 0 / 0.5);
+}

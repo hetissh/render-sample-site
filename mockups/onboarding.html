@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your workspace · Samran One mockup</title>
+  <meta name="description" content="Samran One onboarding: choose a product, name the business, add company and GST details, then review and create the workspace.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <style>
+    /* Onboarding (page-level) */
+    .ob-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-6); border-block-end: 1px solid var(--border); background: var(--surface); }
+    .ob-top .lang { display: flex; align-items: center; gap: var(--s-2); }
+    .ob-top .select-wrap { width: 11rem; }
+    .ob-trial-mobile { display: none; }
+    .ob-progress { margin-block-end: var(--s-6); }
+    .stepper button.step-name { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: start; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .ob-panel { display: grid; gap: var(--s-6); }
+    .ob-panel-head { display: grid; gap: var(--s-1); }
+    .ob-panel-head p { color: var(--text-2); font-size: var(--fs-sm); }
+    .ob-footer { justify-content: space-between; align-items: center; }
+    .choice-body { display: grid; gap: 2px; min-width: 0; }
+    .choice-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+    .choice-points { display: grid; gap: var(--s-1); margin-block-start: var(--s-3); font-size: var(--fs-sm); color: var(--text-2); }
+    .choice-points > span { display: flex; align-items: center; gap: var(--s-2); }
+    .choice-points svg { width: 14px; height: 14px; color: var(--primary); }
+    .choice[aria-disabled="true"] { background: var(--surface-2); border-style: dashed; pointer-events: none; }
+    .choice[aria-disabled="true"] .title, .choice[aria-disabled="true"] .desc, .choice[aria-disabled="true"] .choice-points { color: var(--text-muted); }
+    .choice[aria-disabled="true"] .choice-points svg { color: var(--text-muted); }
+    .loc-head { display: flex; gap: var(--s-3); align-items: flex-start; padding-block-start: var(--s-2); }
+    .loc-head > svg { width: 18px; height: 18px; margin-block-start: 3px; color: var(--text-muted); }
+    .loc-head h3 { font-size: var(--fs-body); line-height: var(--lh-body); }
+    .more-details summary { cursor: pointer; font-size: var(--fs-sm); font-weight: 500; color: var(--primary); }
+    .more-details p { margin-block-start: var(--s-2); }
+    .logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); }
+    .logo-drop { display: grid; place-items: center; width: 96px; height: 96px; flex: none; border: 1px dashed var(--border-control); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+    .logo-drop svg { width: 28px; height: 28px; }
+    .logo-input:focus-visible + .btn { outline: 2px solid var(--focus-ring); outline-offset: 2px; box-shadow: var(--focus-halo); }
+    .install-list li { justify-content: flex-start; }
+    .install-list svg { width: 18px; height: 18px; color: var(--primary); }
+    .workspace-id .logo svg { width: 18px; height: 18px; }
+    @media (max-width: 1023px) {
+      .ob-trial-mobile { display: block; }
+      .ob-aside-trial { display: none; }
+    }
+    @media (max-width: 767px) {
+      .ob-top { flex-wrap: wrap; padding: var(--s-2) var(--s-4); }
+      .ob-top .lang { margin-inline-start: auto; }
+      .ob-top .select-wrap { width: 9.5rem; }
+    }
+  </style>
+</head>
+<!-- Steps mirror src/core/onboarding/workspace-setup-form.tsx: Start, Business, Company details, Review. ?step=start also works for step 1. -->
+<body data-steps="default,business,company,review" data-states="default,error">
+
+<header class="ob-top">
+  <a class="brand" href="landing.html"><img src="../../public/samran-one-mark.svg" alt="" width="26" height="26"><span>samran one</span></a>
+  <div class="lang">
+    <label class="label" for="ob-lang">Language</label>
+    <div class="select-wrap">
+      <i data-icon="globe" class="lead-icon"></i>
+      <select class="select" id="ob-lang">
+        <option lang="en" selected>English</option>
+        <option lang="ta">தமிழ் (Tamil)</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Create your workspace</h1>
+      <p class="lede">Choose how you work, add your company details, and we connect the right modules for you.</p>
+      <p class="lede ob-trial-mobile">14-day Growth trial. No payment collected. AI is excluded.</p>
+    </div>
+  </div>
+
+  <!-- Progress. Completed steps are buttons so people can go back, as in the real form. -->
+  <nav class="ob-progress" aria-label="Workspace setup progress">
+    <ol class="stepper" data-step-only="default start">
+      <li aria-current="step"><span class="step-name"><span>Start</span></span></li>
+      <li><span class="step-name"><span>Business</span></span></li>
+      <li><span class="step-name"><span>Company details</span></span></li>
+      <li><span class="step-name"><span>Review</span></span></li>
+    </ol>
+    <ol class="stepper" data-step-only="business">
+      <li class="done"><button class="step-name" type="button" data-set-step="default" aria-label="Start, completed. Go back to this step"><span>Start</span></button></li>
+      <li aria-current="step"><span class="step-name"><span>Business</span></span></li>
+      <li><span class="step-name"><span>Company details</span></span></li>
+      <li><span class="step-name"><span>Review</span></span></li>
+    </ol>
+    <ol class="stepper" data-step-only="company">
+      <li class="done"><button class="step-name" type="button" data-set-step="default" aria-label="Start, completed. Go back to this step"><span>Start</span></button></li>
+      <li class="done"><button class="step-name" type="button" data-set-step="business" aria-label="Business, completed. Go back to this step"><span>Business</span></button></li>
+      <li aria-current="step"><span class="step-name"><span>Company details</span></span></li>
+      <li><span class="step-name"><span>Review</span></span></li>
+    </ol>
+    <ol class="stepper" data-step-only="review">
+      <li class="done"><button class="step-name" type="button" data-set-step="default" aria-label="Start, completed. Go back to this step"><span>Start</span></button></li>
+      <li class="done"><button class="step-name" type="button" data-set-step="business" aria-label="Business, completed. Go back to this step"><span>Business</span></button></li>
+      <li class="done"><button class="step-name" type="button" data-set-step="company" aria-label="Company details, completed. Go back to this step"><span>Company details</span></button></li>
+      <li aria-current="step"><span class="step-name"><span>Review</span></span></li>
+    </ol>
+  </nav>
+
+  <div class="grid grid-main-side">
+
+    <form class="card" novalidate aria-label="Workspace setup">
+      <div class="card-body">
+        <p class="hint cluster" role="status" style="margin-block-end: var(--s-5)"><i data-icon="info" class="icon-inline"></i>Setup is saved in this browser tab for 24 hours. It clears after workspace creation or sign-out.</p>
+
+        <!-- ═══ Step 1: Start ═══ -->
+        <section class="ob-panel" data-step-only="default start" aria-labelledby="st-h">
+          <div class="ob-panel-head">
+            <h2 id="st-h">What do you want to start with?</h2>
+            <p>Choose the product that fits how you work. You can add more modules later.</p>
+          </div>
+          <div class="grid grid-2" role="radiogroup" aria-labelledby="st-h">
+            <button class="choice" type="button" role="radio" aria-checked="true" tabindex="0">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="choice-body">
+                <span class="choice-head"><span class="title">Point of sale</span><span class="chip chip-outline">POS</span></span>
+                <span class="desc">For shops and counters that sell products.</span>
+                <span class="choice-points">
+                  <span><i data-icon="check"></i>Fast counter billing and receipts</span>
+                  <span><i data-icon="check"></i>Products, prices and barcodes</span>
+                  <span><i data-icon="check"></i>Stock tracking and daily sales</span>
+                </span>
+              </span>
+            </button>
+            <!-- backlog #4: PSA has no screens; hide or mark pending owner decision -->
+            <button class="choice" type="button" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="choice-body">
+                <span class="choice-head"><span class="title">Professional services</span><span class="chip chip-outline">PSA</span><span class="chip chip-warning">Not ready yet</span></span>
+                <span class="desc">For firms that bill clients for time and projects.</span>
+                <span class="choice-points">
+                  <span><i data-icon="check"></i>Client engagements and milestones</span>
+                  <span><i data-icon="check"></i>Time entries and team tasks</span>
+                  <span><i data-icon="check"></i>Invoices from tracked work</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ═══ Step 2: Business ═══ -->
+        <section class="ob-panel" data-step-only="business" aria-labelledby="bz-h">
+          <div class="ob-panel-head">
+            <h2 id="bz-h">Tell us about your business</h2>
+            <p>Start with the name your team and customers know.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="label" for="ob-name">Business name <span class="optional">(required)</span></label>
+              <input class="input" id="ob-name" name="name" type="text" maxlength="160" placeholder="e.g. Samran Associates" value="Anbu Stores" required aria-describedby="ob-name-hint">
+              <p class="hint" id="ob-name-hint">You can change your display name later.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="ob-slug">Workspace address <span class="optional">(required)</span></label>
+              <input class="input" id="ob-slug" name="slug" type="text" maxlength="40" pattern="[a-z][a-z0-9\-]{2,39}" placeholder="samran-associates" value="anbu-stores" required aria-describedby="ob-slug-hint">
+              <p class="hint" id="ob-slug-hint">Use 3–40 lowercase letters, numbers or hyphens. Start with a letter.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Step 3: Company details ═══ -->
+        <section class="ob-panel" data-step-only="company" aria-labelledby="co-h">
+          <div class="ob-panel-head">
+            <h2 id="co-h">Add your company details</h2>
+            <p>One workspace is one company. These details appear on the documents your modules create.</p>
+          </div>
+
+          <div class="banner banner-danger" role="alert" data-state-only="error">
+            <i data-icon="alert"></i>
+            <div class="body"><span class="title">Check the highlighted fields</span><span class="text-2">The GSTIN and PIN code need a change before you can continue.</span></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label class="label" for="ob-legal">Legal business name <span class="optional">(required)</span></label>
+              <input class="input" id="ob-legal" name="legalName" type="text" maxlength="160" autocomplete="organization" value="Anbu Stores" required>
+            </div>
+
+            <div class="span-2 stack-sm">
+              <div class="switch-row">
+                <label class="label" for="ob-gst">GST registered</label>
+                <button class="switch" id="ob-gst" type="button" role="switch" aria-checked="true" aria-describedby="ob-gst-hint"></button>
+              </div>
+              <p class="hint" id="ob-gst-hint">Turn on GST registration only when this business is registered, then enter its GSTIN.</p>
+            </div>
+
+            <div class="field span-2" data-state-only="default">
+              <label class="label" for="ob-gstin">GSTIN <span class="optional">(required)</span></label>
+              <input class="input mono" id="ob-gstin" name="gstin" type="text" maxlength="15" autocapitalize="characters" spellcheck="false" value="33AAAAA0000A1Z5" required aria-describedby="ob-gstin-hint">
+              <p class="hint" id="ob-gstin-hint">The first two digits must match the state of the business address.</p>
+            </div>
+            <div class="field span-2" data-state-only="error">
+              <label class="label" for="ob-gstin-e">GSTIN <span class="optional">(required)</span></label>
+              <input class="input mono" id="ob-gstin-e" name="gstin" type="text" maxlength="15" autocapitalize="characters" spellcheck="false" value="29AAAAA0000A1Z5" required aria-invalid="true" aria-describedby="ob-gstin-e-msg">
+              <p class="error-text" id="ob-gstin-e-msg"><i data-icon="alert"></i>GSTIN must match the business state. Tamil Nadu GSTINs start with 33.</p>
+            </div>
+
+            <div class="span-2 loc-head">
+              <i data-icon="pin"></i>
+              <div>
+                <h3>Business location</h3>
+                <p class="small text-2">Use the address you want printed on customer invoices.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="ob-country">Country <span class="optional">(required)</span></label>
+              <div class="select-wrap">
+                <select class="select" id="ob-country" name="countryCode" autocomplete="country" required>
+                  <option value="IN" selected>India</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="ob-state">State <span class="optional">(required)</span></label>
+              <div class="select-wrap">
+                <select class="select" id="ob-state" name="stateCode" required>
+                  <option value="29">Karnataka (29)</option>
+                  <option value="32">Kerala (32)</option>
+                  <option value="33" selected>Tamil Nadu (33)</option>
+                  <option value="34">Puducherry (34)</option>
+                  <option value="36">Telangana (36)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="ob-city">City <span class="optional">(required)</span></label>
+              <div class="select-wrap">
+                <select class="select" id="ob-city" name="city" required>
+                  <option selected>Chennai</option>
+                  <option>Coimbatore</option>
+                  <option>Madurai</option>
+                  <option>Tiruchirappalli</option>
+                  <option>Salem</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" data-state-only="default">
+              <label class="label" for="ob-pin">PIN code <span class="optional">(required)</span></label>
+              <input class="input" id="ob-pin" name="postalCode" type="text" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" placeholder="628008" value="600017" required>
+            </div>
+            <div class="field" data-state-only="error">
+              <label class="label" for="ob-pin-e">PIN code <span class="optional">(required)</span></label>
+              <input class="input" id="ob-pin-e" name="postalCode" type="text" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" placeholder="628008" value="60017" required aria-invalid="true" aria-describedby="ob-pin-e-msg">
+              <p class="error-text" id="ob-pin-e-msg"><i data-icon="alert"></i>Enter a six-digit Indian PIN code.</p>
+            </div>
+            <div class="field span-2">
+              <label class="label" for="ob-street">Business address (street and building) <span class="optional">(required)</span></label>
+              <input class="input" id="ob-street" name="addressLine1" type="text" maxlength="300" autocomplete="address-line1" placeholder="Building, street and area" value="12 Usman Road, T. Nagar" required>
+            </div>
+            <details class="span-2 more-details">
+              <summary>More details</summary>
+              <p class="small text-2">Select your state, search for your city, then enter your exact six-digit PIN. A city can have more than one PIN code. India is currently supported for business addresses and GST billing.</p>
+            </details>
+
+            <div class="field">
+              <label class="label" for="ob-cc">Phone country code</label>
+              <div class="select-wrap">
+                <select class="select" id="ob-cc" name="phoneCountry">
+                  <option value="IN" selected>India (+91)</option>
+                  <option value="AE">United Arab Emirates (+971)</option>
+                  <option value="SG">Singapore (+65)</option>
+                  <option value="LK">Sri Lanka (+94)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="ob-mobile">Contact mobile number <span class="optional">(optional)</span></label>
+              <input class="input" id="ob-mobile" name="mobileNumber" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="25" placeholder="Mobile number" value="90000 12345" aria-describedby="ob-mobile-hint">
+              <p class="hint" id="ob-mobile-hint">Choose the country code, then enter your mobile number. This checks its format, not ownership.</p>
+            </div>
+
+            <div class="span-2 card card-pad stack">
+              <p class="label">Business logo <span class="optional">(optional)</span></p>
+              <div class="logo-row">
+                <div class="logo-drop" aria-hidden="true"><i data-icon="upload"></i></div>
+                <div class="stack-sm">
+                  <p class="small text-2">Add your identity to new invoices. You can also do this later.</p>
+                  <div>
+                    <input class="sr-only logo-input" id="ob-logo" name="logoFile" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="ob-logo-hint">
+                    <label class="btn btn-secondary" for="ob-logo"><i data-icon="upload"></i>Choose logo</label>
+                  </div>
+                  <p class="hint" id="ob-logo-hint">PNG, JPG or WebP, up to 512 KB.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Step 4: Review ═══ -->
+        <section class="ob-panel" data-step-only="review" aria-labelledby="rv-h">
+          <div class="ob-panel-head">
+            <h2 id="rv-h">Ready to make it yours?</h2>
+            <p>Review your details. You can go back and change anything before creating your workspace.</p>
+          </div>
+          <dl class="dl">
+            <dt>Start with</dt><dd>Point of sale (POS)</dd>
+            <dt>Business name</dt><dd>Anbu Stores</dd>
+            <dt>Workspace address</dt><dd>anbu-stores</dd>
+            <dt>Legal business name</dt><dd>Anbu Stores</dd>
+            <dt>GST registration</dt><dd>GST registered, GSTIN <span class="mono">33AAAAA0000A1Z5</span></dd>
+            <dt>Business address</dt><dd>12 Usman Road, T. Nagar, Chennai 600017</dd>
+            <dt>State</dt><dd>Tamil Nadu</dd>
+            <dt>Contact mobile number</dt><dd>+91 90000 12345</dd>
+          </dl>
+
+          <section class="stack-sm" aria-labelledby="rv-mods">
+            <h3 id="rv-mods">Modules we will install</h3>
+            <ol class="list-plain list-rows install-list card">
+              <li><i data-icon="users"></i><span>Customers</span></li>
+              <li><i data-icon="package"></i><span>Catalog</span></li>
+              <li><i data-icon="receipt"></i><span>Billing and payments</span></li>
+              <li><i data-icon="warehouse"></i><span>Stock tracking</span></li>
+              <li><i data-icon="chart"></i><span>Basic reports</span></li>
+              <li><i data-icon="scan"></i><span>Point of sale (POS)</span></li>
+            </ol>
+            <p class="small text-2">They are installed in this order and connect to each other automatically. You can add more modules later in Settings.</p>
+          </section>
+
+          <div class="banner banner-info">
+            <i data-icon="gift"></i>
+            <div class="body"><span class="title">14-day Growth trial</span><span class="text-2">No payment collected. AI is excluded from the trial.</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="card-footer ob-footer">
+        <div class="cluster">
+          <button class="btn btn-ghost" type="button" data-set-step="default" data-step-only="business">Back</button>
+          <button class="btn btn-ghost" type="button" data-set-step="business" data-step-only="company">Back</button>
+          <button class="btn btn-ghost" type="button" data-set-step="company" data-step-only="review">Back</button>
+          <span class="small muted" data-step-only="default start">Step 1 of 4</span>
+          <span class="small muted" data-step-only="business">Step 2 of 4</span>
+          <span class="small muted" data-step-only="company">Step 3 of 4</span>
+          <span class="small muted" data-step-only="review">Step 4 of 4</span>
+        </div>
+        <button class="btn btn-primary" type="button" data-set-step="business" data-step-only="default start">Continue</button>
+        <button class="btn btn-primary" type="button" data-set-step="company" data-step-only="business">Continue</button>
+        <button class="btn btn-primary" type="button" data-set-step="review" data-step-only="company">Continue</button>
+        <button class="btn btn-primary" type="button" data-step-only="review">Create workspace</button>
+      </div>
+    </form>
+
+    <!-- Live preview of the workspace, as in the real form's sidebar -->
+    <aside class="card" aria-labelledby="ws-h">
+      <div class="card-header"><h2 id="ws-h">Your workspace</h2></div>
+      <div class="card-body stack">
+        <div class="workspace-id" data-step-only="default start">
+          <div class="logo" aria-hidden="true"><i data-icon="building"></i></div>
+          <div class="meta"><div class="name muted">Your business name</div><div class="role">your-workspace</div></div>
+        </div>
+        <div class="workspace-id" data-step-only="business company review">
+          <div class="logo" aria-hidden="true">AS</div>
+          <div class="meta"><div class="name">Anbu Stores</div><div class="role">anbu-stores</div></div>
+        </div>
+        <dl class="dl">
+          <dt>Start with</dt><dd>Point of sale</dd>
+          <dt>Modules</dt><dd>Customers, Catalog, Billing and payments, Stock tracking, Basic reports, Point of sale (POS)</dd>
+          <dt>Team roles</dt><dd>Owner, admin and member</dd>
+        </dl>
+        <div class="banner banner-info ob-aside-trial" data-step-only="default start business company">
+          <i data-icon="gift"></i>
+          <div class="body"><span class="title">14-day Growth trial</span><span class="text-2">No payment collected. AI is excluded from the trial.</span></div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · Samran One mockup</title>
+  <meta name="description" content="Samran One reports: sales, tax and payments for a period, top items, day by day totals and the sales register.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+</head>
+<body data-shell="app" data-nav="reports" data-title="Reports" data-states="default,empty,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Reports</h1>
+      <!-- Note: in the code "This week" runs Monday to today (23/11 to 27/11 on Friday 27/11). The brief's figures cover the last 7 days (21/11 to 27/11). -->
+      <p class="lede">Sales, tax and payments from 21/11/2026 to 27/11/2026, all branches.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-ghost" href="#register-h"><i data-icon="receipt"></i>Go to sales register</a>
+    </div>
+  </div>
+
+  <!-- Period presets. Source: src/modules/reporting/lib/date-range.ts. "Custom" shows From and To date fields (max 366 days). -->
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="Date range">
+      <button type="button" aria-pressed="false">Today</button>
+      <button type="button" aria-pressed="false">Yesterday</button>
+      <button type="button" aria-pressed="true">This week</button>
+      <button type="button" aria-pressed="false">This month</button>
+      <button type="button" aria-pressed="false">Custom</button>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <section class="card" aria-labelledby="sum-h">
+    <div class="card-header">
+      <div class="cluster" style="gap: var(--s-3)">
+        <h2 id="sum-h">Summary</h2>
+        <span class="live" data-state-only="default">Live</span>
+      </div>
+      <span class="small muted">All branches</span>
+    </div>
+
+    <div class="stats" data-state-only="default">
+      <div class="stat stat-signal" data-ht="corner" data-ht-origin="tr" data-ht-color="ink" data-ht-gap="8" data-ht-max="0.42" data-ht-alpha="0.14" data-ht-reach="0.85"><div class="stat-label">Net sales</div><div class="stat-value">₹3,12,710.00</div><div class="stat-meta">Sales ₹3,14,855.00 less returns ₹2,145.00</div></div>
+      <div class="stat"><div class="stat-label">Tax</div><div class="stat-value">₹21,960.55</div><div class="stat-meta">GST on these bills</div></div>
+      <div class="stat"><div class="stat-label">Bills</div><div class="stat-value">418</div><div class="stat-meta">Completed sales bills</div></div>
+      <div class="stat"><div class="stat-label">Returns</div><div class="stat-value">₹2,145.00</div><div class="stat-meta">9 returns</div></div>
+    </div>
+
+    <div class="stats" data-state-only="empty">
+      <div class="stat"><div class="stat-label">Net sales</div><div class="stat-value muted">₹0.00</div><div class="stat-meta">No bills in this period</div></div>
+      <div class="stat"><div class="stat-label">Tax</div><div class="stat-value muted">₹0.00</div><div class="stat-meta">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Bills</div><div class="stat-value muted">0</div><div class="stat-meta">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Returns</div><div class="stat-value muted">₹0.00</div><div class="stat-meta">0 returns</div></div>
+    </div>
+
+    <div class="stats" data-state-only="loading" aria-busy="true" aria-label="Loading figures">
+      <div class="stat"><span class="skeleton sk-line" style="width:50%"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line" style="width:80%"></span></div>
+      <div class="stat"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:50%"></span><span class="skeleton sk-line" style="width:50%"></span></div>
+      <div class="stat"><span class="skeleton sk-line" style="width:35%"></span><span class="skeleton sk-value" style="width:30%"></span><span class="skeleton sk-line" style="width:55%"></span></div>
+      <div class="stat"><span class="skeleton sk-line" style="width:40%"></span><span class="skeleton sk-value" style="width:45%"></span><span class="skeleton sk-line" style="width:35%"></span></div>
+    </div>
+
+    <div class="card-body" data-state-only="error">
+      <div class="banner banner-danger" role="alert">
+        <i data-icon="alert"></i>
+        <div class="body"><span class="title">This report didn't load</span><span class="text-2">Your bills are saved. Only the report is missing. Check your connection and try again.</span></div>
+        <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-2" style="margin-block-start: var(--s-4)">
+    <!-- Payments by method. Source: reporting/lib/format.ts (Cash, UPI, Card, Other) -->
+    <section class="card" aria-labelledby="pay-h">
+      <div class="card-header"><h2 id="pay-h">Payments by method</h2></div>
+      <div class="card-body" data-state-only="default">
+        <div class="bars">
+          <div class="bar-row"><span>UPI</span><span class="bar-track" aria-hidden="true"><span style="--v:57%;--c:var(--pay-upi)"></span></span><span class="num">₹1,78,245.00 <span class="muted">57%</span></span></div>
+          <div class="bar-row"><span>Cash</span><span class="bar-track" aria-hidden="true"><span style="--v:34%;--c:var(--pay-cash)"></span></span><span class="num">₹1,06,321.00 <span class="muted">34%</span></span></div>
+          <div class="bar-row"><span>Card</span><span class="bar-track" aria-hidden="true"><span style="--v:9%;--c:var(--pay-card)"></span></span><span class="num">₹28,144.00 <span class="muted">9%</span></span></div>
+          <div class="bar-row"><span>Other</span><span class="bar-track" aria-hidden="true"><span style="--v:0%"></span></span><span class="num">₹0.00 <span class="muted">0%</span></span></div>
+        </div>
+      </div>
+      <div class="card-body" data-state-only="empty"><p class="small muted">No payments in this period.</p></div>
+      <div class="card-body stack-sm" data-state-only="loading"><span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line" style="width:60%"></span><span class="skeleton sk-line" style="width:30%"></span></div>
+      <div class="card-body" data-state-only="error"><p class="small muted">Not available until the report loads.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="top-h">
+      <div class="card-header"><h2 id="top-h">Top items</h2></div>
+      <table class="table table--stack" data-state-only="default">
+        <caption class="sr-only">Top items by sales, this week</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Sales</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cell-primary">Sona masoori rice 5 kg</td><td data-label="Quantity" class="num">96</td><td data-label="Sales" class="num">₹36,960.00</td></tr>
+          <tr><td class="cell-primary">Sunflower oil 1 L</td><td data-label="Quantity" class="num">142</td><td data-label="Sales" class="num">₹22,010.00</td></tr>
+          <tr><td class="cell-primary">Toor dal 1 kg</td><td data-label="Quantity" class="num">118</td><td data-label="Sales" class="num">₹19,824.00</td></tr>
+          <tr><td class="cell-primary">Wheat flour 5 kg</td><td data-label="Quantity" class="num">61</td><td data-label="Sales" class="num">₹16,165.00</td></tr>
+          <tr><td class="cell-primary">Tea powder 250 g</td><td data-label="Quantity" class="num">88</td><td data-label="Sales" class="num">₹12,320.00</td></tr>
+        </tbody>
+      </table>
+      <div class="card-body" data-state-only="empty"><p class="small muted">No items sold in this period.</p></div>
+      <div class="card-body stack-sm" data-state-only="loading"><span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line" style="width:70%"></span></div>
+      <div class="card-body" data-state-only="error"><p class="small muted">Not available until the report loads.</p></div>
+    </section>
+  </div>
+
+  <!-- Day by day -->
+  <section class="card section" aria-labelledby="days-h">
+    <div class="card-header"><h2 id="days-h">Day by day</h2><span class="small muted">Net sales by day</span></div>
+    <div data-state-only="default">
+      <!-- proposal: a chart of the existing day-by-day data; the real page shows the table only -->
+      <div class="card-body">
+        <div class="colbars" role="img" aria-label="Net sales by day, Saturday 21/11 to Friday 27/11: ₹41,280; ₹52,940; ₹38,110; ₹36,705; ₹44,390; ₹51,020; ₹48,265">
+          <span class="dim" style="--v:69%"></span><span class="dim" style="--v:88%"></span><span class="dim" style="--v:64%"></span><span class="dim" style="--v:61%"></span><span class="dim" style="--v:74%"></span><span class="dim" style="--v:85%"></span><span class="hi" style="--v:80%"></span>
+        </div>
+        <div class="colbars-x" aria-hidden="true"><span>Sat 21</span><span>Sun 22</span><span>Mon 23</span><span>Tue 24</span><span>Wed 25</span><span>Thu 26</span><span>Fri 27</span></div>
+      </div>
+      <table class="table table--stack">
+        <caption class="sr-only">Sales by day with a total row</caption>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col" class="num">Bills</th>
+            <th scope="col" class="num">Sales</th>
+            <th scope="col" class="num">Returns</th>
+            <th scope="col" class="num">Tax</th>
+            <th scope="col" class="num">Net sales</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="cell-primary">Sat 21/11/2026</td><td data-label="Bills" class="num">54</td><td data-label="Sales" class="num">₹41,490.00</td><td data-label="Returns" class="num">₹210.00</td><td data-label="Tax" class="num">₹2,898.10</td><td data-label="Net sales" class="num">₹41,280.00</td></tr>
+          <tr><td class="cell-primary">Sun 22/11/2026</td><td data-label="Bills" class="num">71</td><td data-label="Sales" class="num">₹53,420.00</td><td data-label="Returns" class="num">₹480.00</td><td data-label="Tax" class="num">₹3,716.80</td><td data-label="Net sales" class="num">₹52,940.00</td></tr>
+          <tr><td class="cell-primary">Mon 23/11/2026</td><td data-label="Bills" class="num">49</td><td data-label="Sales" class="num">₹38,110.00</td><td data-label="Returns" class="num">₹0.00</td><td data-label="Tax" class="num">₹2,675.65</td><td data-label="Net sales" class="num">₹38,110.00</td></tr>
+          <tr><td class="cell-primary">Tue 24/11/2026</td><td data-label="Bills" class="num">47</td><td data-label="Sales" class="num">₹37,020.00</td><td data-label="Returns" class="num">₹315.00</td><td data-label="Tax" class="num">₹2,576.70</td><td data-label="Net sales" class="num">₹36,705.00</td></tr>
+          <tr><td class="cell-primary">Wed 25/11/2026</td><td data-label="Bills" class="num">58</td><td data-label="Sales" class="num">₹44,650.00</td><td data-label="Returns" class="num">₹260.00</td><td data-label="Tax" class="num">₹3,116.25</td><td data-label="Net sales" class="num">₹44,390.00</td></tr>
+          <tr><td class="cell-primary">Thu 26/11/2026</td><td data-label="Bills" class="num">76</td><td data-label="Sales" class="num">₹51,480.00</td><td data-label="Returns" class="num">₹460.00</td><td data-label="Tax" class="num">₹3,564.65</td><td data-label="Net sales" class="num">₹51,020.00</td></tr>
+          <tr><td class="cell-primary">Fri 27/11/2026</td><td data-label="Bills" class="num">63</td><td data-label="Sales" class="num">₹48,685.00</td><td data-label="Returns" class="num">₹420.00</td><td data-label="Tax" class="num">₹3,412.40</td><td data-label="Net sales" class="num">₹48,265.00</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td class="cell-primary">Total</td><td data-label="Bills" class="num">418</td><td data-label="Sales" class="num">₹3,14,855.00</td><td data-label="Returns" class="num">₹2,145.00</td><td data-label="Tax" class="num">₹21,960.55</td><td data-label="Net sales" class="num">₹3,12,710.00</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="card-body" data-state-only="empty"><p class="small muted">No sales in this period.</p></div>
+    <div class="card-body" data-state-only="loading"><span class="skeleton sk-block"></span></div>
+    <div class="card-body" data-state-only="error"><p class="small muted">Not available until the report loads.</p></div>
+  </section>
+
+  <!-- Sales register. Source: reports.tsx SalesRegister -->
+  <section class="section" aria-labelledby="register-h">
+    <div class="section-title"><h2 id="register-h">Sales register</h2><span class="small muted">Sales and returns in this period</span></div>
+
+    <div class="table-wrap" data-state-only="default">
+      <table class="table table--stack">
+        <caption class="sr-only">Sales register, newest first</caption>
+        <thead>
+          <tr>
+            <th scope="col">Number</th>
+            <th scope="col">Date</th>
+            <th scope="col">Customer</th>
+            <th scope="col" class="num">Taxable</th>
+            <th scope="col" class="num">Tax</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col" class="num">Paid</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0042</a></td>
+            <td data-label="Date">27/11/2026 10:42</td>
+            <td data-label="Customer">—</td>
+            <td data-label="Taxable" class="num">₹686.67</td>
+            <td data-label="Tax" class="num">₹34.33</td>
+            <td data-label="Total" class="num">₹721.00</td>
+            <td data-label="Paid" class="num">₹721.00</td>
+          </tr>
+          <tr>
+            <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0041</a></td>
+            <td data-label="Date">27/11/2026 10:18</td>
+            <td data-label="Customer"><span>Lakshmi Traders<span class="sub mono">33AABCL1234M1Z2</span></span></td>
+            <td data-label="Taxable" class="num">₹4,190.48</td>
+            <td data-label="Tax" class="num">₹209.52</td>
+            <td data-label="Total" class="num">₹4,400.00</td>
+            <td data-label="Paid" class="num"><span>₹2,000.00<span class="sub">₹2,400.00 due</span></span></td>
+          </tr>
+          <tr>
+            <td class="cell-primary"><span class="cluster"><a class="row-link mono" href="bill.html">RET/26-27/0003</a><span class="chip chip-success">Return</span></span></td>
+            <td data-label="Date">27/11/2026 10:05</td>
+            <td data-label="Customer">—</td>
+            <td data-label="Taxable" class="num">₹50.85</td>
+            <td data-label="Tax" class="num">₹9.15</td>
+            <td data-label="Total" class="num">₹60.00</td>
+            <td data-label="Paid" class="num">₹60.00</td>
+          </tr>
+          <tr>
+            <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0040</a></td>
+            <td data-label="Date">27/11/2026 09:41</td>
+            <td data-label="Customer">Kumar R.</td>
+            <td data-label="Taxable" class="num">₹1,142.86</td>
+            <td data-label="Tax" class="num">₹57.14</td>
+            <td data-label="Total" class="num">₹1,200.00</td>
+            <td data-label="Paid" class="num">₹1,200.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <span>Showing 4 of this period's bills</span>
+        <button class="btn btn-secondary btn-sm" type="button">Load more</button>
+      </div>
+    </div>
+
+    <section class="card" data-state-only="empty" aria-labelledby="reg-empty-h">
+      <div class="empty">
+        <div data-pictogram="receipt"></div>
+        <h3 id="reg-empty-h">No bills in this period</h3>
+        <p>Posted sales and returns appear here. Choose another period or open the counter.</p>
+        <div class="cluster"><a class="btn btn-primary" href="pos.html"><i data-icon="scan"></i>Open the counter</a></div>
+      </div>
+    </section>
+
+    <div class="table-wrap" data-state-only="loading" aria-busy="true" aria-label="Loading the sales register">
+      <div class="card-body stack-sm"><span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line" style="width:80%"></span><span class="skeleton sk-line" style="width:65%"></span></div>
+    </div>
+
+    <p class="small muted" data-state-only="error">Not available until the report loads.</p>
+  </section>
+
+</main>
+</body>
+</html>

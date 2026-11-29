@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samran One: GST billing and stock for Indian shops</title>
+  <meta name="description" content="Bill at the counter, keep stock right at every branch and close the day with a GST report. English and Tamil. 14-day free trial, no payment at signup.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f6f7f8">
+  <meta property="og:title" content="Samran One: GST billing and stock for Indian shops">
+  <meta property="og:description" content="Counter billing, GST bills, stock and daily reports in one app. 14-day free trial.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/landing.css">
+  <script src="assets/shell.js"></script>
+</head>
+<body class="landing">
+<!--
+  Landing page proposal. Kind: software. Main action: Start your free trial.
+  Imagery is the product's own UI as live HTML (no stock photographs). Real shop photographs and
+  customer quotes are client-supplied slots, not on this page until they exist: nothing here is invented.
+  Facts used: 14-day trial with no payment at signup; per-branch, per-financial-year numbering;
+  CGST/SGST; split payments; returns; stock ledger; daily reports; roles and branches; English and Tamil;
+  privacy requests. All from the codebase.
+-->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="l-nav">
+  <div class="l-wrap">
+    <a class="brand" href="landing.html"><img src="../../public/samran-one-mark.svg" alt="" width="26" height="26"><span>samran one</span></a>
+    <nav class="l-links" aria-label="Product">
+      <a href="#bill">Billing</a>
+      <a href="#stock">Stock</a>
+      <a href="#reports">Reports</a>
+      <a href="#team">Team and languages</a>
+    </nav>
+    <div class="l-actions">
+      <a class="btn btn-secondary" href="sign-in.html">Sign in</a>
+      <a class="btn btn-primary" href="sign-up.html">Start your free trial</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═════ 1 · Hero ═════ -->
+  <section class="l-hero halftone" data-enter aria-labelledby="hero-h">
+    <div class="l-wrap l-split">
+      <div class="l-copy">
+        <h1 id="hero-h">GST billing and stock for Indian shops</h1>
+        <p class="lead">Bill at the counter, keep stock right at every branch and close the day with a GST report. On a phone, a tablet or the counter PC, in English or <span lang="ta">தமிழ்</span>.</p>
+        <p class="l-fact"><i data-icon="circle-check"></i>14-day free trial. No payment at signup.</p>
+        <div class="l-cta">
+          <a class="btn btn-primary btn-lg" href="sign-up.html">Start your free trial</a>
+          <a class="btn btn-secondary btn-lg" href="sign-in.html">Sign in</a>
+        </div>
+      </div>
+
+      <div class="frame-wrap reg-marks">
+        <div class="frame" role="img" aria-label="The Samran One counter: five items on a bill totalling ₹1,110.00 with CGST and SGST shown, ready to complete">
+          <div class="frame-bar" aria-hidden="true">
+            <img src="../../public/samran-one-mark.svg" alt="">
+            <strong>Counter</strong>
+            <span class="live">Live</span>
+            <span class="spacer"></span>
+            <span class="chip hide-sm"><i data-icon="pin"></i>T. Nagar (main)</span>
+          </div>
+          <div class="frame-body" aria-hidden="true">
+            <div class="frame-lines">
+              <div class="frame-search"><i data-icon="scan"></i>Search or scan a product</div>
+              <div class="f-line"><span>Sona masoori rice 5 kg<small>GST 5%</small></span><span class="q">1</span><span class="a">₹385.00</span></div>
+              <div class="f-line"><span>Toor dal 1 kg<small>GST 5%</small></span><span class="q">2</span><span class="a">₹336.00</span></div>
+              <div class="f-line"><span>Sunflower oil 1 L<small>GST 5%</small></span><span class="q">1</span><span class="a">₹155.00</span></div>
+              <div class="f-line"><span>Milk 500 ml<small>GST 0%</small></span><span class="q">4</span><span class="a">₹108.00</span></div>
+              <div class="f-line"><span>Bath soap 100 g<small>GST 18%</small></span><span class="q">3</span><span class="a">₹126.00</span></div>
+            </div>
+            <div class="frame-bill">
+              <div class="between small"><span>Walk-in customer</span><span class="chip">Draft</span></div>
+              <dl class="totals">
+                <dt>Taxable value</dt><dd>₹1,049.07</dd>
+                <dt>CGST</dt><dd>₹30.47</dd>
+                <dt>SGST</dt><dd>₹30.46</dd>
+              </dl>
+              <div class="grand"><span class="label-sm">Total</span><span class="amount-xl">₹1,110.00</span></div>
+              <span class="btn btn-primary btn-block btn-lg">Complete bill</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ 2 · The bill ═════ -->
+  <section class="l-sec l-alt" id="bill" aria-labelledby="bill-h">
+    <div class="l-wrap l-split">
+      <div class="l-copy">
+        <h2 id="bill-h">One GST bill, every number in its place</h2>
+        <p>Each bill takes the next number for its branch and financial year, so <span class="mono">INV/26-27/0042</span> is never used twice. GST is worked out on every line and split into CGST and SGST.</p>
+        <ul class="l-points">
+          <li><i data-icon="check"></i><span>Prices with or without GST included</span></li>
+          <li><i data-icon="check"></i><span>One bill paid by cash, UPI and card together</span></li>
+          <li><i data-icon="check"></i><span>Returns get their own <span class="mono">RET</span> number</span></li>
+        </ul>
+      </div>
+      <div class="vis reg-marks" style="margin: 12px">
+        <article class="doc" aria-label="A sample GST bill, INV/26-27/0042">
+          <div class="doc-head">
+            <div><div class="shop">Anbu Stores</div><div class="muted xsmall">Usman Road, T. Nagar, Chennai</div><div class="xsmall">GSTIN <span class="mono">33AAAAA0000A1Z5</span></div></div>
+            <div style="text-align:end"><div class="kind">Tax invoice</div><div class="number">INV/26-27/0042</div><div class="xsmall muted">27/11/2026</div></div>
+          </div>
+          <table class="table">
+            <thead><tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">GST</th><th scope="col" class="num">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Sona masoori rice 5 kg</td><td class="num">1</td><td class="num">5%</td><td class="num">₹385.00</td></tr>
+              <tr><td>Toor dal 1 kg</td><td class="num">2</td><td class="num">5%</td><td class="num">₹336.00</td></tr>
+              <tr><td>Bath soap 100 g</td><td class="num">3</td><td class="num">18%</td><td class="num">₹126.00</td></tr>
+            </tbody>
+          </table>
+          <div class="doc-totals">
+            <div class="small muted">Paid by UPI ₹600.00 and cash ₹510.00</div>
+            <dl class="totals">
+              <dt>Taxable value</dt><dd>₹1,049.07</dd>
+              <dt>CGST</dt><dd>₹30.47</dd>
+              <dt>SGST</dt><dd>₹30.46</dd>
+              <dt><strong>Total</strong></dt><dd><strong>₹1,110.00</strong></dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ 3 · Stock ═════ -->
+  <section class="l-sec" id="stock" aria-labelledby="stock-h">
+    <div class="l-wrap l-split flip">
+      <div class="l-copy">
+        <h2 id="stock-h">Stock that moves with every sale</h2>
+        <p>Completing a bill takes the items out of stock at that branch. A return puts them back. Each change is a line in the stock ledger, with the bill that caused it.</p>
+        <ul class="l-points">
+          <li><i data-icon="check"></i><span>Low and out-of-stock items at a glance</span></li>
+          <li><i data-icon="check"></i><span>Each branch keeps its own count</span></li>
+          <li><i data-icon="check"></i><span>Adjust for damage or a delivery, with a note</span></li>
+        </ul>
+      </div>
+      <div class="vis">
+        <div class="card">
+          <div class="card-header"><h3>Stock at T. Nagar (main)</h3><span class="chip chip-warning">3 running low</span></div>
+          <table class="table">
+            <thead><tr><th scope="col">Product</th><th scope="col" class="num">In stock</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Toor dal 1 kg</td><td class="num">4</td><td><span class="chip chip-warning chip-dot">Low</span></td></tr>
+              <tr><td>Sugar 1 kg</td><td class="num">0</td><td><span class="chip chip-danger chip-dot">Out</span></td></tr>
+              <tr><td>Sunflower oil 1 L</td><td class="num">64</td><td><span class="chip chip-success chip-dot">In stock</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Stock ledger</h3><span class="small muted">Newest first</span></div>
+          <ul class="list-plain ledger">
+            <li><span class="when muted xsmall">Today 10:42</span><span>Toor dal 1 kg, sale <span class="mono muted">INV/26-27/0042</span></span><span class="qty-neg">−2</span></li>
+            <li><span class="when muted xsmall">Today 10:05</span><span>Biscuits 200 g, return <span class="mono muted">RET/26-27/0003</span></span><span class="qty-pos">+2</span></li>
+            <li><span class="when muted xsmall">Today 09:12</span><span>Milk 500 ml, adjustment: damaged packets</span><span class="qty-neg">−3</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ 4 · Reports ═════ -->
+  <section class="l-sec l-alt" id="reports" aria-labelledby="rep-h">
+    <div class="l-wrap">
+      <div class="l-head">
+        <h2 id="rep-h">Close the day on one screen</h2>
+        <p>Net sales, GST, returns and how customers paid, for today or any period. Figures update as each bill is completed, so you can check the counter from home.</p>
+      </div>
+      <div class="grid grid-main-side">
+        <div class="card">
+          <div class="card-header"><div class="cluster" style="gap: var(--s-3)"><h3>Last 7 days</h3><span class="live">Live</span></div><span class="small muted">21 to 27 November</span></div>
+          <div class="stats">
+            <div class="stat"><div class="stat-label">Net sales</div><div class="stat-value">₹3,12,710</div></div>
+            <div class="stat"><div class="stat-label">GST</div><div class="stat-value">₹21,960</div></div>
+            <div class="stat"><div class="stat-label">Bills</div><div class="stat-value">418</div></div>
+            <div class="stat"><div class="stat-label">Returns</div><div class="stat-value">₹2,145</div></div>
+          </div>
+          <div class="card-body" style="border-block-start: 1px solid var(--border)">
+            <div class="colbars" role="img" aria-label="Net sales by day, Saturday to Friday: 41,280; 52,940; 38,110; 36,705; 44,390; 51,020; 48,265 rupees">
+              <span class="dim" style="--v:68%"></span><span class="dim" style="--v:88%"></span><span class="dim" style="--v:63%"></span><span class="dim" style="--v:61%"></span><span class="dim" style="--v:74%"></span><span class="dim" style="--v:85%"></span><span style="--v:80%"></span>
+            </div>
+            <div class="colbars-x" aria-hidden="true"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>How customers paid</h3></div>
+          <div class="card-body bars">
+            <div class="bar-row"><span>UPI</span><span class="bar-track"><span style="--v:57%;--c:var(--pay-upi)"></span></span><span class="num">57%</span></div>
+            <div class="bar-row"><span>Cash</span><span class="bar-track"><span style="--v:34%;--c:var(--pay-cash)"></span></span><span class="num">34%</span></div>
+            <div class="bar-row"><span>Card</span><span class="bar-track"><span style="--v:9%;--c:var(--pay-card)"></span></span><span class="num">9%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ 5 · Team, branches, languages, privacy ═════ -->
+  <section class="l-sec" id="team" aria-labelledby="team-h">
+    <div class="l-wrap">
+      <div class="l-head">
+        <h2 id="team-h">Your team, your branches, your language</h2>
+        <p>Give each person the screens they need and nothing more. Owners see every branch; a cashier sees the counter at their own.</p>
+      </div>
+      <div class="l-cards">
+        <article class="card l-card">
+          <span class="icon-tile"><i data-icon="users"></i></span>
+          <h3>Roles for every person</h3>
+          <p>Owners and admins manage everything. Members get read or write access to each module, per branch.</p>
+        </article>
+        <article class="card l-card">
+          <span class="icon-tile"><i data-icon="store"></i></span>
+          <h3>Branches with their own counter</h3>
+          <p>Every branch keeps its own bill numbers and its own stock. Switch branch from the top bar.</p>
+        </article>
+        <article class="card l-card">
+          <span class="icon-tile"><i data-icon="languages"></i></span>
+          <h3>English and <span lang="ta">தமிழ்</span></h3>
+          <div class="ta-nav" lang="ta"><span class="on">கவுண்டர்</span><span>பில்கள்</span><span>இருப்பு</span><span>அறிக்கைகள்</span></div>
+        </article>
+        <article class="card l-card">
+          <span class="icon-tile"><i data-icon="shield"></i></span>
+          <h3>Privacy requests built in</h3>
+          <p>Customers can ask to see, correct or erase their details. You handle each request from Settings.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ 6 · Close ═════ -->
+  <section class="l-sec l-close l-alt" id="start" aria-labelledby="close-h">
+    <div class="l-wrap row">
+      <h2 class="statement" id="close-h">Make your first bill today</h2>
+      <div class="side">
+        <p>Add your business, your GSTIN and your products, then open the counter. 14-day free trial. No payment at signup.</p>
+        <div class="l-cta">
+          <a class="btn btn-primary btn-lg" href="sign-up.html">Start your free trial</a>
+          <a class="btn btn-secondary btn-lg" href="sign-in.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="l-foot">
+  <div class="l-wrap">
+    <a class="brand" href="landing.html"><img src="../../public/samran-one-mark.svg" alt="" width="26" height="26"><span>samran one</span></a>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy notice</a>
+      <a href="privacy.html?state=default#request">Make a data request</a>
+      <a href="sign-in.html">Sign in</a>
+      <a href="mailto:hello@samranone.example">hello@samranone.example</a>
+    </nav>
+    <p class="legal">© 2026 Samran One. Prices and plans are shown in the app before you pay.</p>
+  </div>
+</footer>
+</body>
+</html>

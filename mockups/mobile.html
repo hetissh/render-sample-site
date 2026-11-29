@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone views · Samran One mockup</title>
+  <meta name="description" content="Samran One at 390 by 844: landing, home and the counter flow.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <style>
+    .phones { display: flex; gap: var(--s-8); overflow-x: auto; padding-block: var(--s-4) var(--s-8); }
+    .phone { flex: none; display: grid; gap: var(--s-3); }
+    .phone h2 { font-size: var(--fs-body); }
+    .phone p { font-size: var(--fs-sm); color: var(--text-muted); max-width: 390px; }
+    .device { width: 390px; height: 844px; border: 1px solid var(--border-control); border-radius: 28px; overflow: hidden; background: var(--surface); box-shadow: var(--e-1); }
+    .device iframe { width: 390px; height: 844px; border: 0; display: block; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="page page--wide">
+  <div class="page-header">
+    <div>
+      <h1>Phone views</h1>
+      <p class="lede">Each frame is the real responsive page at 390 × 844. The counter flow runs left to right.</p>
+    </div>
+    <a class="btn btn-secondary" href="index.html">All screens</a>
+  </div>
+
+  <section aria-labelledby="m1"><h2 id="m1" class="sr-only">Landing and home</h2>
+    <div class="phones">
+      <div class="phone"><h2>Landing</h2><p>Hero, the fact and the main action on the first screen.</p><div class="device"><iframe title="Landing page on a phone" src="landing.html?chrome=0" loading="lazy"></iframe></div></div>
+      <div class="phone"><h2>Home</h2><p>Bottom bar with Home, Counter, Bills and More.</p><div class="device"><iframe title="Home on a phone" src="home.html?chrome=0" loading="lazy"></iframe></div></div>
+      <div class="phone"><h2>More menu</h2><p>The drawer closes on tap outside, Escape or navigation.</p><div class="device"><iframe title="Open menu on a phone" src="home.html?chrome=0&amp;nav=open" loading="lazy"></iframe></div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="m2"><h2 id="m2" class="section-title">Counter flow</h2>
+    <div class="phones">
+      <div class="phone"><h2>1. Bill</h2><p>The total and Complete bill stay under the thumb.</p><div class="device"><iframe title="Counter bill on a phone" src="pos.html?chrome=0" loading="lazy"></iframe></div></div>
+      <div class="phone"><h2>2. Payment</h2><p>UPI and cash on one bill, change worked out.</p><div class="device"><iframe title="Payment on a phone" src="pos.html?chrome=0&amp;step=payment" loading="lazy"></iframe></div></div>
+      <div class="phone"><h2>3. Completed</h2><p>New bill is focused; print or return from here.</p><div class="device"><iframe title="Completed bill on a phone" src="pos.html?chrome=0&amp;step=receipt" loading="lazy"></iframe></div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

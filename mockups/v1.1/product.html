@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sona masoori rice 5 kg · Samran One mockup</title>
+  <meta name="description" content="Samran One product: edit price, GST rate, HSN/SAC and barcode, see stock at this branch, archive or restore.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+  <style>
+    /* product.html only: the tax split under the price sits on a quiet inset, like the real PricePreview */
+    .price-split { padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--surface-2); }
+  </style>
+</head>
+<body data-shell="app" data-nav="products" data-title="Product" data-states="default,archived,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="products.html">Products</a>
+        <i data-icon="chevron-right"></i>
+        <span aria-current="page" data-state-only="default archived">Sona masoori rice 5 kg</span>
+        <span aria-current="page" data-state-only="loading">Loading</span>
+        <span aria-current="page" data-state-only="error">Not found</span>
+      </nav>
+      <div class="cluster">
+        <h1>
+          <span data-state-only="default archived">Sona masoori rice 5 kg</span>
+          <span data-state-only="loading"><span class="sr-only">Loading product</span><span class="skeleton sk-title" style="width:260px"></span></span>
+          <span data-state-only="error">Product not found</span>
+        </h1>
+        <span class="chip chip-success chip-dot" data-state-only="default">Active</span>
+        <span class="chip chip-dot" data-state-only="archived">Archived</span>
+      </div>
+      <p class="lede" data-state-only="default archived">₹385.00 including GST at 5%. Sold per piece.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-danger-ghost" type="button" data-open-modal="archive" aria-haspopup="dialog" data-state-only="default"><i data-icon="archive"></i>Archive product</button>
+      <button class="btn btn-secondary" type="button" data-open-modal="toast-restored" data-state-only="archived"><i data-icon="undo"></i>Restore product</button>
+    </div>
+  </div>
+
+  <div class="banner banner-warning" role="status" data-state-only="archived" style="margin-block-end: var(--s-6)">
+    <i data-icon="archive"></i>
+    <div class="body"><span class="title">This product is archived</span><span class="text-2">Restore it to sell it on new bills. Past bills keep it.</span></div>
+  </div>
+
+  <!-- Not found -->
+  <div class="card" data-state-only="error">
+    <div class="notice">
+      <span class="icon-ring"><i data-icon="package"></i></span>
+      <p>This product doesn't exist or was removed.</p>
+      <a class="btn btn-secondary" href="products.html">View all products</a>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side" data-state-only="default archived loading">
+
+    <!-- ═════ Edit ═════ -->
+    <div class="card" data-state-only="default archived">
+      <div class="card-body stack">
+        <section class="stack" aria-labelledby="basics-h">
+          <h2 class="card-title" id="basics-h">Basics</h2>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label class="label" for="p-name">Name</label>
+              <input class="input" id="p-name" type="text" required maxlength="160" autocomplete="off" value="Sona masoori rice 5 kg">
+            </div>
+            <div class="field">
+              <label class="label" for="p-kind">Type</label>
+              <div class="select-wrap">
+                <select class="select" id="p-kind">
+                  <option selected>Product</option>
+                  <option>Service</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="p-unit">Unit</label>
+              <div class="select-wrap">
+                <select class="select" id="p-unit">
+                  <option selected>Piece</option>
+                  <option>Kilogram (kg)</option>
+                  <option>Gram (g)</option>
+                  <option>Litre</option>
+                  <option>Millilitre (ml)</option>
+                  <option>Box</option>
+                  <option>Pack</option>
+                  <option>Hour</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="stack" aria-labelledby="price-h">
+          <h2 class="card-title" id="price-h">Price and tax</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label class="label" for="p-price">Price<span class="sr-only"> in rupees</span></label>
+              <div class="affix">
+                <span class="addon" aria-hidden="true">₹</span>
+                <input class="input" id="p-price" type="text" inputmode="decimal" required autocomplete="off" value="385.00">
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="p-tax">GST rate</label>
+              <div class="select-wrap">
+                <select class="select" id="p-tax">
+                  <option>0%</option>
+                  <option selected>5%</option>
+                  <option>12%</option>
+                  <option>18%</option>
+                  <option>28%</option>
+                </select>
+              </div>
+            </div>
+            <div class="switch-row span-2">
+              <div>
+                <label class="label" for="p-incl">Price includes GST</label>
+                <p class="hint" id="p-incl-hint">Turn off when GST is added on top of the price.</p>
+              </div>
+              <button class="switch" id="p-incl" type="button" role="switch" aria-checked="true" aria-describedby="p-incl-hint"></button>
+            </div>
+            <div class="price-split span-2" role="status">
+              <dl class="totals" aria-label="Price breakdown">
+                <dt>Taxable value</dt><dd>₹366.67</dd>
+                <dt>GST 5%</dt><dd>₹18.33</dd>
+                <dt>Customer pays</dt><dd><strong>₹385.00</strong></dd>
+              </dl>
+            </div>
+            <div class="field">
+              <label class="label" for="p-hsn">HSN or SAC code <span class="optional">(optional)</span></label>
+              <input class="input mono" id="p-hsn" type="text" inputmode="numeric" maxlength="8" pattern="\d{4,8}" autocomplete="off" value="1006" aria-describedby="p-hsn-hint">
+              <span class="hint" id="p-hsn-hint">4 to 8 digits</span>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="stack" aria-labelledby="more-h">
+          <h2 class="card-title" id="more-h">Details</h2>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label class="label" for="p-barcode">Barcode <span class="optional">(optional)</span></label>
+              <input class="input mono" id="p-barcode" type="text" maxlength="64" autocomplete="off" value="8901234500011">
+            </div>
+            <div class="field">
+              <label class="label" for="p-brand">Brand <span class="optional">(optional)</span></label>
+              <input class="input" id="p-brand" type="text" maxlength="80" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="label" for="p-category">Category <span class="optional">(optional)</span></label>
+              <input class="input" id="p-category" type="text" maxlength="80" autocomplete="off" value="Rice and grains">
+            </div>
+            <div class="switch-row span-2">
+              <div>
+                <label class="label" for="p-track">Track stock</label>
+                <p class="hint" id="p-track-hint">Count this product in stock levels. Sales reduce the stock.</p>
+              </div>
+              <button class="switch" id="p-track" type="button" role="switch" aria-checked="true" aria-describedby="p-track-hint"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-ghost" type="button">Reset changes</button>
+        <button class="btn btn-primary" type="button" data-open-modal="toast-saved">Save product</button>
+      </div>
+    </div>
+
+    <!-- ═════ Stock at this branch ═════ -->
+    <!-- proposal: backlog #16 (cross-link from a product to its stock; product-detail.tsx has no stock section today) -->
+    <section class="card" aria-labelledby="stock-h" data-state-only="default archived">
+      <div class="card-header"><h2 id="stock-h">Stock at this branch</h2><span class="chip chip-success chip-dot">In stock</span></div>
+      <div class="stat">
+        <div class="stat-label">T. Nagar (main)</div>
+        <div class="stat-value">42 pcs</div>
+        <div class="stat-meta">Low stock is 5 or fewer</div>
+      </div>
+      <div class="card-body" style="padding-block-start: 0">
+        <dl class="dl">
+          <dt>Last movement</dt>
+          <dd>Sale on <a class="mono" href="bill.html">INV/26-27/0042</a>, −1 pcs</dd>
+        </dl>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-secondary btn-sm" href="stock-product.html"><i data-icon="warehouse"></i>View stock movements</a>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div class="card card-pad stack" data-state-only="loading" aria-busy="true">
+      <span class="sr-only">Loading product</span>
+      <span class="skeleton sk-line" style="width:20%"></span>
+      <div class="form-grid" aria-hidden="true">
+        <div class="stack-sm span-2"><span class="skeleton sk-line" style="width:20%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+      </div>
+      <span class="skeleton sk-line" style="width:25%"></span>
+      <div class="form-grid" aria-hidden="true">
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+      </div>
+    </div>
+    <div class="card card-pad stack-sm" data-state-only="loading" aria-hidden="true">
+      <span class="skeleton sk-line" style="width:50%"></span>
+      <span class="skeleton sk-value" style="width:40%"></span>
+      <span class="skeleton sk-line" style="width:70%"></span>
+    </div>
+  </div>
+
+  <!-- ═════ Archive confirm ═════ -->
+  <div class="overlay" data-modal="archive" role="dialog" aria-modal="true" aria-labelledby="arch-h" aria-describedby="arch-d" hidden>
+    <div class="dialog">
+      <div class="dialog-header">
+        <h2 id="arch-h">Archive Sona masoori rice 5 kg?</h2>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+      </div>
+      <div class="dialog-body">
+        <p id="arch-d">Sona masoori rice 5 kg will no longer appear in product search or on new bills. Past bills keep it. You can restore it at any time.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-danger" type="button" data-open-modal="toast-archived"><i data-icon="archive"></i>Archive product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ Toasts ═════ -->
+  <div class="toast-region" data-modal="toast-saved" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Product saved</div></div></div>
+  </div>
+  <div class="toast-region" data-modal="toast-archived" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Product archived</div><div>Sona masoori rice 5 kg is hidden from new bills.</div></div></div>
+  </div>
+  <div class="toast-region" data-modal="toast-restored" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Product restored</div><div>You can sell Sona masoori rice 5 kg on new bills again.</div></div></div>
+  </div>
+
+</main>
+</body>
+</html>

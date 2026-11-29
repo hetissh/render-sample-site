@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Samran One mockup</title>
+  <meta name="description" content="Samran One settings: business, branches, team, permissions, modules, plan and billing, referrals, privacy, personal preferences and the activity log.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <style>
+    /* Page-only layout: the settings nav sits beside the content; a picker replaces it under 768px. */
+    .settings-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+    .settings-nav { position: sticky; inset-block-start: calc(var(--topbar-h) + var(--s-4)); display: grid; gap: var(--s-4); padding: var(--s-3); }
+    .settings-picker { display: none; }
+    @media (max-width: 1023px) { .settings-layout { grid-template-columns: 200px minmax(0, 1fr); } }
+    @media (max-width: 767px) {
+      .settings-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+      .settings-nav { display: none; }
+      .settings-picker { display: grid; }
+    }
+  </style>
+</head>
+<body data-shell="app" data-nav="settings" data-title="Settings" data-default-section="business" data-states="default,paid">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Settings</h1>
+      <p class="lede">Anbu Stores workspace and your own preferences.</p>
+    </div>
+  </div>
+
+  <div class="settings-layout">
+
+    <!-- Grouped section nav (desktop and tablet). Code groups: Workspace, Billing, Security, Account; the brief renames the last three. -->
+    <aside class="card settings-nav" aria-label="Settings sections">
+      <div class="field">
+        <label class="label" for="settings-search">Find a setting</label>
+        <div class="search">
+          <i data-icon="search"></i>
+          <input class="input" id="settings-search" type="search" placeholder="Search settings">
+        </div>
+      </div>
+      <nav class="nav" aria-label="Settings">
+        <div class="nav-group" role="group" aria-labelledby="g-workspace">
+          <div class="nav-group-label" id="g-workspace">Workspace</div>
+          <a class="nav-item" href="settings.html?section=business" data-section-link="business"><i data-icon="building"></i><span class="label">Business</span></a>
+          <a class="nav-item" href="settings.html?section=branches" data-section-link="branches"><i data-icon="pin"></i><span class="label">Branches</span></a>
+          <a class="nav-item" href="settings.html?section=team" data-section-link="team"><i data-icon="users"></i><span class="label">Team</span></a>
+          <a class="nav-item" href="settings.html?section=permissions" data-section-link="permissions"><i data-icon="key"></i><span class="label">Permissions</span></a>
+          <a class="nav-item" href="settings.html?section=modules" data-section-link="modules"><i data-icon="blocks"></i><span class="label">Modules</span></a>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="g-subscription">
+          <div class="nav-group-label" id="g-subscription">Subscription</div>
+          <a class="nav-item" href="settings.html?section=billing" data-section-link="billing"><i data-icon="card"></i><span class="label">Plan &amp; billing</span></a>
+          <a class="nav-item" href="settings.html?section=referrals" data-section-link="referrals"><i data-icon="gift"></i><span class="label">Referrals</span></a>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="g-privacy">
+          <div class="nav-group-label" id="g-privacy">Privacy</div>
+          <a class="nav-item" href="settings.html?section=privacy" data-section-link="privacy"><i data-icon="shield"></i><span class="label">Privacy</span></a>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="g-you">
+          <div class="nav-group-label" id="g-you">You</div>
+          <a class="nav-item" href="settings.html?section=personal" data-section-link="personal"><i data-icon="user"></i><span class="label">Personal</span></a>
+          <a class="nav-item" href="settings.html?section=activity" data-section-link="activity"><i data-icon="activity"></i><span class="label">Activity log</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Phone picker (under 768px) -->
+    <div class="field settings-picker">
+      <label class="label" for="settings-section">Settings section</label>
+      <div class="select-wrap">
+        <select class="select" id="settings-section">
+          <optgroup label="Workspace">
+            <option value="business">Business</option>
+            <option value="branches">Branches</option>
+            <option value="team">Team</option>
+            <option value="permissions">Permissions</option>
+            <option value="modules">Modules</option>
+          </optgroup>
+          <optgroup label="Subscription">
+            <option value="billing">Plan &amp; billing</option>
+            <option value="referrals">Referrals</option>
+          </optgroup>
+          <optgroup label="Privacy">
+            <option value="privacy">Privacy</option>
+          </optgroup>
+          <optgroup label="You">
+            <option value="personal">Personal</option>
+            <option value="activity">Activity log</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+
+    <div class="stack" style="min-width: 0">
+
+      <!-- ═════════ Business ═════════ Source: src/core/settings/business-settings.tsx, src/core/components/company-fields.tsx -->
+      <section class="stack" data-section-only="business" aria-labelledby="business-h">
+        <div class="stack-sm">
+          <h2 id="business-h">Business</h2>
+          <p class="small muted">Name, company details, logo and regional preferences.</p>
+        </div>
+
+        <section class="card" aria-labelledby="ws-h">
+          <div class="card-header"><h3 id="ws-h">Workspace</h3></div>
+          <div class="card-body form-grid">
+            <div class="field">
+              <label class="label" for="ws-name">Workspace display name</label>
+              <input class="input" id="ws-name" value="Anbu Stores" maxlength="160" required>
+            </div>
+            <div class="field">
+              <label class="label" for="ws-address">Workspace address</label>
+              <input class="input" id="ws-address" value="anbu-stores" readonly disabled>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="identity-h">
+          <div class="card-header"><h3 id="identity-h">Company identity</h3></div>
+          <div class="card-body stack">
+            <p class="small muted">One workspace is one legal company. The legal name and contact number appear on new documents.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="legal-name">Legal business name</label>
+                <input class="input" id="legal-name" value="Anbu Stores" maxlength="160" autocomplete="organization" required>
+              </div>
+              <div class="field">
+                <label class="label" for="biz-mobile">Business mobile</label>
+                <div class="affix"><span class="addon">+91</span><input class="input" id="biz-mobile" inputmode="tel" value="98765 43210"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="location-h">
+          <div class="card-header"><h3 id="location-h">Business location</h3></div>
+          <div class="card-body stack">
+            <p class="small muted">Choose your state and city, then enter the exact six-digit PIN and street address.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="biz-state">State</label>
+                <div class="select-wrap"><select class="select" id="biz-state"><option>Karnataka</option><option>Kerala</option><option selected>Tamil Nadu</option><option>Puducherry</option></select></div>
+              </div>
+              <div class="field">
+                <label class="label" for="biz-city">City</label>
+                <input class="input" id="biz-city" value="Chennai">
+              </div>
+              <div class="field">
+                <label class="label" for="biz-pin">PIN code</label>
+                <input class="input" id="biz-pin" inputmode="numeric" maxlength="6" value="600017">
+              </div>
+              <div class="field">
+                <label class="label" for="biz-street">Street address</label>
+                <input class="input" id="biz-street" value="12 Usman Road, T. Nagar">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="tax-h">
+          <div class="card-header"><h3 id="tax-h">Tax details</h3></div>
+          <div class="card-body stack">
+            <p class="small muted">Turn on GST registration only when this business is registered, then enter its GSTIN.</p>
+            <div class="switch-row">
+              <label class="label" for="gst-registered">GST registered</label>
+              <button class="switch" id="gst-registered" type="button" role="switch" aria-checked="true"></button>
+            </div>
+            <div class="field">
+              <label class="label" for="biz-gstin">GSTIN</label>
+              <input class="input mono" id="biz-gstin" value="33AAAAA0000A1Z5" maxlength="15" autocapitalize="characters" aria-describedby="biz-gstin-hint">
+              <p class="hint" id="biz-gstin-hint">The first two digits must match the state of the business address.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="between">
+          <span class="small muted">PAN <span class="mono">AAAAA0000A</span></span>
+          <button class="btn btn-primary" type="button">Save business details</button>
+        </div>
+
+        <section class="card" aria-labelledby="brand-h">
+          <div class="card-header"><h3 id="brand-h">Branding</h3></div>
+          <div class="card-body stack">
+            <div class="field">
+              <label class="label" for="biz-logo">Business logo <span class="optional">(optional)</span></label>
+              <input class="input" id="biz-logo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="biz-logo-hint">
+              <p class="hint" id="biz-logo-hint">PNG, JPG or WebP, up to 512 KB.</p>
+            </div>
+          </div>
+          <div class="card-footer"><button class="btn btn-secondary" type="button">Save logo</button></div>
+        </section>
+
+        <section class="card" aria-labelledby="regional-h">
+          <div class="card-header"><h3 id="regional-h">Regional preferences</h3></div>
+          <div class="card-body form-grid">
+            <div class="field">
+              <label class="label" for="ws-language">Workspace language</label>
+              <div class="select-wrap"><select class="select" id="ws-language"><option selected>English</option><option lang="ta">தமிழ் (Tamil)</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="ws-tz">Time zone</label>
+              <div class="select-wrap"><select class="select" id="ws-tz"><option selected>Asia/Kolkata</option><option>Asia/Dubai</option><option>Asia/Singapore</option><option>Europe/London</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="ws-currency">Currency</label>
+              <div class="select-wrap"><select class="select" id="ws-currency"><option selected>INR, Indian rupee</option><option>USD, US dollar</option><option>AED, UAE dirham</option><option>GBP, British pound</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="ws-fy">Financial year starts in</label>
+              <div class="select-wrap"><select class="select" id="ws-fy"><option>January</option><option selected>April</option><option>July</option><option>October</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="ws-date">Date format</label>
+              <div class="select-wrap"><select class="select" id="ws-date"><option selected>DD/MM/YYYY</option><option>DD-MM-YYYY</option><option>DD.MM.YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+            </div>
+          </div>
+          <div class="card-footer"><button class="btn btn-secondary" type="button">Save preferences</button></div>
+        </section>
+
+        <!-- Danger zone. The code confirms inline by typing the workspace address; here the same check sits in a confirm dialog. -->
+        <section class="card" style="border-color: var(--danger)" aria-labelledby="close-h">
+          <div class="card-header"><h3 id="close-h">Close workspace</h3></div>
+          <div class="card-body between" style="flex-wrap: wrap">
+            <p class="small text-2" style="max-width: 56ch">Closing stops everyone from opening this workspace. Only the owner can close it, and not while a legal hold is active.</p>
+            <button class="btn btn-danger" type="button" data-open-modal="close-workspace"><i data-icon="archive"></i>Close workspace</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ═════════ Branches ═════════ Source: src/core/settings/branch-settings.tsx -->
+      <section class="stack" data-section-only="branches" aria-labelledby="branches-h">
+        <div class="between" style="flex-wrap: wrap">
+          <div class="stack-sm">
+            <h2 id="branches-h">Branches</h2>
+            <p class="small muted">Locations of this company and their GST registrations.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-modal="branch-add"><i data-icon="plus"></i>Add branch</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Branches</caption>
+            <thead>
+              <tr><th scope="col">Branch</th><th scope="col">Code</th><th scope="col">State</th><th scope="col">GSTIN</th><th scope="col">Status</th><th scope="col" class="num">Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-primary"><span class="cluster"><strong>T. Nagar (main)</strong><span class="chip chip-info">Primary</span></span><span class="sub">12 Usman Road, T. Nagar, Chennai 600017</span></td>
+                <td data-label="Code"><span class="mono">TNR</span></td>
+                <td data-label="State">Tamil Nadu</td>
+                <td data-label="GSTIN"><span class="mono">33AAAAA0000A1Z5</span></td>
+                <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+                <td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit branch: T. Nagar (main)"><i data-icon="pencil"></i>Edit</button></td>
+              </tr>
+              <tr>
+                <td class="cell-primary"><strong>Adyar</strong><span class="sub">45 LB Road, Adyar, Chennai 600020</span></td>
+                <td data-label="Code"><span class="mono">ADY</span></td>
+                <td data-label="State">Tamil Nadu</td>
+                <td data-label="GSTIN"><span class="mono">33AAAAA0000A1Z5</span></td>
+                <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+                <td data-label="Actions" class="num"><span class="cluster" style="justify-content: flex-end"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit branch: Adyar"><i data-icon="pencil"></i>Edit</button><button class="btn btn-danger-ghost btn-sm" type="button" data-open-modal="branch-deactivate">Deactivate branch</button></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═════════ Team ═════════ Source: src/core/settings/team-settings.tsx -->
+      <section class="stack" data-section-only="team" aria-labelledby="team-h">
+        <div class="between" style="flex-wrap: wrap">
+          <div class="stack-sm">
+            <h2 id="team-h">Team</h2>
+            <p class="small muted">Invite people and manage their access.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-modal="invite"><i data-icon="mail"></i>Invite a team member</button>
+        </div>
+
+        <!-- Shown once, right after an invitation is created -->
+        <div class="card card-pad stack-sm" role="status">
+          <strong class="small">Share this invitation link.</strong>
+          <p class="small muted">The link works once, for the invited email address, and expires in 7 days. It is shown only now.</p>
+          <div class="field">
+            <label class="label" for="invite-link">Invitation link</label>
+            <div class="cluster">
+              <input class="input" id="invite-link" style="flex: 1; min-width: 0" readonly value="https://app.samranone.example/invite/sample-link">
+              <button class="btn btn-secondary" type="button"><i data-icon="copy"></i>Copy link</button>
+              <button class="btn btn-ghost" type="button">Done</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-block: var(--s-2) 0"><h3>Members</h3></div>
+        <div class="table-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Members</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Branches</th><th scope="col">Department</th><th scope="col">Status</th><th scope="col" class="num">Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="cell-primary"><strong>Meena R.</strong><span class="sub">meena@anbustores.example</span></td>
+                <td data-label="Role">Owner</td>
+                <td data-label="Branches">All branches</td>
+                <td data-label="Department">—</td>
+                <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+                <td data-label="Actions" class="num"><span class="small muted">You</span></td>
+              </tr>
+              <tr>
+                <td class="cell-primary"><strong>Karthik S.</strong><span class="sub">karthik@anbustores.example</span></td>
+                <td data-label="Role">Cashier</td>
+                <td data-label="Branches">T. Nagar (main)</td>
+                <td data-label="Department">Sales</td>
+                <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+                <td data-label="Actions" class="num"><span class="cluster" style="justify-content: flex-end"><button class="btn btn-ghost btn-sm" type="button" aria-label="Edit access: Karthik S."><i data-icon="pencil"></i>Edit access</button><button class="btn btn-danger-ghost btn-sm" type="button" data-open-modal="member-disable">Disable access</button></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-title" style="margin-block: var(--s-2) 0"><h3>Invitations</h3></div>
+        <div class="table-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Invitations</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Branches</th><th scope="col">Department</th><th scope="col">Expires</th><th scope="col" class="num">Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="cell-primary"><strong>Anitha</strong><span class="sub">anitha@anbustores.example</span></td>
+                <td data-label="Role">Member</td>
+                <td data-label="Branches">Adyar</td>
+                <td data-label="Department">Sales</td>
+                <td data-label="Expires">02/12/2026</td>
+                <td data-label="Actions" class="num"><span class="cluster" style="justify-content: flex-end"><button class="btn btn-ghost btn-sm" type="button"><i data-icon="refresh"></i>Resend invitation</button><button class="btn btn-danger-ghost btn-sm" type="button" data-open-modal="invite-withdraw">Withdraw invitation</button></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-title" style="margin-block: var(--s-2) 0"><h3>Disabled members</h3></div>
+        <div class="table-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Disabled members</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Branches</th><th scope="col">Department</th><th scope="col">Status</th><th scope="col" class="num">Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="cell-primary"><strong>Suresh K.</strong><span class="sub">suresh@anbustores.example</span></td>
+                <td data-label="Role">Member</td>
+                <td data-label="Branches">Adyar</td>
+                <td data-label="Department">Stores</td>
+                <td data-label="Status"><span class="chip"><i data-icon="ban"></i>Disabled</span></td>
+                <td data-label="Actions" class="num"><button class="btn btn-secondary btn-sm" type="button">Enable access</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═════════ Permissions ═════════ Source: src/core/settings/permission-settings.tsx -->
+      <section class="stack" data-section-only="permissions" aria-labelledby="perm-h">
+        <div class="stack-sm">
+          <h2 id="perm-h">Permissions</h2>
+          <p class="small muted">Owners and admins can do everything. Give members and custom roles the actions they need in each module, for every branch or for one branch.</p>
+        </div>
+
+        <section class="card" aria-labelledby="grant-h">
+          <div class="card-header"><h3 id="grant-h">Grant a permission</h3></div>
+          <div class="card-body grid grid-3">
+            <div class="field">
+              <label class="label" for="perm-to">Give to</label>
+              <div class="select-wrap"><select class="select" id="perm-to"><option selected>A role</option><option>One person</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="perm-role">Role</label>
+              <div class="select-wrap"><select class="select" id="perm-role"><option selected>Cashier</option><option>Member</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="perm-module">Module</label>
+              <div class="select-wrap"><select class="select" id="perm-module"><option>Core</option><option selected>Point of sale (POS)</option><option>Billing and payments</option><option>Catalog</option><option>Customers</option><option>Stock tracking</option><option>Basic reports</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="perm-action">Action</label>
+              <div class="select-wrap"><select class="select" id="perm-action"><option>All actions</option><option selected>View</option><option>Create</option><option>Edit</option><option>Delete</option><option>Approve</option><option>Export</option><option>Other action…</option></select></div>
+            </div>
+            <div class="field">
+              <label class="label" for="perm-branch">Branch</label>
+              <div class="select-wrap"><select class="select" id="perm-branch"><option selected>All branches</option><option>T. Nagar (main)</option><option>Adyar</option></select></div>
+            </div>
+          </div>
+          <div class="card-footer"><button class="btn btn-primary" type="button">Grant permission</button></div>
+        </section>
+
+        <div class="table-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Permissions granted</caption>
+            <thead><tr><th scope="col">Given to</th><th scope="col">Module</th><th scope="col">Action</th><th scope="col">Branch</th><th scope="col" class="num">Actions</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">Role: Cashier</td><td data-label="Module">Point of sale (POS)</td><td data-label="Action">All actions</td><td data-label="Branch">T. Nagar (main)</td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove permission: Cashier, Point of sale (POS), all actions">Remove permission</button></td></tr>
+              <tr><td class="cell-primary">Role: Cashier</td><td data-label="Module">Billing and payments</td><td data-label="Action">Create</td><td data-label="Branch">T. Nagar (main)</td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove permission: Cashier, Billing and payments, create">Remove permission</button></td></tr>
+              <tr><td class="cell-primary">Role: Cashier</td><td data-label="Module">Catalog</td><td data-label="Action">View</td><td data-label="Branch">All branches</td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove permission: Cashier, Catalog, view">Remove permission</button></td></tr>
+              <tr><td class="cell-primary">Role: Member</td><td data-label="Module">Basic reports</td><td data-label="Action">View</td><td data-label="Branch">All branches</td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove permission: Member, Basic reports, view">Remove permission</button></td></tr>
+              <tr><td class="cell-primary">Karthik S.</td><td data-label="Module">Stock tracking</td><td data-label="Action">Edit</td><td data-label="Branch">T. Nagar (main)</td><td data-label="Actions" class="num"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove permission: Karthik S., Stock tracking, edit">Remove permission</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═════════ Modules ═════════ Source: src/core/settings/module-settings.tsx; names from convex/modules/*/catalogue.ts and src/domain/module-registry.ts -->
+      <section class="stack" data-section-only="modules" aria-labelledby="modules-h">
+        <div class="stack-sm">
+          <h2 id="modules-h">Modules</h2>
+          <p class="small muted">Install modules and see how they connect.</p>
+        </div>
+
+        <h3>Products</h3>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="module-card">
+              <span class="icon-tile"><i data-icon="scan"></i></span>
+              <div style="flex: 1; min-width: 0"><h4 class="title">Point of sale (POS)</h4><p class="desc">For shops and counters that sell products.</p></div>
+              <span class="chip chip-success chip-dot">Active</span>
+            </div>
+            <div class="card-body xsmall muted" style="padding-block-start: 0">Needs: Customers, Catalog, Billing and payments, Stock tracking, Basic reports. Your main product. It cannot be removed.</div>
+            <div class="card-footer"><a class="btn btn-secondary btn-sm" href="pos.html" aria-label="Open Point of sale (POS)">Open module</a></div>
+          </article>
+        </div>
+
+        <h3>Modules</h3>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="chart"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Basic reports</h4><p class="desc">Sales and outstanding balances.</p></div><span class="chip chip-success chip-dot">Active</span></div>
+            <div class="card-footer"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove Basic reports"><i data-icon="trash"></i>Remove module</button><a class="btn btn-secondary btn-sm" href="reports.html" aria-label="Open Basic reports">Open module</a></div>
+          </article>
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="receipt"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Billing and payments</h4><p class="desc">Invoices, receipts and corrections.</p></div><span class="chip chip-success chip-dot">Active</span></div>
+            <div class="card-footer"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove Billing and payments"><i data-icon="trash"></i>Remove module</button><a class="btn btn-secondary btn-sm" href="bills.html" aria-label="Open Billing and payments">Open module</a></div>
+          </article>
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="package"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Catalog</h4><p class="desc">Products, services and prices.</p></div><span class="chip chip-success chip-dot">Active</span></div>
+            <div class="card-footer"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove Catalog"><i data-icon="trash"></i>Remove module</button><a class="btn btn-secondary btn-sm" href="products.html" aria-label="Open Catalog">Open module</a></div>
+          </article>
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="users"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Customers</h4><p class="desc">Customer contacts and balances.</p></div><span class="chip chip-success chip-dot">Active</span></div>
+            <div class="card-footer"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove Customers"><i data-icon="trash"></i>Remove module</button><a class="btn btn-secondary btn-sm" href="customers.html" aria-label="Open Customers">Open module</a></div>
+          </article>
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="warehouse"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Stock tracking</h4><p class="desc">Opening stock, stock counts and product movements.</p></div><span class="chip chip-success chip-dot">Active</span></div>
+            <div class="card-body xsmall muted" style="padding-block-start: 0">Needs: Catalog.</div>
+            <div class="card-footer"><button class="btn btn-danger-ghost btn-sm" type="button" aria-label="Remove Stock tracking"><i data-icon="trash"></i>Remove module</button><a class="btn btn-secondary btn-sm" href="stock.html" aria-label="Open Stock tracking">Open module</a></div>
+          </article>
+          <!-- Installed from the catalogue, but its screens are not in this build yet -->
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="file"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Purchases and supplier bills</h4><p class="desc">Buy stock and manage supplier bills and payments.</p></div><span class="chip chip-warning"><i data-icon="hourglass"></i>Being set up</span></div>
+            <div class="card-footer"><button class="btn btn-danger-ghost btn-sm" type="button" data-open-modal="module-remove" aria-label="Remove Purchases and supplier bills"><i data-icon="trash"></i>Remove module</button></div>
+          </article>
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="cash"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Expenses</h4><p class="desc">Record operating expenses.</p></div><span class="chip chip-outline">Not installed</span></div>
+            <div class="card-footer"><button class="btn btn-primary btn-sm" type="button" aria-label="Install Expenses"><i data-icon="download"></i>Install module</button></div>
+          </article>
+          <article class="card">
+            <div class="module-card"><span class="icon-tile"><i data-icon="file"></i></span><div style="flex: 1; min-width: 0"><h4 class="title">Quotes and orders</h4><p class="desc">Prepare quotations and customer orders.</p></div><span class="chip chip-outline">Not installed</span></div>
+            <div class="card-footer"><button class="btn btn-primary btn-sm" type="button" aria-label="Install Quotes and orders"><i data-icon="download"></i>Install module</button></div>
+          </article>
+        </div>
+
+        <section class="card" aria-labelledby="connect-h">
+          <div class="card-header"><h3 id="connect-h">How your modules connect</h3></div>
+          <div class="card-body" style="padding-block-end: 0"><p class="small muted">Modules connect by the records they share. Nobody wires them by hand: a connection waits until a module that provides the record is installed.</p></div>
+          <ul class="list-plain list-rows">
+            <li><span>Point of sale (POS)</span><span class="muted small">turns sales into bills and uses customers</span></li>
+            <li><span>Billing and payments</span><span class="muted small">bills use customers, products and services</span></li>
+            <li><span>Stock tracking</span><span class="muted small">stock movements follow products in Catalog</span></li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- ═════════ Plan & billing ═════════ Source: src/core/billing/plan-settings.tsx, plan-picker.tsx, billing-labels.ts
+           Prices, limits and add-ons come from convex/core/subscription/catalog.ts and src/domain/subscription.ts (priceMinor, INR excluding GST;
+           18% GST is added only when SAMRAN_GSTIN is set). They need verifying before anyone shows them to a client.
+           Annual prices (not shown while "Monthly" is selected): Essential ₹1,788.00, Growth ₹4,788.00, Scale ₹9,588.00 per year. -->
+      <section class="stack" data-section-only="billing" aria-labelledby="billing-h">
+        <div class="stack-sm">
+          <h2 id="billing-h">Plan &amp; billing</h2>
+          <p class="small muted">Your plan, trial, add-ons and invoices.</p>
+        </div>
+
+        <div class="banner banner-info" data-state-only="default">
+          <i data-icon="info"></i>
+          <div class="body"><span class="title">9 days left in your free trial</span><span class="text-2">Choose a plan before 06/12/2026 to keep billing without a break.</span></div>
+        </div>
+
+        <section class="card" aria-labelledby="current-plan-h">
+          <div class="card-header"><h3 id="current-plan-h">Current plan</h3><span class="small muted">Your plan, its status and the current period.</span></div>
+          <div class="card-body stack">
+            <dl class="dl" data-state-only="default">
+              <dt>Plan</dt><dd>Growth</dd>
+              <dt>Status</dt><dd><span class="chip chip-info"><i data-icon="hourglass"></i>Free trial</span></dd>
+              <dt>Trial ends</dt><dd>06/12/2026 (9 days left)</dd>
+            </dl>
+            <dl class="dl" data-state-only="paid">
+              <dt>Plan</dt><dd>Growth</dd>
+              <dt>Status</dt><dd><span class="chip chip-success chip-dot">Active</span></dd>
+              <dt>Billing period</dt><dd>Monthly</dd>
+              <dt>Current period</dt><dd>27/11/2026 to 26/12/2026</dd>
+            </dl>
+          </div>
+          <div class="card-footer" data-state-only="paid">
+            <button class="btn btn-ghost" type="button"><i data-icon="refresh"></i>Reconcile payments</button>
+            <button class="btn btn-danger-ghost" type="button" data-open-modal="plan-cancel">Cancel plan at period end</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="usage-h">
+          <div class="card-header"><h3 id="usage-h">Usage and limits</h3><span class="small muted">What your plan includes and what you use now.</span></div>
+          <div class="card-body stack">
+            <div class="grid grid-2">
+              <div class="stack-sm">
+                <div class="between small"><span>Users</span><span class="num">3 of 5</span></div>
+                <div class="meter" role="progressbar" aria-label="Users" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-valuetext="3 of 5"><span style="--v: 60%"></span></div>
+              </div>
+              <div class="stack-sm">
+                <div class="between small"><span>Branches</span><span class="num">2 of 2, limit reached</span></div>
+                <div class="meter warn" role="progressbar" aria-label="Branches" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2" aria-valuetext="2 of 2, limit reached"><span style="--v: 100%"></span></div>
+              </div>
+            </div>
+            <p class="small muted">2 active users and 1 open invitation. Storage: 5 GB.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="choose-h">
+          <div class="card-header" style="flex-wrap: wrap">
+            <div class="stack-sm"><h3 id="choose-h">Choose a plan</h3><span class="small muted">Annual plans cost less per month.</span></div>
+            <div class="segmented" role="group" aria-label="Billing period">
+              <button type="button" aria-pressed="true">Monthly</button>
+              <button type="button" aria-pressed="false">Annual</button>
+            </div>
+          </div>
+          <div class="card-body stack">
+            <div class="grid grid-3">
+              <article class="card card-pad stack" aria-labelledby="plan-essential-h">
+                <h4 id="plan-essential-h">Essential</h4>
+                <div><span class="stat-value">₹299.00</span> <span class="small muted">per month</span><div class="xsmall muted">₹352.82 with GST</div></div>
+                <ul class="list-plain stack-sm small">
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Users: 2</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Branches: 1</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Storage (GB): 1</li>
+                  <li class="cluster muted"><i data-icon="minus" class="icon-inline"></i>No advanced analytics</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Voice bills per month: 400</li>
+                </ul>
+                <button class="btn btn-secondary btn-block" type="button" data-state-only="default">Choose Essential</button>
+                <button class="btn btn-secondary btn-block" type="button" data-state-only="paid">Switch to Essential next cycle</button>
+              </article>
+              <!-- The trial runs on Growth (monthly). In the code its button reads "Current plan" during the trial and still starts checkout. -->
+              <article class="card card-pad stack" style="border-color: var(--primary)" aria-labelledby="plan-growth-h">
+                <div class="between"><h4 id="plan-growth-h">Growth</h4><span class="chip chip-info">Current plan</span></div>
+                <div><span class="stat-value">₹599.00</span> <span class="small muted">per month</span><div class="xsmall muted">₹706.82 with GST</div></div>
+                <ul class="list-plain stack-sm small">
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Users: 5</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Branches: 2</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Storage (GB): 5</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Advanced analytics</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Voice bills per month: 1200</li>
+                </ul>
+                <button class="btn btn-primary btn-block" type="button" data-state-only="default">Choose Growth</button>
+                <button class="btn btn-secondary btn-block" type="button" data-state-only="paid" disabled>Current plan</button>
+              </article>
+              <article class="card card-pad stack" aria-labelledby="plan-scale-h">
+                <h4 id="plan-scale-h">Scale</h4>
+                <div><span class="stat-value">₹999.00</span> <span class="small muted">per month</span><div class="xsmall muted">₹1,178.82 with GST</div></div>
+                <ul class="list-plain stack-sm small">
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Users: 15</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Branches: 3</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Storage (GB): 20</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Advanced analytics</li>
+                  <li class="cluster"><i data-icon="check" class="icon-inline"></i>Voice bills per month: 2000</li>
+                </ul>
+                <button class="btn btn-secondary btn-block" type="button" data-state-only="default">Choose Scale</button>
+                <button class="btn btn-secondary btn-block" type="button" data-state-only="paid">Switch to Scale next cycle</button>
+              </article>
+            </div>
+            <p class="small muted">Prices in INR, excluding GST. Plans renew automatically until cancelled; cancelling takes effect at the end of the paid period.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="addons-h">
+          <div class="card-header"><h3 id="addons-h">Add-ons</h3><span class="small muted">Billed monthly with a paid plan.</span></div>
+          <div class="card-body" data-state-only="default" style="padding-block-end: 0"><p class="small muted" role="note">Add-ons need a paid plan. Choose a plan first.</p></div>
+          <ul class="list-plain list-rows">
+            <li>
+              <span><strong class="small">Additional user</strong><span class="xsmall muted" style="display: block">₹49.00 per month, ₹57.82 with GST</span></span>
+              <span class="cluster" data-state-only="paid"><label class="label" for="addon-seat">Quantity</label><input class="input" id="addon-seat" type="number" min="1" max="10" value="1" style="width: 72px"><button class="btn btn-secondary btn-sm" type="button">Add users</button></span><span class="cluster" data-state-only="default"><label class="label" for="addon-seat-trial">Quantity</label><input class="input" id="addon-seat-trial" type="number" value="1" style="width: 72px" disabled><button class="btn btn-secondary btn-sm" type="button" disabled>Add users</button></span>
+            </li>
+            <li>
+              <span><strong class="small">Additional branch</strong><span class="xsmall muted" style="display: block">₹199.00 per month, ₹234.82 with GST</span></span>
+              <span class="cluster" data-state-only="paid"><label class="label" for="addon-branch">Quantity</label><input class="input" id="addon-branch" type="number" min="1" max="5" value="1" style="width: 72px"><button class="btn btn-secondary btn-sm" type="button">Add branches</button></span><span class="cluster" data-state-only="default"><label class="label" for="addon-branch-trial">Quantity</label><input class="input" id="addon-branch-trial" type="number" value="1" style="width: 72px" disabled><button class="btn btn-secondary btn-sm" type="button" disabled>Add branches</button></span>
+            </li>
+            <li>
+              <span><strong class="small">Advanced analytics</strong><span class="xsmall muted" style="display: block">₹199.00 per month, ₹234.82 with GST</span></span>
+              <span class="cluster" data-state-only="paid"><button class="btn btn-secondary btn-sm" type="button">Add analytics</button></span><span class="cluster" data-state-only="default"><button class="btn btn-secondary btn-sm" type="button" disabled>Add analytics</button></span>
+            </li>
+            <li>
+              <span><strong class="small">AI credit pack</strong><span class="xsmall muted" style="display: block">100 credits, ₹99.00 per month, ₹116.82 with GST</span></span>
+              <span class="cluster" data-state-only="paid"><label class="label" for="addon-credits">Quantity</label><input class="input" id="addon-credits" type="number" min="1" max="10" value="1" style="width: 72px"><button class="btn btn-secondary btn-sm" type="button">Add credit packs</button></span><span class="cluster" data-state-only="default"><label class="label" for="addon-credits-trial">Quantity</label><input class="input" id="addon-credits-trial" type="number" value="1" style="width: 72px" disabled><button class="btn btn-secondary btn-sm" type="button" disabled>Add credit packs</button></span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="invoices-h">
+          <div class="card-header"><h3 id="invoices-h">Invoices</h3><span class="small muted">GST tax invoices for your subscription payments.</span></div>
+          <!-- Mockup: switch the state control to "paid" to see the invoice list and the invoice preview. -->
+          <div class="card-body" data-state-only="default"><p class="small muted">No invoices yet. They appear here after each payment.</p></div>
+          <div data-state-only="paid">
+            <table class="table table--stack">
+              <caption class="sr-only">Subscription invoices</caption>
+              <thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Period</th><th scope="col" class="num">Total</th><th scope="col" class="num">Actions</th></tr></thead>
+              <tbody>
+                <tr><td class="cell-primary"><span class="mono">SANBU42/0002</span></td><td data-label="Date">27/11/2026</td><td data-label="Period">27/11/2026 to 26/12/2026</td><td data-label="Total" class="num">₹706.82</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" data-open-modal="invoice" aria-label="View invoice SANBU42/0002"><i data-icon="eye"></i>View invoice</button></td></tr>
+                <tr><td class="cell-primary"><span class="mono">SANBU42/0001</span></td><td data-label="Date">27/10/2026</td><td data-label="Period">27/10/2026 to 26/11/2026</td><td data-label="Total" class="num">₹706.82</td><td data-label="Actions" class="num"><button class="btn btn-ghost btn-sm" type="button" data-open-modal="invoice" aria-label="View invoice SANBU42/0001"><i data-icon="eye"></i>View invoice</button></td></tr>
+              </tbody>
+            </table>
+            <div class="table-footer"><span>2 invoices</span><button class="btn btn-secondary btn-sm" type="button">Show older invoices</button></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ═════════ Referrals ═════════ Source: src/core/billing/referral-settings.tsx, convex/core/referrals/record.ts (100 voice bills per side) -->
+      <section class="stack" data-section-only="referrals" aria-labelledby="ref-h">
+        <div class="stack-sm">
+          <h2 id="ref-h">Referrals</h2>
+          <p class="small muted">Share your referral code and track rewards.</p>
+        </div>
+
+        <section class="card" aria-labelledby="ref-invite-h">
+          <div class="card-header"><h3 id="ref-invite-h">Invite a business</h3></div>
+          <div class="card-body stack">
+            <p class="small text-2">Share your code. When a new business makes its first paid plan payment, you both get a reward.</p>
+            <div class="stack-sm"><span class="small muted">Your referral code</span><p class="amount-xl"><span class="mono">ANBU42</span></p></div>
+            <div class="cluster">
+              <button class="btn btn-secondary" type="button"><i data-icon="copy"></i>Copy code</button>
+              <button class="btn btn-secondary" type="button"><i data-icon="copy"></i>Copy link</button>
+              <button class="btn btn-ghost" type="button"><i data-icon="external"></i>Share on WhatsApp</button>
+            </div>
+            <p class="small muted">3 businesses joined and 1 reward earned.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ref-list-h">
+          <div class="card-header"><h3 id="ref-list-h">Your referrals</h3><span class="small muted">Their names stay private.</span></div>
+          <table class="table table--stack">
+            <caption class="sr-only">Businesses that signed up with your code</caption>
+            <thead><tr><th scope="col">Joined</th><th scope="col">Status</th><th scope="col">Reward</th><th scope="col">Reward status</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">25/11/2026</td><td data-label="Status"><span class="chip chip-warning"><i data-icon="hourglass"></i>Waiting for first payment</span></td><td data-label="Reward">100 free voice bills</td><td data-label="Reward status">Not yet credited</td></tr>
+              <tr><td class="cell-primary">21/11/2026</td><td data-label="Status"><span class="chip chip-warning"><i data-icon="hourglass"></i>Waiting for first payment</span></td><td data-label="Reward">100 free voice bills</td><td data-label="Reward status">Not yet credited</td></tr>
+              <tr><td class="cell-primary">14/11/2026</td><td data-label="Status"><span class="chip chip-success"><i data-icon="check"></i>Reward earned</span></td><td data-label="Reward">100 free voice bills</td><td data-label="Reward status">Credited</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- ═════════ Privacy ═════════ Source: src/core/privacy/privacy-settings.tsx, privacy-ui.tsx -->
+      <section class="stack" data-section-only="privacy" aria-labelledby="privacy-h">
+        <div class="stack-sm">
+          <h2 id="privacy-h">Privacy</h2>
+          <p class="small muted">Privacy notice, retention and personal data requests.</p>
+        </div>
+
+        <section class="card" aria-labelledby="notice-h">
+          <div class="card-header"><h3 id="notice-h">Privacy notice and retention</h3></div>
+          <div class="card-body stack">
+            <p class="small muted">The privacy contact and notice your team and customers see, and how long personal data is kept.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="pv-contact">Privacy contact email</label>
+                <input class="input" id="pv-contact" type="email" value="privacy@anbustores.example">
+              </div>
+              <div class="field">
+                <label class="label" for="pv-url">Privacy notice address (HTTPS)</label>
+                <input class="input" id="pv-url" type="url" value="https://anbustores.example/privacy">
+              </div>
+              <div class="field span-2">
+                <label class="label" for="pv-decision">Retention decision</label>
+                <textarea class="textarea" id="pv-decision" aria-describedby="pv-decision-hint">Keep bills and GST records 8 years for tax. Delete customer phone numbers 2 years after the last bill.</textarea>
+                <p class="hint" id="pv-decision-hint">For example: keep invoices 8 years for tax; delete leads after 2 years.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="pv-days">Retention period (days, optional)</label>
+                <input class="input" id="pv-days" inputmode="numeric" value="2920">
+              </div>
+              <div class="field">
+                <label class="label" for="pv-version">Notice version people consent to</label>
+                <input class="input" id="pv-version" value="2026-04">
+              </div>
+              <label class="check span-2" for="pv-approved"><input type="checkbox" id="pv-approved" checked>I have reviewed and approved this privacy notice</label>
+            </div>
+          </div>
+          <div class="card-footer" style="justify-content: space-between"><span class="small muted">Last saved 12/11/2026</span><button class="btn btn-primary" type="button">Save privacy settings</button></div>
+        </section>
+
+        <section class="card" aria-labelledby="holds-h">
+          <div class="card-header"><h3 id="holds-h">Legal holds</h3><button class="btn btn-secondary btn-sm" type="button"><i data-icon="lock"></i>Place a hold</button></div>
+          <div class="card-body" style="padding-block-end: 0"><p class="small muted">Place a hold when records must be kept, for example during a dispute or an investigation. While a hold is active, personal data cannot be erased and the workspace cannot be closed.</p></div>
+          <table class="table table--stack">
+            <caption class="sr-only">Legal holds</caption>
+            <thead><tr><th scope="col">Reason</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col" class="num">Actions</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">GST audit for financial year 2025-26</td><td data-label="Status"><span class="chip">Released</span></td><td data-label="Updated">20/11/2026</td><td data-label="Actions" class="num"><span class="muted">—</span></td></tr>
+              <tr><td class="cell-primary">Customer dispute about a refund</td><td data-label="Status"><span class="chip">Released</span></td><td data-label="Updated">18/10/2026</td><td data-label="Actions" class="num"><span class="muted">—</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" aria-labelledby="requests-h">
+          <div class="card-header"><h3 id="requests-h">Privacy requests for this business</h3></div>
+          <div class="card-body" style="padding-block-end: 0"><p class="small muted">Requests people made about data this business holds. Our privacy team verifies each request and contacts you when action is needed.</p></div>
+          <table class="table table--stack">
+            <caption class="sr-only">Privacy requests</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">Requested by</th><th scope="col">Status</th><th scope="col">Received</th><th scope="col">Reply due</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">Erase my personal data</td><td data-label="Requested by">A customer</td><td data-label="Status"><span class="chip chip-info">In progress</span></td><td data-label="Received">20/11/2026</td><td data-label="Reply due">20/12/2026</td></tr>
+              <tr><td class="cell-primary">See my personal data<span class="sub">Outcome: copy sent by email</span></td><td data-label="Requested by">A customer</td><td data-label="Status"><span class="chip chip-success"><i data-icon="check"></i>Completed</span></td><td data-label="Received">02/11/2026</td><td data-label="Reply due">—</td></tr>
+            </tbody>
+          </table>
+          <div class="table-footer"><span>2 requests</span><button class="btn btn-secondary btn-sm" type="button">Show older requests</button></div>
+        </section>
+      </section>
+
+      <!-- ═════════ Personal ═════════ Source: src/core/settings/personal-settings.tsx, src/core/privacy/personal-privacy.tsx -->
+      <section class="stack" data-section-only="personal" aria-labelledby="personal-h">
+        <div class="stack-sm">
+          <h2 id="personal-h">Personal</h2>
+          <p class="small muted">Your language, preferences and privacy choices.</p>
+        </div>
+
+        <section class="card" aria-labelledby="access-h">
+          <div class="card-header"><h3 id="access-h">Your access</h3><span class="small muted">How you appear in this workspace.</span></div>
+          <div class="card-body">
+            <dl class="dl">
+              <dt>Name</dt><dd>Meena R.</dd>
+              <dt>Email</dt><dd>meena@anbustores.example</dd>
+              <dt>Role</dt><dd>Owner</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="lang-h">
+          <div class="card-header"><h3 id="lang-h">Language</h3></div>
+          <div class="card-body stack">
+            <div class="field" style="max-width: 320px">
+              <label class="label" for="my-language">Interface language</label>
+              <div class="select-wrap"><select class="select" id="my-language" aria-describedby="my-language-hint"><option selected>English</option><option lang="ta">தமிழ் (Tamil)</option></select></div>
+              <p class="hint" id="my-language-hint">The language you use in this workspace. It is saved to your account here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- proposal: replaces the accent colour picker, backlog #19 -->
+        <section class="card" aria-labelledby="appearance-h">
+          <div class="card-header"><h3 id="appearance-h">Appearance</h3><span class="small muted">Applies to this device only.</span></div>
+          <div class="card-body stack-sm">
+            <span class="label" id="theme-label">Theme</span>
+            <div class="grid grid-3" role="radiogroup" aria-labelledby="theme-label">
+              <button class="choice" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="radio-dot"></span><span><span class="title">Light</span><span class="desc" style="display: block">Light surfaces, the default</span></span></button>
+              <button class="choice" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="radio-dot"></span><span><span class="title">Dark</span><span class="desc" style="display: block">Easier in a dim shop</span></span></button>
+              <button class="choice" type="button" role="radio" aria-checked="true" tabindex="0"><span class="radio-dot"></span><span><span class="title">System</span><span class="desc" style="display: block">Follows this device's setting</span></span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="consent-h">
+          <div class="card-header"><h3 id="consent-h">Your consents</h3></div>
+          <div class="card-body stack">
+            <p class="small muted">Optional uses of your data in this workspace. You can change these at any time; withdrawing does not undo earlier lawful use.</p>
+            <div class="switch-row">
+              <span class="stack-sm">
+                <label class="label" for="consent-ai">Optional AI features</label>
+                <span class="xsmall muted">AI features may send your question and the context you choose to an external AI service to answer it. Do not include passwords or sensitive records.</span>
+              </span>
+              <span class="cluster"><span class="small muted">Withdrawn</span><button class="switch" id="consent-ai" type="button" role="switch" aria-checked="false"></button></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="myreq-h">
+          <div class="card-header"><h3 id="myreq-h">Your privacy requests</h3><button class="btn btn-secondary btn-sm" type="button">Make a request</button></div>
+          <div class="card-body stack-sm">
+            <p class="small muted">Ask to see, correct or erase your personal data, or raise a grievance. We reply by email.</p>
+            <p class="small" role="status">No requests yet.</p>
+          </div>
+        </section>
+
+        <!-- The code hides this block for owners; the brief shows it disabled with the reason. -->
+        <section class="card" aria-labelledby="leave-h">
+          <div class="card-header"><h3 id="leave-h">Leave workspace</h3></div>
+          <div class="card-body between" style="flex-wrap: wrap">
+            <p class="small text-2" id="leave-note" style="max-width: 56ch">You lose access to this workspace. An owner or admin can give it back. You own Anbu Stores, so you can't leave it. To stop using it, close the workspace in <a href="settings.html?section=business">Business</a>.</p>
+            <button class="btn btn-danger" type="button" disabled aria-describedby="leave-note"><i data-icon="logout"></i>Leave workspace</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ═════════ Activity log ═════════ Source: src/core/settings/activity-settings.tsx -->
+      <section class="stack" data-section-only="activity" aria-labelledby="activity-h">
+        <div class="stack-sm">
+          <h2 id="activity-h">Activity log</h2>
+          <p class="small muted">Who changed what, newest first.</p>
+        </div>
+        <div class="field" style="max-width: 280px">
+          <label class="label" for="activity-type">Show</label>
+          <div class="select-wrap"><select class="select" id="activity-type"><option selected>All activity</option><option>Changes</option><option>Module events</option><option>Security</option><option>Billing</option><option>Payments</option><option>Subscription</option><option>Privacy</option><option>App errors</option></select></div>
+        </div>
+        <div class="table-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Activity, newest first</caption>
+            <thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">Module</th><th scope="col">By</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">27/11/2026 09:12</td><td data-label="What happened"><span>Permission granted<span class="sub">Changes</span></span></td><td data-label="Module">Core</td><td data-label="By">You</td></tr>
+              <tr><td class="cell-primary">26/11/2026 18:02</td><td data-label="What happened"><span>Branch access changed<span class="sub">Changes</span></span></td><td data-label="Module">Core</td><td data-label="By">You</td></tr>
+              <tr><td class="cell-primary">25/11/2026 16:40</td><td data-label="What happened"><span>Team member invited<span class="sub">Changes</span></span></td><td data-label="Module">Core</td><td data-label="By">You</td></tr>
+              <tr><td class="cell-primary">25/11/2026 11:15</td><td data-label="What happened"><span>Module installed<span class="sub">Changes</span></span></td><td data-label="Module">Purchases and supplier bills</td><td data-label="By">You</td></tr>
+              <tr><td class="cell-primary">25/11/2026 11:15</td><td data-label="What happened"><span>Module connections updated<span class="sub">Module events</span></span></td><td data-label="Module">Core</td><td data-label="By">System</td></tr>
+              <tr><td class="cell-primary">24/11/2026 10:05</td><td data-label="What happened"><span>Access disabled<span class="sub">Changes</span></span></td><td data-label="Module">Core</td><td data-label="By">You</td></tr>
+              <tr><td class="cell-primary">20/11/2026 09:30</td><td data-label="What happened"><span>Regional preferences changed<span class="sub">Changes</span></span></td><td data-label="Module">Core</td><td data-label="By">You</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div><button class="btn btn-secondary" type="button">Show older activity</button></div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- ═════════ Dialogs and sheets ═════════ -->
+
+<div class="overlay" data-modal="close-workspace" role="dialog" aria-modal="true" aria-labelledby="close-ws-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="close-ws-title">Close Anbu Stores?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body">
+      <p>Closing stops everyone, including you, from opening Anbu Stores and both its branches. You can't reopen a closed workspace from here, so this can't be undone.</p>
+      <div class="field">
+        <label class="label" for="close-confirm">Type the workspace address to confirm</label>
+        <input class="input" id="close-confirm" placeholder="anbu-stores" autocomplete="off">
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Keep workspace</button>
+      <button class="btn btn-danger" type="button">Close workspace</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" data-modal="branch-add" role="dialog" aria-modal="true" aria-labelledby="branch-add-title" hidden>
+  <aside class="sheet">
+    <div class="sheet-header">
+      <h2 id="branch-add-title">Add branch</h2>
+      <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="sheet-body">
+      <p class="small text-2">A branch is a location of this company. A branch GSTIN can be from another state but must belong to the company PAN.</p>
+      <div class="field"><label class="label" for="br-name">Branch name</label><input class="input" id="br-name" maxlength="160" required></div>
+      <div class="field"><label class="label" for="br-code">Branch code</label><input class="input mono" id="br-code" maxlength="12" autocapitalize="characters" required aria-describedby="br-code-hint"><p class="hint" id="br-code-hint">Up to 12 letters, numbers or hyphens.</p></div>
+      <div class="field"><label class="label" for="br-address">Address</label><textarea class="textarea" id="br-address" rows="3" maxlength="500"></textarea></div>
+      <div class="field"><label class="label" for="br-state">State</label><div class="select-wrap"><select class="select" id="br-state"><option value="">Choose a state</option><option>Karnataka</option><option>Kerala</option><option selected>Tamil Nadu</option><option>Puducherry</option></select></div></div>
+      <div class="field"><label class="label" for="br-gstin">GSTIN (required if registered)</label><input class="input mono" id="br-gstin" maxlength="15" autocapitalize="characters"></div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" type="button">Add branch</button>
+    </div>
+  </aside>
+</div>
+
+<div class="overlay" data-modal="branch-deactivate" role="dialog" aria-modal="true" aria-labelledby="branch-deact-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="branch-deact-title">Deactivate Adyar?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body"><p>People limited to Adyar lose access to it. You can activate it again later.</p></div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Keep branch active</button>
+      <button class="btn btn-danger" type="button">Deactivate branch</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" data-modal="invite" role="dialog" aria-modal="true" aria-labelledby="invite-title" hidden>
+  <aside class="sheet">
+    <div class="sheet-header">
+      <h2 id="invite-title">Invite a team member</h2>
+      <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="sheet-body">
+      <p class="small text-2">They join with the email address you enter. Share the invitation link if email is not enabled.</p>
+      <div class="field"><label class="label" for="inv-email">Email</label><input class="input" id="inv-email" type="email" required></div>
+      <div class="field"><label class="label" for="inv-name">Name <span class="optional">(optional)</span></label><input class="input" id="inv-name"></div>
+      <div class="field"><label class="label" for="inv-role">Role</label><div class="select-wrap"><select class="select" id="inv-role"><option>Admin</option><option selected>Member</option><option>Custom role</option></select></div></div>
+      <div class="field"><label class="label" for="inv-custom">Custom role name</label><input class="input" id="inv-custom" placeholder="e.g. cashier"></div>
+      <fieldset class="card card-pad stack-sm" style="margin: 0">
+        <legend class="label">Branches</legend>
+        <label class="check" for="inv-all"><input type="checkbox" id="inv-all">All branches</label>
+        <label class="check" for="inv-tnr"><input type="checkbox" id="inv-tnr">T. Nagar (main)</label>
+        <label class="check" for="inv-ady"><input type="checkbox" id="inv-ady" checked>Adyar</label>
+      </fieldset>
+      <div class="field"><label class="label" for="inv-dept">Department</label><input class="input" id="inv-dept" placeholder="e.g. Sales"></div>
+      <div class="field"><label class="label" for="inv-manager">Reports to</label><div class="select-wrap"><select class="select" id="inv-manager"><option selected>No manager</option><option>Meena R.</option><option>Karthik S.</option></select></div></div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" type="button">Send invitation</button>
+    </div>
+  </aside>
+</div>
+
+<div class="overlay" data-modal="member-disable" role="dialog" aria-modal="true" aria-labelledby="disable-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="disable-title">Remove Karthik S.'s access?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body"><p>Karthik S. can no longer open this workspace. Their past work stays. You can enable them again later.</p></div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Keep access</button>
+      <button class="btn btn-danger" type="button">Disable access</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" data-modal="invite-withdraw" role="dialog" aria-modal="true" aria-labelledby="withdraw-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="withdraw-title">Withdraw the invitation for Anitha?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body"><p>The link sent to anitha@anbustores.example stops working, and this can't be undone. You can send a new invitation later.</p></div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Keep invitation</button>
+      <button class="btn btn-danger" type="button">Withdraw invitation</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" data-modal="module-remove" role="dialog" aria-modal="true" aria-labelledby="mod-remove-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="mod-remove-title">Remove Purchases and supplier bills?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body"><p>Its records are kept, and links to other modules wait until it is installed again.</p></div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Keep module</button>
+      <button class="btn btn-danger" type="button">Remove module</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" data-modal="plan-cancel" role="dialog" aria-modal="true" aria-labelledby="cancel-title" hidden>
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2 id="cancel-title">Cancel your Growth plan?</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body"><p>Growth stays active until 26/12/2026 and does not renew. After that the workspace becomes read-only until you choose a plan again.</p></div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Keep plan</button>
+      <button class="btn btn-danger" type="button">Cancel plan</button>
+    </div>
+  </div>
+</div>
+
+<!-- SaaS invoice preview. Source: src/core/billing/invoice-view.tsx (a page of its own in the app). Seller defaults from convex/core/subscription/invoices.ts; seller GSTIN is fictional. -->
+<div class="overlay" data-modal="invoice" role="dialog" aria-modal="true" aria-labelledby="invoice-title" hidden>
+  <div class="dialog dialog-wide">
+    <div class="dialog-header">
+      <h2 id="invoice-title">Invoice <span class="mono">SANBU42/0002</span></h2>
+      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" data-close-modal><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-body">
+      <article class="doc reg-marks" aria-label="Tax invoice">
+        <div class="doc-head">
+          <div><div class="shop">Tax invoice</div><div class="kind">Original for recipient</div></div>
+          <div><div class="number">SANBU42/0002</div><div class="kind">27/11/2026</div></div>
+        </div>
+        <dl class="doc-meta">
+          <div><dt>Invoice number</dt><dd class="mono">SANBU42/0002</dd></div>
+          <div><dt>Invoice date</dt><dd>27/11/2026</dd></div>
+          <div><dt>Place of supply</dt><dd>Tamil Nadu (33)</dd></div>
+        </dl>
+        <div class="grid grid-2">
+          <section class="stack-sm" aria-labelledby="inv-supplier-h">
+            <h3 id="inv-supplier-h" class="xsmall muted" style="font-weight: 500">Supplier</h3>
+            <strong>Samran Associates</strong>
+            <span>Tamil Nadu (33)</span>
+            <span>GSTIN <span class="mono">33AAACS0000S1Z1</span></span>
+          </section>
+          <section class="stack-sm" aria-labelledby="inv-buyer-h">
+            <h3 id="inv-buyer-h" class="xsmall muted" style="font-weight: 500">Billed to</h3>
+            <strong>Anbu Stores</strong>
+            <span>12 Usman Road, T. Nagar, Chennai, 600017</span>
+            <span>Tamil Nadu (33)</span>
+            <span>GSTIN <span class="mono">33AAAAA0000A1Z5</span></span>
+          </section>
+        </div>
+        <table class="table table--stack">
+          <caption class="sr-only">Invoice lines</caption>
+          <thead><tr><th scope="col">Description</th><th scope="col">SAC</th><th scope="col" class="num">Quantity</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Taxable value</th></tr></thead>
+          <tbody>
+            <tr><td class="cell-primary">Samran One Growth plan, monthly: 27 Nov 2026 to 26 Dec 2026</td><td data-label="SAC"><span class="mono">998314</span></td><td data-label="Quantity" class="num">1</td><td data-label="Rate" class="num">₹599.00</td><td data-label="Taxable value" class="num">₹599.00</td></tr>
+          </tbody>
+        </table>
+        <div class="doc-totals">
+          <div></div>
+          <dl class="totals">
+            <dt>Taxable value</dt><dd>₹599.00</dd>
+            <dt>CGST 9%</dt><dd>₹53.91</dd>
+            <dt>SGST 9%</dt><dd>₹53.91</dd>
+            <dt><strong>Total (INR)</strong></dt><dd><strong>₹706.82</strong></dd>
+          </dl>
+        </div>
+        <div class="doc-foot">
+          <span>Service period: 27/11/2026 to 26/12/2026</span>
+          <span>Payment reference <span class="mono">pay_sample0002</span></span>
+          <span>This is a computer-generated invoice and does not need a signature.</span>
+        </div>
+      </article>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary" type="button" data-close-modal>Back to plan and billing</button>
+      <button class="btn btn-primary" type="button"><i data-icon="printer"></i>Print or save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Mockup only: keep the phone section picker in step with ?section= and switch sections without a reload. */
+  document.addEventListener("DOMContentLoaded", function () {
+    var picker = document.getElementById("settings-section");
+    if (!picker) return;
+    picker.value = new URLSearchParams(location.search).get("section") || "business";
+    picker.addEventListener("change", function () {
+      if (window.SO) window.SO.setParam("section", picker.value);
+      window.scrollTo(0, 0);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bills · Samran One mockup</title>
+  <meta name="description" content="Samran One bills: completed sales and returns with filters, payment status and paging.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+</head>
+<body data-shell="app" data-nav="bills" data-title="Bills" data-states="default,filtered,empty,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Bills</h1>
+      <p class="lede">Completed sales and returns. Open a bill to print it, record a payment or void it.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-primary" href="pos.html"><i data-icon="scan"></i>New bill</a>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <!-- proposal: invoice-list.tsx has no free-text search today (only a customer filter); search by bill number or customer is new -->
+  <div class="toolbar" data-state-only="default filtered loading error">
+    <div class="search">
+      <i data-icon="search"></i>
+      <label class="sr-only" for="bill-search">Search bills</label>
+      <input class="input" id="bill-search" type="search" placeholder="Bill number or customer" autocomplete="off">
+    </div>
+    <button class="btn btn-secondary" type="button" data-open-modal="filters" aria-haspopup="dialog" data-state-only="default loading error"><i data-icon="filter"></i>Filters</button>
+    <button class="btn btn-secondary" type="button" data-open-modal="filters" aria-haspopup="dialog" data-state-only="filtered"><i data-icon="filter"></i>Filters<span class="badge"><span class="sr-only">Active filters: </span>1</span></button>
+  </div>
+
+  <div class="between small muted" role="status" data-state-only="filtered" style="margin-block-end: var(--s-3)">
+    <span>Showing void bills only. 1 bill matches.</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-set-state="default">Clear filters</button>
+  </div>
+
+  <!-- Register -->
+  <div class="table-wrap" data-state-only="default filtered loading">
+    <table class="table table--stack">
+      <caption class="sr-only">Bills</caption>
+      <thead>
+        <tr>
+          <th scope="col">Bill no.</th>
+          <th scope="col">Date</th>
+          <th scope="col">Customer</th>
+          <th scope="col">Type</th>
+          <th scope="col" class="num">Total</th>
+          <th scope="col" class="num">Paid</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+
+      <tbody data-state-only="default">
+        <tr>
+          <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0042</a></td>
+          <td data-label="Date"><time datetime="2026-11-27T10:42">27/11/2026, 10:42</time></td>
+          <td data-label="Customer">Walk-in customer</td>
+          <td data-label="Type" class="cell-hide-sm">Sale</td>
+          <td data-label="Total" class="num">₹1,110.00</td>
+          <td data-label="Paid" class="num cell-hide-sm">₹1,110.00</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Paid</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0041</a></td>
+          <td data-label="Date"><time datetime="2026-11-27T10:31">27/11/2026, 10:31</time></td>
+          <td data-label="Customer">Priya Venkatesh</td>
+          <td data-label="Type" class="cell-hide-sm">Sale</td>
+          <td data-label="Total" class="num">₹2,486.00</td>
+          <td data-label="Paid" class="num cell-hide-sm">₹2,486.00</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Paid</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0040</a></td>
+          <td data-label="Date"><time datetime="2026-11-27T10:18">27/11/2026, 10:18</time></td>
+          <td data-label="Customer">Sri Murugan Caterers</td>
+          <td data-label="Type" class="cell-hide-sm">Sale</td>
+          <td data-label="Total" class="num">₹8,940.00</td>
+          <td data-label="Paid" class="num cell-hide-sm">₹5,000.00</td>
+          <td data-label="Status"><span class="chip chip-warning chip-dot">Part paid</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link mono" href="bill.html">RET/26-27/0003</a><span class="sub">Return of <span class="mono">INV/26-27/0036</span></span></td>
+          <td data-label="Date"><time datetime="2026-11-27T10:05">27/11/2026, 10:05</time></td>
+          <td data-label="Customer">Karthik Subramanian</td>
+          <td data-label="Type" class="cell-hide-sm">Return</td>
+          <td data-label="Total" class="num">−₹210.00</td>
+          <td data-label="Paid" class="num cell-hide-sm">−₹210.00</td>
+          <td data-label="Status"><span class="chip chip-info chip-dot">Refunded</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0039</a></td>
+          <td data-label="Date"><time datetime="2026-11-26T19:52">26/11/2026, 19:52</time></td>
+          <td data-label="Customer">Walk-in customer</td>
+          <td data-label="Type" class="cell-hide-sm">Sale</td>
+          <td data-label="Total" class="num">₹386.00</td>
+          <td data-label="Paid" class="num cell-hide-sm">₹386.00</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Paid</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link mono" href="bill.html">INV/26-27/0038</a></td>
+          <td data-label="Date"><time datetime="2026-11-26T18:20">26/11/2026, 18:20</time></td>
+          <td data-label="Customer">Lakshmi Narayanan</td>
+          <td data-label="Type" class="cell-hide-sm">Sale</td>
+          <td data-label="Total" class="num">₹1,245.50</td>
+          <td data-label="Paid" class="num cell-hide-sm">₹1,245.50</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Paid</span></td>
+        </tr>
+      </tbody>
+
+      <!-- Status filter set to Void: the register hides void bills by default -->
+      <tbody data-state-only="filtered">
+        <tr>
+          <td class="cell-primary"><a class="row-link mono" href="bill.html?state=void">INV/26-27/0037</a><span class="sub">Voided: wrong customer</span></td>
+          <td data-label="Date"><time datetime="2026-11-26T17:02">26/11/2026, 17:02</time></td>
+          <td data-label="Customer">Walk-in customer</td>
+          <td data-label="Type" class="cell-hide-sm">Sale</td>
+          <td data-label="Total" class="num">₹96.00</td>
+          <td data-label="Paid" class="num cell-hide-sm">₹96.00</td>
+          <td data-label="Status"><span class="chip chip-dot">Void</span></td>
+        </tr>
+      </tbody>
+
+      <tbody data-state-only="loading" aria-busy="true">
+        <tr>
+          <td class="cell-primary"><span class="sr-only">Loading bills</span><span class="skeleton sk-line" style="width:120px"></span></td>
+          <td><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:130px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:72px;margin-inline-start:auto"></span></td>
+          <td class="num cell-hide-sm"><span class="skeleton sk-line" style="width:72px;margin-inline-start:auto"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:120px"></span></td>
+          <td><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:96px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:64px;margin-inline-start:auto"></span></td>
+          <td class="num cell-hide-sm"><span class="skeleton sk-line" style="width:64px;margin-inline-start:auto"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:120px"></span></td>
+          <td><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:140px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:80px;margin-inline-start:auto"></span></td>
+          <td class="num cell-hide-sm"><span class="skeleton sk-line" style="width:80px;margin-inline-start:auto"></span></td>
+          <td><span class="skeleton sk-line" style="width:64px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:120px"></span></td>
+          <td><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:104px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:56px;margin-inline-start:auto"></span></td>
+          <td class="num cell-hide-sm"><span class="skeleton sk-line" style="width:56px;margin-inline-start:auto"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="table-footer" data-state-only="default">
+      <span>Rows 1–6</span>
+      <nav class="pagination" aria-label="List pagination">
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Previous page" disabled><i data-icon="chevron-left"></i></button>
+        <span>Page 1</span>
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Next page"><i data-icon="chevron-right"></i></button>
+      </nav>
+    </div>
+    <div class="table-footer" data-state-only="filtered">
+      <span>Rows 1–1</span>
+      <nav class="pagination" aria-label="List pagination">
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Previous page" disabled><i data-icon="chevron-left"></i></button>
+        <span>Page 1 of 1</span>
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Next page" disabled><i data-icon="chevron-right"></i></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Empty -->
+  <div class="card" data-state-only="empty">
+    <div class="empty">
+      <div data-pictogram="receipt"></div>
+      <h2>No bills yet</h2>
+      <p>Bills completed at the counter appear here.</p>
+      <div class="cluster"><a class="btn btn-secondary" href="pos.html"><i data-icon="scan"></i>Open the counter</a></div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="banner banner-danger" role="alert" data-state-only="error">
+    <i data-icon="alert"></i>
+    <div class="body"><span class="title">Bills didn't load</span><span class="text-2">Your bills are saved. Only this list is missing. Check your connection and try again.</span></div>
+    <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+  </div>
+
+  <!-- ═════ Filters sheet ═════ -->
+  <div data-modal="filters" hidden>
+    <div class="overlay" data-close-modal></div>
+    <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="filters-h">
+      <div class="sheet-header">
+        <h2 id="filters-h">Filters</h2>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close filters" data-close-modal><i data-icon="x"></i></button>
+      </div>
+      <div class="sheet-body">
+        <div class="field">
+          <label class="label" for="f-status">Status</label>
+          <div class="select-wrap">
+            <select class="select" id="f-status">
+              <option selected>Completed</option>
+              <option>Void</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="f-kind">Type</label>
+          <div class="select-wrap">
+            <select class="select" id="f-kind">
+              <option selected>Sales and returns</option>
+              <option>Sales</option>
+              <option>Returns</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="f-from">From</label>
+            <input class="input" id="f-from" type="date" max="2026-11-27">
+          </div>
+          <div class="field">
+            <label class="label" for="f-to">To</label>
+            <input class="input" id="f-to" type="date" max="2026-11-27">
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="f-customer">Customer</label>
+          <div class="search">
+            <i data-icon="search"></i>
+            <input class="input" id="f-customer" type="search" placeholder="Name or phone number" autocomplete="off" aria-describedby="f-customer-hint">
+          </div>
+          <span class="hint" id="f-customer-hint">Pick one customer to see only their bills.</span>
+        </div>
+        <p class="hint" role="status">6 of 6 loaded bills match. More bills load as you page.</p>
+      </div>
+      <div class="sheet-footer">
+        <button class="btn btn-ghost" type="button" data-set-state="default">Clear filters</button>
+        <button class="btn btn-primary" type="button" data-close-modal>Show results</button>
+      </div>
+    </aside>
+  </div>
+
+</main>
+</body>
+</html>

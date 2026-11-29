@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and your choices · Samran One mockup</title>
+  <meta name="description" content="Samran One public privacy notice and privacy request form. No account needed.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+  <style>
+    /* Privacy (page-level) */
+    .pv-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-6); border-block-end: 1px solid var(--border); background: var(--surface); }
+    .pv-top .lang { display: flex; align-items: center; gap: var(--s-2); margin-inline-start: auto; }
+    .pv-top .select-wrap { width: 11rem; }
+    .pv { max-width: 1080px; }
+    .pv-head .lede { max-width: 68ch; }
+    .pv-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s-8); align-items: start; }
+    .pv-toc { position: sticky; inset-block-start: var(--s-6); display: grid; gap: var(--s-2); font-size: var(--fs-sm); }
+    .pv-toc ol { display: grid; gap: 2px; }
+    .pv-toc a { display: block; padding: 6px var(--s-3); border-radius: var(--r-sm); color: var(--text-2); text-decoration: none; }
+    .pv-toc a:hover { background: var(--surface-2); color: var(--text); }
+    .pv-body { display: grid; gap: var(--s-4); max-width: 72ch; }
+    .pv-body section.card-pad { display: grid; gap: var(--s-2); }
+    .pv-body section h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+    .pv-body p, .pv-body li { color: var(--text-2); font-size: var(--fs-sm); }
+    .pv-uses { display: grid; gap: var(--s-2); margin: var(--s-2) 0 0; padding-inline-start: var(--s-5); }
+    .pv-next { display: grid; gap: var(--s-2); margin: var(--s-2) 0 0; padding-inline-start: var(--s-5); }
+    @media (max-width: 1023px) {
+      .pv-layout { grid-template-columns: minmax(0, 1fr); }
+      .pv-toc { display: none; }
+    }
+    @media (max-width: 767px) {
+      .pv-top { padding: var(--s-2) var(--s-4); }
+    }
+  </style>
+</head>
+<!--
+  In the app these are two public routes: /privacy (src/core/privacy/privacy-notice.tsx) and
+  /privacy/requests (privacy-request-page.tsx + privacy-request-form.tsx). Notice text is verbatim
+  from src/domain/privacy.ts; shortening it is a decision for Legal, not design.
+  The brief asked for a consent checkbox; the real form has none (it shows a notice line instead), so none is drawn.
+-->
+<body data-page-ht data-states="default,sent,error">
+
+<header class="pv-top">
+  <a class="brand" href="landing.html"><img src="../../../public/samran-one-mark.svg" alt="" width="26" height="26"><span>samran one</span></a>
+  <div class="lang">
+    <label class="label" for="pv-lang">Language</label>
+    <div class="select-wrap">
+      <i data-icon="globe" class="lead-icon"></i>
+      <select class="select" id="pv-lang">
+        <option lang="en" selected>English</option>
+        <option lang="ta">தமிழ் (Tamil)</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page pv">
+
+  <div class="page-header pv-head">
+    <div class="stack-sm">
+      <h1>Privacy and your choices</h1>
+      <p class="small muted">Notice version <bdi class="mono">2026-10-31.3</bdi>. English notice; contact us for language assistance.</p>
+      <p class="lede">We explain what information is used, who handles it and how to ask for help. Your business decides how the records in its workspace are used; we handle accounts, subscriptions and the service itself.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-primary" href="#requests"><i data-icon="shield"></i>Make a privacy request</a>
+    </div>
+  </div>
+
+  <div class="pv-layout">
+    <nav class="pv-toc" aria-label="On this page">
+      <span class="small muted">On this page</span>
+      <ol class="list-plain">
+        <li><a href="#who">Who handles your information</a></li>
+        <li><a href="#purposes">Information and purposes</a></li>
+        <li><a href="#providers">Service providers and AI</a></li>
+        <li><a href="#retention">Retention and deletion</a></li>
+        <li><a href="#rights">Your choices and rights</a></li>
+        <li><a href="#withdraw">Withdrawing permission</a></li>
+        <li><a href="#devices">Devices and location</a></li>
+        <li><a href="#children">Children and lawful guardians</a></li>
+        <li><a href="#requests">Privacy requests</a></li>
+      </ol>
+    </nav>
+
+    <div class="pv-body">
+      <section class="card card-pad" id="who" aria-labelledby="who-h">
+        <h2 id="who-h">Who handles your information</h2>
+        <p>Samran Associates handles account setup, subscription administration and demo enquiries for Samran One. Your business decides how customer, supplier and employee information is used in its workspace. Contact us to identify the responsible business if you do not have an account.</p>
+      </section>
+
+      <section class="card card-pad" id="purposes" aria-labelledby="purposes-h">
+        <h2 id="purposes-h">Information and purposes</h2>
+        <p>Account names, email addresses and identity references support sign-in and access. Business contacts, invoice details, payments, files and imported records support the workflows your business enables. Employee attendance and foreground location samples support attendance and field visits. Demo forms collect your name, business, email, phone, business type and optional message to arrange and discuss your demo. Demo permission does not include unrelated marketing.</p>
+        <ul class="pv-uses">
+          <li>Account details: name, email address and identity references for sign-in and access.</li>
+          <li>Business contacts: customer, supplier and employee details for the business records and workflows you use.</li>
+          <li>Financial records: invoice lines, recorded payments and balances for billing, collections and reporting.</li>
+          <li>Files and imports: uploaded documents and imported records for the task you select.</li>
+          <li>Attendance and location: attendance entries and foreground location samples for requested attendance and field visits.</li>
+          <li>Demo enquiries: name, business name, email, phone, business type and optional message to arrange the requested demo. This permission excludes unrelated marketing.</li>
+          <li>AI requests: your question and selected context to produce an optional AI answer.</li>
+          <li>Device and service records: offline bills, drafts, access records and processing logs to support synchronization, service operation and security.</li>
+          <li>Privacy requests: your name, reply email, business name, request type, message and review history to record, verify, route and respond to your request.</li>
+          <li>Website storage: a locally saved plan selection and a session-only offer-dismissal preference to remember your choices. The request APIs use an IP-derived hash for short-lived abuse prevention.</li>
+        </ul>
+      </section>
+
+      <section class="card card-pad" id="providers" aria-labelledby="providers-h">
+        <h2 id="providers-h">Service providers and AI</h2>
+        <p>We use trusted service providers for application hosting, sign-in, data storage, email delivery and subscription payments. Optional AI features use a third-party AI service provider only when your business and you allow it. Custom questions can contain personal data; only send information you are authorized to share. Contact us for the current list of service providers and where they process data.</p>
+      </section>
+
+      <section class="card card-pad" id="retention" aria-labelledby="retention-h">
+        <h2 id="retention-h">Retention and deletion</h2>
+        <p>Archiving hides a record but does not erase it. Required financial records, security evidence and records subject to a legal hold may need to remain. We review requests against applicable retention rules and explain what can be erased and what must remain. An erasure review must account for backups and any later restore before it is treated as complete. Downloaded files and disconnected devices require separate handling.</p>
+      </section>
+
+      <section class="card card-pad" id="rights" aria-labelledby="rights-h">
+        <h2 id="rights-h">Your choices and rights</h2>
+        <p>You can ask about your personal data and sharing, request correction or eligible erasure, withdraw consent, or raise a grievance. You can nominate one or more individuals to exercise applicable rights if you die or become unable to exercise those rights because of unsoundness of mind or infirmity of body. Contact us without an account; we verify identity and authority before disclosing or changing records. We respond to grievances within 90 days of receipt. This is not a waiting period for withdrawal or every other request. Board escalation depends on the applicable law and use of the grievance process.</p>
+      </section>
+
+      <section class="card card-pad" id="withdraw" aria-labelledby="withdraw-h">
+        <h2 id="withdraw-h">Withdrawing permission</h2>
+        <p>Withdraw optional AI permission in the same control where you granted it. For demo contact, use the public request form or email our contact with your reply email and business name. Withdrawal does not undo earlier lawful processing. We review processing that must continue under applicable law and explain the outcome. Avoid sending identity documents with your initial request.</p>
+      </section>
+
+      <section class="card card-pad" id="devices" aria-labelledby="devices-h">
+        <h2 id="devices-h">Devices and location</h2>
+        <p>Offline billing stores bills and drafts on the device. Sync pending bills before removing device data. Sign-out locks prepared billing profiles but does not guarantee removal from a disconnected device. Attendance and manual visit actions capture a location sample. If you turn on position recording during an active field visit, the app saves repeated location samples while the screen is visible. Hiding or closing the screen stops that recording. Browser location permission is separate from the business's privacy notice and processing ground.</p>
+      </section>
+
+      <section class="card card-pad" id="children" aria-labelledby="children-h">
+        <h2 id="children-h">Children and lawful guardians</h2>
+        <p>Accounts are intended for people aged 18 or over. This statement is not age verification. Do not upload data about children under 18, or a person with disability who has a lawful guardian, until the business has established the applicable requirements and a verified parent or lawful-guardian process. Contact us for guardian requests.</p>
+      </section>
+
+      <!-- ═══ Privacy request form (the /privacy/requests route) ═══ -->
+      <section class="card" id="requests" aria-labelledby="req-h">
+        <div class="card-header"><h2 id="req-h">Privacy requests</h2></div>
+        <div class="card-body stack">
+          <p>Ask to see, correct or erase your personal data, withdraw consent, nominate someone to act for you, or raise a grievance. You do not need an account. You can also write to <a href="mailto:contact@samranone.com">contact@samranone.com</a>. Include the business name and the kind of request.</p>
+
+          <form class="stack" novalidate aria-label="Privacy request" data-state-only="default error">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="pr-name">Your name <span class="optional">(required)</span></label>
+                <input class="input" id="pr-name" name="name" type="text" maxlength="100" autocomplete="name" value="Kavitha S." required>
+              </div>
+              <div class="field">
+                <label class="label" for="pr-email">Reply email <span class="optional">(required)</span></label>
+                <input class="input" id="pr-email" name="email" type="email" maxlength="254" autocomplete="email" value="kavitha@example.com" required>
+              </div>
+              <div class="field span-2">
+                <label class="label" for="pr-business">Business concerned <span class="optional">(required)</span></label>
+                <input class="input" id="pr-business" name="business" type="text" maxlength="160" value="Anbu Stores" required>
+              </div>
+              <div class="field span-2">
+                <label class="label" for="pr-type">What would you like to do? <span class="optional">(required)</span></label>
+                <div class="select-wrap">
+                  <select class="select" id="pr-type" name="type" required>
+                    <option value="">Choose a request</option>
+                    <option value="access" selected>See my personal data</option>
+                    <option value="correction">Correct my personal data</option>
+                    <option value="erasure">Erase my personal data</option>
+                    <option value="withdrawal">Withdraw my consent</option>
+                    <option value="grievance">Raise a grievance</option>
+                    <option value="nomination">Nominate someone to act for me</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label class="label" for="pr-detail">Details <span class="optional">(required)</span></label>
+                <textarea class="textarea" id="pr-detail" name="detail" rows="5" maxlength="2000" required aria-describedby="pr-detail-hint">Please send me a copy of the personal data Anbu Stores holds about me as a customer.</textarea>
+                <p class="hint" id="pr-detail-hint">At least 10 characters, up to 2,000.</p>
+              </div>
+            </div>
+
+            <p class="small text-2">Do not include passwords, identity documents or full customer records. We may ask you to confirm your identity before acting.</p>
+
+            <!-- Rate limit from convex/core/privacy/requests.ts (privacyPublic limiter) -->
+            <div class="banner banner-danger" role="alert" data-state-only="error">
+              <i data-icon="alert"></i>
+              <div class="body"><span class="title">Too many requests right now</span><span class="text-2">Your request wasn't sent. Try again in a minute. If this continues, write to <a href="mailto:contact@samranone.com">contact@samranone.com</a>.</span></div>
+            </div>
+
+            <div><button class="btn btn-primary" type="button" data-set-state="sent">Send privacy request</button></div>
+          </form>
+
+          <div class="banner banner-success" role="status" data-state-only="sent">
+            <i data-icon="circle-check"></i>
+            <div class="body">
+              <span class="title">Your request is recorded</span>
+              <span class="text-2">What happens next:</span>
+              <ol class="pv-next">
+                <li>We verify identity and authority before acting. We may ask you to confirm your identity.</li>
+                <li>We reply to <bdi>kavitha@example.com</bdi> by email within 30 days.</li>
+              </ol>
+              <div style="margin-block-start: var(--s-2)"><button class="link-btn small" type="button" data-set-state="default">Make another request</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter · Samran One mockup</title>
+  <meta name="description" content="Samran One point-of-sale counter: scan, bill, take split payments, print and return.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <style>
+    /* Page-only: the thermal receipt preview (80 mm roll) */
+    .receipt { width: min(320px, 100%); margin-inline: auto; padding: var(--s-6) var(--s-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); font-size: var(--fs-xs); line-height: 1.5; }
+    .receipt .rule { border-block-start: 1px dashed var(--border-control); margin-block: var(--s-2); }
+    .receipt .row { display: flex; justify-content: space-between; gap: var(--s-3); }
+    .receipt .row .num { white-space: nowrap; }
+    .receipt .centre { text-align: center; }
+    .done-head { display: flex; align-items: center; gap: var(--s-3); }
+    .done-head .ok { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--signal); color: var(--signal-ink); }
+    .done-head .ok svg { width: 22px; height: 22px; }
+    .return-line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--s-3); align-items: center; padding-block: var(--s-2); border-block-end: 1px solid var(--border); color: var(--text); }
+    .return-line:last-of-type { border-block-end: 0; }
+    @media (max-width: 767px) { .return-line { grid-template-columns: minmax(0, 1fr) auto; } .return-line .num { grid-column: 1 / -1; text-align: start; } }
+  </style>
+</head>
+<body data-shell="app" data-nav="pos" data-title="Counter" data-steps="default,payment,receipt,return" data-states="default,empty">
+<main id="main" class="page page--wide">
+
+  <div class="pos-head">
+    <div class="cluster" style="gap: var(--s-3)">
+      <h1>Counter</h1>
+      <span class="live">Live</span>
+    </div>
+    <div class="cluster">
+      <span class="kbd-hint small muted cluster" style="gap:6px"><span class="kbd">F2</span> search <span class="kbd">F4</span> quick line <span class="kbd">F9</span> complete</span>
+      <button class="btn btn-secondary" type="button" data-open-modal="recent"><i data-icon="clock"></i>Recent bills</button>
+    </div>
+  </div>
+
+  <!-- ═════ Counter (default, payment and return steps keep the counter behind the dialog) ═════ -->
+  <div class="pos" data-step-only="default payment return">
+    <div>
+      <div class="pos-search">
+        <label class="sr-only" for="pos-q">Search or scan a product</label>
+        <i data-icon="scan"></i>
+        <input class="input" id="pos-q" type="search" placeholder="Search or scan a product" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pos-suggest">
+        <span class="hint-keys"><span>Type</span><span class="kbd">3*milk</span><span>for 3</span></span>
+      </div>
+
+      <div class="lines" data-state-only="default" aria-label="Bill lines">
+        <div class="lines-head" aria-hidden="true">
+          <span>Item</span><span>Quantity</span><span class="col-price" style="text-align:end">Price</span><span style="text-align:end">Amount</span><span></span>
+        </div>
+        <div class="line">
+          <div class="col-name"><div class="name">Sona masoori rice 5 kg</div><div class="meta"><span class="mono">HSN 1006</span><span>GST 5%</span></div></div>
+          <div class="col-qty"><div class="qty"><button type="button" aria-label="Decrease Sona masoori rice 5 kg"><i data-icon="minus"></i></button><input aria-label="Quantity of Sona masoori rice 5 kg" value="1" inputmode="decimal"><button type="button" aria-label="Increase Sona masoori rice 5 kg"><i data-icon="plus"></i></button></div></div>
+          <div class="col-price num">₹385.00</div>
+          <div class="col-total num"><strong>₹385.00</strong></div>
+          <div class="col-remove"><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Remove Sona masoori rice 5 kg"><i data-icon="x"></i></button></div>
+        </div>
+        <div class="line">
+          <div class="col-name"><div class="name">Toor dal 1 kg</div><div class="meta"><span class="mono">HSN 0713</span><span>GST 5%</span></div></div>
+          <div class="col-qty"><div class="qty"><button type="button" aria-label="Decrease Toor dal 1 kg"><i data-icon="minus"></i></button><input aria-label="Quantity of Toor dal 1 kg" value="2" inputmode="decimal"><button type="button" aria-label="Increase Toor dal 1 kg"><i data-icon="plus"></i></button></div></div>
+          <div class="col-price num">₹168.00</div>
+          <div class="col-total num"><strong>₹336.00</strong></div>
+          <div class="col-remove"><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Remove Toor dal 1 kg"><i data-icon="x"></i></button></div>
+        </div>
+        <div class="line">
+          <div class="col-name"><div class="name">Sunflower oil 1 L</div><div class="meta"><span class="mono">HSN 1512</span><span>GST 5%</span></div></div>
+          <div class="col-qty"><div class="qty"><button type="button" aria-label="Decrease Sunflower oil 1 L"><i data-icon="minus"></i></button><input aria-label="Quantity of Sunflower oil 1 L" value="1" inputmode="decimal"><button type="button" aria-label="Increase Sunflower oil 1 L"><i data-icon="plus"></i></button></div></div>
+          <div class="col-price num">₹155.00</div>
+          <div class="col-total num"><strong>₹155.00</strong></div>
+          <div class="col-remove"><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Remove Sunflower oil 1 L"><i data-icon="x"></i></button></div>
+        </div>
+        <div class="line">
+          <div class="col-name"><div class="name">Milk 500 ml</div><div class="meta"><span class="mono">HSN 0401</span><span>GST 0%</span><span class="chip chip-warning" style="height:20px">5 left</span></div></div>
+          <div class="col-qty"><div class="qty"><button type="button" aria-label="Decrease Milk 500 ml"><i data-icon="minus"></i></button><input aria-label="Quantity of Milk 500 ml" value="4" inputmode="decimal"><button type="button" aria-label="Increase Milk 500 ml"><i data-icon="plus"></i></button></div></div>
+          <div class="col-price num">₹27.00</div>
+          <div class="col-total num"><strong>₹108.00</strong></div>
+          <div class="col-remove"><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Remove Milk 500 ml"><i data-icon="x"></i></button></div>
+        </div>
+        <div class="line line-new">
+          <div class="col-name"><div class="name">Bath soap 100 g</div><div class="meta"><span class="mono">HSN 3401</span><span>GST 18%</span><span>Just added</span></div></div>
+          <div class="col-qty"><div class="qty"><button type="button" aria-label="Decrease Bath soap 100 g"><i data-icon="minus"></i></button><input aria-label="Quantity of Bath soap 100 g" value="3" inputmode="decimal"><button type="button" aria-label="Increase Bath soap 100 g"><i data-icon="plus"></i></button></div></div>
+          <div class="col-price num">₹42.00</div>
+          <div class="col-total num"><strong>₹126.00</strong></div>
+          <div class="col-remove"><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Remove Bath soap 100 g"><i data-icon="x"></i></button></div>
+        </div>
+      </div>
+
+      <div class="card" data-state-only="empty">
+        <div class="empty">
+          <div data-pictogram="receipt"></div>
+          <h2>Start a bill</h2>
+          <p>Scan a barcode or type a product name. Press <span class="kbd">F4</span> to add an item that isn't in your products.</p>
+        </div>
+      </div>
+
+      <div class="cluster" style="margin-block-start: var(--s-3)">
+        <button class="btn btn-ghost btn-sm" type="button"><i data-icon="plus"></i>Add a quick line</button>
+      </div>
+    </div>
+
+    <aside class="bill-panel reg-marks" aria-labelledby="bill-h">
+      <div class="between">
+        <h2 id="bill-h" style="font-size: var(--fs-h3); line-height: var(--lh-h3)">Bill</h2>
+        <span class="chip">Draft</span>
+      </div>
+      <div class="customer">
+        <span class="cluster" style="gap: var(--s-2)"><i data-icon="user" class="icon-inline"></i>Walk-in customer</span>
+        <button class="btn btn-ghost btn-sm" type="button">Change</button>
+      </div>
+      <dl class="totals" data-state-only="default">
+        <dt>Items</dt><dd>11</dd>
+        <dt>Taxable value</dt><dd>₹1,049.07</dd>
+        <dt>CGST</dt><dd>₹30.47</dd>
+        <dt>SGST</dt><dd>₹30.46</dd>
+        <dt><button class="link-btn" type="button">Add bill discount</button></dt><dd>₹0.00</dd>
+      </dl>
+      <hr class="divider" style="border-block-start-style: dashed; border-color: var(--border-control)">
+      <div class="grand">
+        <span class="label-sm">Total</span>
+        <span class="amount-xl" data-state-only="default">₹1,110.00</span>
+        <span class="amount-xl muted" data-state-only="empty">₹0.00</span>
+      </div>
+      <button class="btn btn-primary btn-xl btn-block" type="button" data-set-step="payment" data-state-only="default">Complete bill <span class="kbd kbd-hint">F9</span></button>
+      <button class="btn btn-primary btn-xl btn-block" type="button" aria-disabled="true" data-state-only="empty">Complete bill</button>
+      <button class="btn btn-danger-ghost btn-block" type="button" data-open-modal="discard" data-state-only="default">Discard bill</button>
+    </aside>
+  </div>
+
+  <!-- Phone dock: the total and the one action stay under the thumb -->
+  <div class="pos-dock" data-step-only="default payment return">
+    <div class="sum"><span class="amount">₹1,110.00</span><span class="muted">11 items, Walk-in customer</span></div>
+    <button class="btn btn-primary btn-lg" type="button" data-set-step="payment">Complete bill</button>
+  </div>
+
+  <!-- ═════ Receipt (after completing) ═════ -->
+  <div class="grid grid-main-side" data-step-only="receipt">
+    <section class="card card-pad stack" aria-labelledby="done-h">
+      <div class="done-head">
+        <span class="ok" aria-hidden="true"><i data-icon="check"></i></span>
+        <div>
+          <h2 id="done-h">Bill completed</h2>
+          <p class="muted small"><span class="mono">INV/26-27/0042</span>, 27/11/2026 10:42</p>
+        </div>
+      </div>
+      <dl class="totals" style="font-size: var(--fs-body)">
+        <dt>Total</dt><dd><strong>₹1,110.00</strong></dd>
+        <dt>Paid by UPI</dt><dd>₹600.00</dd>
+        <dt>Paid in cash</dt><dd>₹510.00</dd>
+        <dt>Change returned</dt><dd>₹90.00</dd>
+      </dl>
+      <div class="cluster">
+        <a class="btn btn-primary btn-lg" href="pos.html" autofocus><i data-icon="plus"></i>New bill</a>
+        <button class="btn btn-secondary btn-lg" type="button"><i data-icon="printer"></i>Print</button>
+        <div class="segmented" role="group" aria-label="Print format">
+          <button type="button" aria-pressed="true">Receipt</button><button type="button" aria-pressed="false">A4</button>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="cluster">
+        <button class="btn btn-ghost" type="button" data-set-step="return"><i data-icon="undo"></i>Return items</button>
+        <a class="btn btn-ghost" href="bill.html"><i data-icon="external"></i>Open in Bills</a>
+      </div>
+    </section>
+
+    <section aria-label="Receipt preview" class="reg-marks" style="margin: 12px">
+      <div class="receipt">
+        <div class="centre"><strong style="font-size: var(--fs-sm)">Anbu Stores</strong><br>Usman Road, T. Nagar, Chennai<br>GSTIN <span class="mono-sm">33AAAAA0000A1Z5</span></div>
+        <div class="rule"></div>
+        <div class="row"><span class="mono-sm">INV/26-27/0042</span><span>27/11/2026 10:42</span></div>
+        <div class="rule"></div>
+        <div class="row"><span>Sona masoori rice 5 kg ×1</span><span class="num">385.00</span></div>
+        <div class="row"><span>Toor dal 1 kg ×2</span><span class="num">336.00</span></div>
+        <div class="row"><span>Sunflower oil 1 L ×1</span><span class="num">155.00</span></div>
+        <div class="row"><span>Milk 500 ml ×4</span><span class="num">108.00</span></div>
+        <div class="row"><span>Bath soap 100 g ×3</span><span class="num">126.00</span></div>
+        <div class="rule"></div>
+        <div class="row"><span>Taxable value</span><span class="num">1,049.07</span></div>
+        <div class="row"><span>CGST</span><span class="num">30.47</span></div>
+        <div class="row"><span>SGST</span><span class="num">30.46</span></div>
+        <div class="row"><strong>Total</strong><strong class="num">₹1,110.00</strong></div>
+        <div class="rule"></div>
+        <div class="row"><span>UPI</span><span class="num">600.00</span></div>
+        <div class="row"><span>Cash</span><span class="num">510.00</span></div>
+        <div class="rule"></div>
+        <div class="centre">Thank you. Visit again.</div>
+      </div>
+    </section>
+  </div>
+  <div class="toast-region" data-step-only="receipt" role="status" aria-live="polite">
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Bill INV/26-27/0042 completed</div><div>Stock and today's report are updated.</div></div></div>
+  </div>
+
+  <!-- ═════ Payment dialog ═════ -->
+  <div class="overlay" data-step-only="payment" role="dialog" aria-modal="true" aria-labelledby="pay-h">
+    <div class="dialog dialog-wide">
+      <div class="dialog-header">
+        <div>
+          <h2 id="pay-h">Take payment</h2>
+          <p class="small muted">Walk-in customer, 11 items</p>
+        </div>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-set-step="default"><i data-icon="x"></i></button>
+      </div>
+      <div class="dialog-body">
+        <div class="between"><span class="text-2">Amount due</span><span class="amount-xl" style="color: var(--text)">₹1,110.00</span></div>
+        <div class="pay-methods" role="group" aria-label="Payment methods">
+          <button class="pay-method" type="button" aria-pressed="true"><i data-icon="cash"></i>Cash</button>
+          <button class="pay-method" type="button" aria-pressed="true"><i data-icon="phone"></i>UPI</button>
+          <button class="pay-method" type="button" aria-pressed="false"><i data-icon="card"></i>Card</button>
+          <button class="pay-method" type="button" aria-pressed="false"><i data-icon="more"></i>Other</button>
+        </div>
+        <div class="stack-sm">
+          <div class="pay-row">
+            <label class="label" for="p-upi">UPI</label>
+            <div class="affix"><span class="addon">₹</span><input class="input num" id="p-upi" value="600.00" inputmode="decimal"></div>
+            <button class="btn btn-ghost btn-icon" type="button" aria-label="Remove UPI payment"><i data-icon="x"></i></button>
+          </div>
+          <div class="pay-row">
+            <label class="label" for="p-upi-ref">UPI reference <span class="optional">(optional)</span></label>
+            <input class="input mono" id="p-upi-ref" placeholder="12-digit UTR">
+            <span></span>
+          </div>
+          <div class="pay-row">
+            <label class="label" for="p-cash">Cash</label>
+            <div class="affix"><span class="addon">₹</span><input class="input num" id="p-cash" value="510.00" inputmode="decimal"></div>
+            <button class="btn btn-ghost btn-icon" type="button" aria-label="Remove cash payment"><i data-icon="x"></i></button>
+          </div>
+          <div class="pay-row">
+            <label class="label" for="p-tendered">Cash received</label>
+            <div class="affix"><span class="addon">₹</span><input class="input num" id="p-tendered" value="600.00" inputmode="decimal"></div>
+            <span></span>
+          </div>
+        </div>
+        <div class="quick-cash" role="group" aria-label="Quick cash amounts">
+          <button class="btn btn-secondary btn-sm" type="button">₹510</button>
+          <button class="btn btn-secondary btn-sm" type="button">₹600</button>
+          <button class="btn btn-secondary btn-sm" type="button">₹1,000</button>
+          <button class="btn btn-secondary btn-sm" type="button">₹2,000</button>
+        </div>
+        <div class="change-due" role="status"><span>Change to return</span><span class="amount">₹90.00</span></div>
+        <p class="xsmall muted">Split a bill across up to 6 payments. A part payment leaves the rest as balance due on the bill.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary btn-lg" type="button" data-set-step="default">Back to bill</button>
+        <button class="btn btn-primary btn-lg" type="button" data-set-step="receipt">Complete bill ₹1,110.00</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ Return dialog ═════ -->
+  <div class="overlay" data-step-only="return" role="dialog" aria-modal="true" aria-labelledby="ret-h">
+    <div class="dialog dialog-wide">
+      <div class="dialog-header">
+        <div>
+          <h2 id="ret-h">Return items</h2>
+          <p class="small muted">From <span class="mono">INV/26-27/0042</span>. A return gets its own number, like <span class="mono">RET/26-27/0004</span>.</p>
+        </div>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-set-step="receipt"><i data-icon="x"></i></button>
+      </div>
+      <div class="dialog-body">
+        <div>
+          <div class="return-line"><span>Sona masoori rice 5 kg <span class="sub muted xsmall">Bought 1</span></span><div class="qty"><button type="button" aria-label="Decrease rice returned"><i data-icon="minus"></i></button><input aria-label="Rice to return" value="0"><button type="button" aria-label="Increase rice returned"><i data-icon="plus"></i></button></div><span class="num">₹0.00</span></div>
+          <div class="return-line"><span>Toor dal 1 kg <span class="sub muted xsmall">Bought 2</span></span><div class="qty"><button type="button" aria-label="Decrease toor dal returned"><i data-icon="minus"></i></button><input aria-label="Toor dal to return" value="1"><button type="button" aria-label="Increase toor dal returned"><i data-icon="plus"></i></button></div><span class="num"><strong>₹168.00</strong></span></div>
+          <div class="return-line"><span>Milk 500 ml <span class="sub muted xsmall">Bought 4</span></span><div class="qty"><button type="button" aria-label="Decrease milk returned"><i data-icon="minus"></i></button><input aria-label="Milk to return" value="0"><button type="button" aria-label="Increase milk returned"><i data-icon="plus"></i></button></div><span class="num">₹0.00</span></div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="r-method">Refund by</label>
+            <div class="select-wrap"><select class="select" id="r-method"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div>
+          </div>
+          <div class="field">
+            <label class="label" for="r-amt">Refund amount</label>
+            <div class="affix"><span class="addon">₹</span><input class="input num" id="r-amt" value="168.00"></div>
+          </div>
+          <div class="field span-2">
+            <div class="switch-row"><span><span class="label">Put returned items back in stock</span><br><span class="hint">Adds 1 Toor dal 1 kg to T. Nagar (main)</span></span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Put returned items back in stock"></button></div>
+          </div>
+          <div class="field span-2">
+            <label class="label" for="r-note">Note <span class="optional">(optional)</span></label>
+            <input class="input" id="r-note" placeholder="Reason for the return">
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" type="button" data-set-step="receipt">Cancel</button>
+        <button class="btn btn-primary" type="button">Create return ₹168.00</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ Discard confirm ═════ -->
+  <div class="overlay" data-modal="discard" role="dialog" aria-modal="true" aria-labelledby="disc-h" hidden>
+    <div class="dialog">
+      <div class="dialog-header"><h2 id="disc-h">Discard this bill?</h2></div>
+      <div class="dialog-body"><p>The 5 items on this draft bill will be removed. Nothing is saved and stock doesn't change. You can't undo this.</p></div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal>Keep bill</button>
+        <button class="btn btn-danger" type="button" data-close-modal>Discard bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ Recent bills sheet ═════ -->
+  <div data-modal="recent" hidden>
+    <div class="overlay" data-close-modal></div>
+    <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="recent-h">
+      <div class="sheet-header"><h2 id="recent-h">Recent bills</h2><button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button></div>
+      <div class="sheet-body">
+        <div class="search"><i data-icon="search"></i><label class="sr-only" for="rb-q">Search recent bills</label><input class="input" id="rb-q" type="search" placeholder="Bill number or customer"></div>
+        <div class="card">
+          <ul class="list-plain list-rows">
+            <li><span><span class="mono">INV/26-27/0041</span><span class="sub muted xsmall" style="display:block">10:31, Priya Venkatesh</span></span><span class="cluster"><span class="num">₹2,486.00</span><a class="btn btn-ghost btn-sm" href="bill.html">View</a></span></li>
+            <li><span><span class="mono">INV/26-27/0040</span><span class="sub muted xsmall" style="display:block">10:18, Sri Murugan Caterers</span></span><span class="cluster"><span class="num">₹8,940.00</span><a class="btn btn-ghost btn-sm" href="bill.html">View</a></span></li>
+            <li><span><span class="mono">INV/26-27/0039</span><span class="sub muted xsmall" style="display:block">Yesterday 19:52, Walk-in</span></span><span class="cluster"><span class="num">₹386.00</span><a class="btn btn-ghost btn-sm" href="bill.html">View</a></span></li>
+            <li><span><span class="mono">INV/26-27/0038</span><span class="sub muted xsmall" style="display:block">Yesterday 18:20, Lakshmi Narayanan</span></span><span class="cluster"><span class="num">₹1,245.50</span><a class="btn btn-ghost btn-sm" href="bill.html">View</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</main>
+</body>
+</html>

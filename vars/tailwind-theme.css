@@ -1,0 +1,139 @@
+/*
+  Samran One · "Carbon Copy" · drop-in values for src/app/shadcn.css (Tailwind v4, `tw` prefix).
+
+  HOW TO APPLY (roadmap step 1): in src/app/shadcn.css
+    1. Replace the `:root, [data-shadcn-theme=…]` block with the one below (it keeps every existing shadcn name).
+    2. Add the new `--color-*` lines to the existing `@theme inline` block.
+    3. Change `@custom-variant dark (&:where(.dark, .dark *));` to the line below, so either a `.dark` class or
+       `data-theme="dark"` turns dark on. The theme provider (roadmap step 10) sets the attribute.
+    4. Keep the existing `--spacing` and `--text-*` lines: they already give the 16px-based scale.
+
+  Values match design/mockups/assets/design-vars.css. All text pairs pass WCAG 2.2 AA (DESIGN_SYSTEM.md 2.3).
+  Do not use the old grey `--destructive: #4d4d4d`: destructive actions are red.
+*/
+
+/* 3 · dark variant: class or attribute */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* 2 · add to the existing `@theme inline { … }` block */
+@theme inline {
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "IBM Plex Sans", "Samran Indic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* 1 · replaces the existing :root block (light) */
+:root,
+[data-shadcn-theme="billing"],
+[data-shadcn-theme="settings"] {
+  --background: #f6f7f8;
+  --foreground: #14171a;
+  --card: #ffffff;
+  --card-foreground: #14171a;
+  --popover: #ffffff;
+  --popover-foreground: #14171a;
+  --primary: #0119f4; /* carbon blue */
+  --primary-foreground: #ffffff;
+  --secondary: #eef0f2;
+  --secondary-foreground: #14171a;
+  --muted: #eef0f2;
+  --muted-foreground: #61676b; /* 5.4:1 on --background */
+  --accent: #eef1ff; /* selected rows, active nav */
+  --accent-foreground: #0119f4;
+  --destructive: #c2262e;
+  --destructive-foreground: #ffffff;
+  --border: #d7dadc; /* hairline */
+  --input: #868c90; /* control edge, 3.2:1 (WCAG 1.4.11) */
+  --ring: #0119f4;
+  --radius: 8px;
+
+  --success: #0e7a4d;
+  --success-soft: #e6f4ec;
+  --warning: #9a5b00;
+  --warning-soft: #fdf1dc;
+  --danger-soft: #fce8e9;
+  --signal: #9be01a; /* fills only on light surfaces */
+  --signal-ink: #14171a;
+
+  --chart-1: #0119f4;
+  --chart-2: #6e92a6;
+  --chart-3: #0e7a4d;
+  --chart-4: #9a5b00;
+  --chart-5: #5f79f6;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3f4447;
+  --sidebar-primary: #0119f4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1ff;
+  --sidebar-accent-foreground: #0119f4;
+  --sidebar-border: #d7dadc;
+  --sidebar-ring: #0119f4;
+}
+
+/* dark: "Night carbon" */
+.dark,
+[data-theme="dark"] {
+  --background: #0a0f24;
+  --foreground: #e8ebf4;
+  --card: #111833;
+  --card-foreground: #e8ebf4;
+  --popover: #111833;
+  --popover-foreground: #e8ebf4;
+  --primary: #7d93ff;
+  --primary-foreground: #0a0f24;
+  --secondary: #172042;
+  --secondary-foreground: #e8ebf4;
+  --muted: #172042;
+  --muted-foreground: #8b92a8;
+  --accent: #1a2456;
+  --accent-foreground: #a9b7ff;
+  --destructive: #ff6b6b;
+  --destructive-foreground: #0a0f24;
+  --border: #27304f;
+  --input: #6672a0;
+  --ring: #7d93ff;
+
+  --success: #3fd99a;
+  --success-soft: #0f2e2a;
+  --warning: #f2b544;
+  --warning-soft: #2e2614;
+  --danger-soft: #33171f;
+  --signal: #b4f03c; /* text, dots and rings allowed on dark */
+  --signal-ink: #0a0f24;
+
+  --chart-1: #7d93ff;
+  --chart-2: #8fb0c2;
+  --chart-3: #3fd99a;
+  --chart-4: #f2b544;
+  --chart-5: #b5bfee;
+
+  --sidebar: #111833;
+  --sidebar-foreground: #b4bacb;
+  --sidebar-primary: #7d93ff;
+  --sidebar-primary-foreground: #0a0f24;
+  --sidebar-accent: #1a2456;
+  --sidebar-accent-foreground: #a9b7ff;
+  --sidebar-border: #27304f;
+  --sidebar-ring: #7d93ff;
+}

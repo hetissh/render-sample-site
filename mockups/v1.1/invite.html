@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accept invitation · Samran One mockup</title>
+  <meta name="description" content="Samran One team invitation: preview the business and role, then sign in with the invited email to accept.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+  <style>
+    /* Invitation (page-level) */
+    .inv-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-6); }
+    .inv-top .lang { display: flex; align-items: center; gap: var(--s-2); margin-inline-start: auto; }
+    .inv-top .select-wrap { width: 11rem; }
+    .inv { width: min(480px, 100%); margin-inline: auto; padding: var(--s-6) var(--s-4) var(--s-16); display: grid; gap: var(--s-4); }
+    .inv-card { overflow: hidden; }
+    .inv-card .notice { padding: var(--s-8) var(--s-6) var(--s-5); }
+    .inv-card .notice h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+    .inv-body { display: grid; gap: var(--s-4); padding: 0 var(--s-6) var(--s-6); }
+    .inv-details { padding: var(--s-4); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); }
+    .inv-security { display: flex; align-items: flex-start; gap: var(--s-2); padding: var(--s-3) var(--s-6); border-block-start: 1px solid var(--border); background: var(--surface-2); }
+    .inv-security svg { width: 16px; height: 16px; margin-block-start: 2px; color: var(--text-muted); }
+    .inv-help { text-align: center; }
+    @media (max-width: 767px) {
+      .inv-top { padding: var(--s-2) var(--s-4); }
+      .inv-card .notice { padding: var(--s-6) var(--s-4) var(--s-4); }
+      .inv-body { padding: 0 var(--s-4) var(--s-5); }
+      .inv-security { padding-inline: var(--s-4); }
+    }
+  </style>
+</head>
+<!-- /invite/[token]: src/core/invite/invitation-page.tsx and invitation-card.tsx. "withdrawn" is the real "revoked" status. -->
+<body data-page-ht data-states="default,signed-in,wrong-email,expired,withdrawn,used,accepted,invalid,loading">
+
+<header class="inv-top">
+  <a class="btn btn-ghost btn-sm" href="home.html">My businesses</a>
+  <div class="lang">
+    <label class="label" for="inv-lang">Language</label>
+    <div class="select-wrap">
+      <i data-icon="globe" class="lead-icon"></i>
+      <select class="select" id="inv-lang">
+        <option lang="en" selected>English</option>
+        <option lang="ta">தமிழ் (Tamil)</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="inv">
+  <section class="card inv-card" aria-labelledby="inv-title">
+
+    <div class="notice">
+      <a class="brand" href="landing.html" data-state-only="default signed-in wrong-email loading"><img src="../../../public/samran-one-mark.svg" alt="" width="26" height="26"><span>samran one</span></a>
+      <div data-pictogram="warning" data-state-only="expired"></div>
+      <div data-pictogram="lock" data-state-only="withdrawn"></div>
+      <div data-pictogram="users" data-state-only="used"></div>
+      <div data-pictogram="check" data-state-only="accepted"></div>
+      <div data-pictogram="unknown" data-state-only="invalid"></div>
+
+      <h1 id="inv-title">
+        <span data-state-only="default signed-in wrong-email">Join your business workspace</span>
+        <span data-state-only="loading">Checking your invitation</span>
+        <span data-state-only="expired">This invitation has expired</span>
+        <span data-state-only="withdrawn">This invitation was withdrawn</span>
+        <span data-state-only="used">This invitation was already used</span>
+        <span data-state-only="accepted">You’ve already joined this workspace</span>
+        <span data-state-only="invalid">This invitation link is invalid</span>
+      </h1>
+      <p>
+        <span data-state-only="default signed-in wrong-email loading">Your team’s billing, stock and customers, together in one workspace.</span>
+        <span data-state-only="expired withdrawn used">Ask the business owner for a new invitation or help with access.</span>
+        <span data-state-only="accepted">Your team workspace is ready to open.</span>
+        <span data-state-only="invalid">Ask the business owner for a new invitation link.</span>
+      </p>
+    </div>
+
+    <!-- Loading: shaped like the invitation details -->
+    <div class="inv-body" data-state-only="loading" aria-busy="true" aria-label="Loading the invitation">
+      <div class="inv-details stack-sm">
+        <span class="skeleton sk-line" style="width:45%"></span>
+        <span class="skeleton sk-line" style="width:30%"></span>
+        <span class="skeleton sk-line" style="width:60%"></span>
+        <span class="skeleton sk-line" style="width:40%"></span>
+      </div>
+      <span class="skeleton" style="height: 48px"></span>
+    </div>
+
+    <!-- Invitation details: shared by the three ready states -->
+    <div class="inv-body" data-state-only="default signed-in wrong-email">
+      <dl class="dl inv-details">
+        <dt>Business</dt><dd><strong>Anbu Stores</strong></dd>
+        <dt>Role</dt><dd>Member</dd>
+        <dt>Invited email</dt><dd><bdi>s***@e***.com</bdi></dd>
+        <dt>Expires</dt><dd>4 December 2026</dd>
+      </dl>
+
+      <!-- Signed out: sign in with the invited email -->
+      <div class="banner banner-info" data-state-only="default">
+        <i data-icon="mail"></i>
+        <div class="body"><span class="title">Use your invited email</span><span class="text-2">Sign in with the verified email address this invitation was created for.</span></div>
+      </div>
+      <a class="btn btn-primary btn-lg btn-block" href="sign-in.html" data-state-only="default">Sign in to accept</a>
+      <p class="small text-2 inv-help" data-state-only="default">New to Samran One? <a href="sign-up.html">Create an account</a></p>
+
+      <!-- Signed in with the invited email -->
+      <p class="small text-2" data-state-only="signed-in">Signed in as <bdi>selvi@example.com</bdi></p>
+      <button class="btn btn-primary btn-lg btn-block" type="button" data-state-only="signed-in">Accept invitation</button>
+
+      <!-- Signed in with another email -->
+      <div class="banner banner-warning" role="status" data-state-only="wrong-email">
+        <i data-icon="alert"></i>
+        <div class="body"><span class="title">You’re signed in with a different email</span><span class="text-2">Signed in as <bdi>meena@anbustores.example</bdi>. Switch to the email address this invitation was created for.</span></div>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" type="button" data-state-only="wrong-email">Switch account</button>
+    </div>
+
+    <!-- Problem states: one way out -->
+    <div class="inv-body" data-state-only="expired withdrawn used invalid">
+      <a class="btn btn-primary btn-block" href="home.html">Go to my businesses</a>
+    </div>
+    <div class="inv-body" data-state-only="accepted">
+      <a class="btn btn-primary btn-block" href="home.html">Open workspace</a>
+    </div>
+
+    <div class="inv-security small text-2" data-state-only="default signed-in wrong-email loading">
+      <i data-icon="shield"></i>
+      <p>Your invitation and team access are checked when you accept.</p>
+    </div>
+  </section>
+
+  <p class="small muted inv-help">If the invitation has expired or the team has no available seats, ask the business owner for help.</p>
+</main>
+</body>
+</html>

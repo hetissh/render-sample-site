@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priya Venkatesh · Samran One mockup</title>
+  <meta name="description" content="Samran One customer: edit contact and GST details, see recent bills, archive or restore.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+</head>
+<body data-shell="app" data-nav="customers" data-title="Customer" data-states="default,archived,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="customers.html">Customers</a>
+        <i data-icon="chevron-right"></i>
+        <span aria-current="page" data-state-only="default archived">Priya Venkatesh</span>
+        <span aria-current="page" data-state-only="loading">Loading</span>
+        <span aria-current="page" data-state-only="error">Not found</span>
+      </nav>
+      <div class="cluster">
+        <h1>
+          <span data-state-only="default archived">Priya Venkatesh</span>
+          <span data-state-only="loading"><span class="sr-only">Loading customer</span><span class="skeleton sk-title" style="width:240px"></span></span>
+          <span data-state-only="error">Customer not found</span>
+        </h1>
+        <span class="chip chip-success chip-dot" data-state-only="default">Active</span>
+        <span class="chip chip-dot" data-state-only="archived">Archived</span>
+      </div>
+      <p class="lede" data-state-only="default archived">Customer since 02/05/2026</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-danger-ghost" type="button" data-open-modal="archive" aria-haspopup="dialog" data-state-only="default"><i data-icon="archive"></i>Archive customer</button>
+      <button class="btn btn-secondary" type="button" data-open-modal="toast-restored" data-state-only="archived"><i data-icon="undo"></i>Restore customer</button>
+    </div>
+  </div>
+
+  <div class="banner banner-warning" role="status" data-state-only="archived" style="margin-block-end: var(--s-6)">
+    <i data-icon="archive"></i>
+    <div class="body"><span class="title">This customer is archived</span><span class="text-2">Restore them to choose them on new bills. Past bills keep their name.</span></div>
+  </div>
+
+  <!-- Not found -->
+  <div class="card" data-state-only="error">
+    <div class="notice">
+      <span class="icon-ring"><i data-icon="user"></i></span>
+      <p>This customer doesn't exist or was removed.</p>
+      <a class="btn btn-secondary" href="customers.html">View all customers</a>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side" data-state-only="default archived loading">
+
+    <!-- ═════ Edit ═════ -->
+    <section class="card" aria-labelledby="details-h" data-state-only="default archived">
+      <div class="card-header"><h2 id="details-h">Customer details</h2></div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label class="label" for="c-name">Name</label>
+            <input class="input" id="c-name" type="text" required maxlength="160" autocomplete="off" value="Priya Venkatesh">
+          </div>
+          <div class="field">
+            <label class="label" for="c-phone">Phone <span class="optional">(optional)</span></label>
+            <input class="input" id="c-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" value="90000 14210">
+          </div>
+          <div class="field">
+            <label class="label" for="c-email">Email <span class="optional">(optional)</span></label>
+            <input class="input" id="c-email" type="email" maxlength="254" autocomplete="off" value="priya.v@example.com">
+          </div>
+          <div class="field">
+            <label class="label" for="c-gstin">GSTIN <span class="optional">(optional)</span></label>
+            <input class="input mono" id="c-gstin" type="text" maxlength="15" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="c-gstin-hint">
+            <span class="hint" id="c-gstin-hint">15 characters, for business customers</span>
+          </div>
+          <div class="field">
+            <label class="label" for="c-state">State <span class="optional">(optional)</span></label>
+            <div class="select-wrap">
+              <!-- Mockup lists a few; the real list has every state and union territory -->
+              <select class="select" id="c-state">
+                <option>Not set</option>
+                <option>Andhra Pradesh (37)</option>
+                <option>Karnataka (29)</option>
+                <option>Kerala (32)</option>
+                <option>Puducherry (34)</option>
+                <option selected>Tamil Nadu (33)</option>
+                <option>Telangana (36)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label class="label" for="c-address">Address <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="c-address" rows="3" maxlength="500">No. 12, 2nd Street, West Mambalam, Chennai 600033</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-ghost" type="button">Reset changes</button>
+        <button class="btn btn-primary" type="button" data-open-modal="toast-saved">Save customer</button>
+      </div>
+    </section>
+
+    <!-- ═════ Recent bills ═════ -->
+    <!-- proposal: backlog #16 (cross-link from a customer to their bills; customer-detail.tsx has no bills section today) -->
+    <section class="card" aria-labelledby="bills-h" data-state-only="default archived">
+      <div class="card-header"><h2 id="bills-h">Recent bills</h2><span class="small muted">14 bills</span></div>
+      <ul class="list-plain list-rows">
+        <li>
+          <div><a class="mono" href="bill.html">INV/26-27/0041</a><div class="xsmall muted"><time datetime="2026-11-27T10:31">27/11/2026, 10:31</time></div></div>
+          <span class="cluster"><span class="num">₹2,486.00</span><span class="chip chip-success chip-dot">Paid</span></span>
+        </li>
+        <li>
+          <div><a class="mono" href="bill.html">INV/26-27/0033</a><div class="xsmall muted"><time datetime="2026-11-23T17:46">23/11/2026, 17:46</time></div></div>
+          <span class="cluster"><span class="num">₹1,742.00</span><span class="chip chip-success chip-dot">Paid</span></span>
+        </li>
+        <li>
+          <div><a class="mono" href="bill.html">INV/26-27/0026</a><div class="xsmall muted"><time datetime="2026-11-19T11:05">19/11/2026, 11:05</time></div></div>
+          <span class="cluster"><span class="num">₹965.50</span><span class="chip chip-success chip-dot">Paid</span></span>
+        </li>
+        <li>
+          <div><a class="mono" href="bill.html">INV/26-27/0018</a><div class="xsmall muted"><time datetime="2026-11-14T18:22">14/11/2026, 18:22</time></div></div>
+          <span class="cluster"><span class="num">₹2,130.00</span><span class="chip chip-success chip-dot">Paid</span></span>
+        </li>
+      </ul>
+      <div class="card-footer">
+        <a class="btn btn-ghost btn-sm" href="bills.html">View all 14 bills</a>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div class="card card-pad stack" data-state-only="loading" aria-busy="true">
+      <span class="sr-only">Loading customer</span>
+      <span class="skeleton sk-title"></span>
+      <div class="form-grid" aria-hidden="true">
+        <div class="stack-sm span-2"><span class="skeleton sk-line" style="width:20%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+        <div class="stack-sm"><span class="skeleton sk-line" style="width:30%"></span><span class="skeleton sk-value" style="width:100%"></span></div>
+      </div>
+    </div>
+    <div class="card card-pad stack-sm" data-state-only="loading" aria-hidden="true">
+      <span class="skeleton sk-line" style="width:40%"></span>
+      <span class="skeleton sk-line"></span>
+      <span class="skeleton sk-line" style="width:85%"></span>
+      <span class="skeleton sk-line" style="width:70%"></span>
+    </div>
+  </div>
+
+  <!-- ═════ Archive confirm ═════ -->
+  <div class="overlay" data-modal="archive" role="dialog" aria-modal="true" aria-labelledby="arch-h" aria-describedby="arch-d" hidden>
+    <div class="dialog">
+      <div class="dialog-header">
+        <h2 id="arch-h">Archive Priya Venkatesh?</h2>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+      </div>
+      <div class="dialog-body">
+        <p id="arch-d">Priya Venkatesh will no longer appear in customer search or on new bills. Their 14 past bills keep their name. You can restore them at any time.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-danger" type="button" data-open-modal="toast-archived"><i data-icon="archive"></i>Archive customer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ Toasts ═════ -->
+  <div class="toast-region" data-modal="toast-saved" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Customer saved</div></div></div>
+  </div>
+  <div class="toast-region" data-modal="toast-archived" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Customer archived</div><div>Priya Venkatesh is hidden from new bills.</div></div></div>
+  </div>
+  <div class="toast-region" data-modal="toast-restored" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Customer restored</div><div>You can pick Priya Venkatesh on new bills again.</div></div></div>
+  </div>
+
+</main>
+</body>
+</html>

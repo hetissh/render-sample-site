@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Samran One mockup</title>
+  <meta name="description" content="Samran One workspace home: today's sales, modules and company details.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+</head>
+<body data-shell="app" data-nav="home" data-title="Home" data-states="default,empty,loading,error,readonly">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Good morning, Meena</h1>
+      <p class="lede">T. Nagar (main) branch, Friday 27 November</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href="reports.html"><i data-icon="chart"></i>View reports</a>
+      <a class="btn btn-primary" href="pos.html" data-state-only="default empty loading error"><i data-icon="scan"></i>Open the counter</a>
+      <span class="btn btn-primary" aria-disabled="true" data-state-only="readonly"><i data-icon="scan"></i>Open the counter</span>
+    </div>
+  </div>
+
+  <!-- Subscription banners -->
+  <div class="banner banner-info" data-state-only="default loading error" style="margin-block-end: var(--s-6)">
+    <i data-icon="info"></i>
+    <div class="body"><span class="title">9 days left in your free trial</span><span class="text-2">Choose a plan before 6 December to keep billing without a break.</span></div>
+    <div class="actions"><a class="btn btn-secondary btn-sm" href="settings.html?section=billing">Choose a plan</a></div>
+  </div>
+  <div class="banner banner-warning" data-state-only="readonly" style="margin-block-end: var(--s-6)" role="status">
+    <i data-icon="lock"></i>
+    <div class="body"><span class="title">Your trial has ended</span><span class="text-2">You can still see every bill and report. Choose a plan to bill, edit records and move stock again.</span></div>
+    <div class="actions"><a class="btn btn-primary btn-sm" href="settings.html?section=billing">Choose a plan</a></div>
+  </div>
+  <div class="banner banner-success" data-state-only="empty" style="margin-block-end: var(--s-6)">
+    <i data-icon="circle-check"></i>
+    <div class="body"><span class="title">Your workspace is ready</span><span class="text-2">Add your products, then open the counter to make your first bill.</span></div>
+    <div class="actions"><a class="btn btn-secondary btn-sm" href="products.html">Add products</a></div>
+  </div>
+
+  <!-- Today -->
+  <section class="card" aria-labelledby="today-h">
+    <div class="card-header">
+      <div class="cluster" style="gap: var(--s-3)">
+        <h2 id="today-h">Today</h2>
+        <span class="live" data-state-only="default readonly">Live</span>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="reports.html">Full report</a>
+    </div>
+
+    <div class="stats" data-state-only="default readonly">
+      <div class="stat"><div class="stat-label">Net sales</div><div class="stat-value">₹48,265.00</div><div class="stat-meta">Up ₹4,120.00 on last Friday</div></div>
+      <div class="stat"><div class="stat-label">Bills</div><div class="stat-value">63</div><div class="stat-meta">Average bill ₹766.11</div></div>
+      <div class="stat"><div class="stat-label">GST collected</div><div class="stat-value">₹3,412.40</div><div class="stat-meta">CGST and SGST</div></div>
+      <div class="stat"><div class="stat-label">Returns</div><div class="stat-value">₹420.00</div><div class="stat-meta">2 returns</div></div>
+    </div>
+
+    <div class="stats" data-state-only="empty">
+      <div class="stat"><div class="stat-label">Net sales</div><div class="stat-value muted">₹0.00</div><div class="stat-meta">No bills yet</div></div>
+      <div class="stat"><div class="stat-label">Bills</div><div class="stat-value muted">0</div><div class="stat-meta">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">GST collected</div><div class="stat-value muted">₹0.00</div><div class="stat-meta">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Returns</div><div class="stat-value muted">₹0.00</div><div class="stat-meta">&nbsp;</div></div>
+    </div>
+
+    <div class="stats" data-state-only="loading" aria-busy="true" aria-label="Loading today's figures">
+      <div class="stat"><span class="skeleton sk-line" style="width:50%"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line" style="width:70%"></span></div>
+      <div class="stat"><span class="skeleton sk-line" style="width:40%"></span><span class="skeleton sk-value" style="width:30%"></span><span class="skeleton sk-line" style="width:60%"></span></div>
+      <div class="stat"><span class="skeleton sk-line" style="width:55%"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line" style="width:45%"></span></div>
+      <div class="stat"><span class="skeleton sk-line" style="width:40%"></span><span class="skeleton sk-value" style="width:45%"></span><span class="skeleton sk-line" style="width:35%"></span></div>
+    </div>
+
+    <div class="card-body" data-state-only="error">
+      <div class="banner banner-danger" role="alert">
+        <i data-icon="alert"></i>
+        <div class="body"><span class="title">Today's figures didn't load</span><span class="text-2">Your bills are saved. Only this summary is missing. Check your connection and try again.</span></div>
+        <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-main-side section" style="margin-block-start: var(--s-4)">
+    <section class="card" aria-labelledby="week-h">
+      <div class="card-header"><h2 id="week-h">Last 7 days</h2><span class="small muted">Net sales by day</span></div>
+      <div class="card-body" data-state-only="default readonly">
+        <div class="colbars" role="img" aria-label="Net sales by day, Saturday to Friday: 41,280; 52,940; 38,110; 36,705; 44,390; 51,020; 48,265 rupees">
+          <span class="dim" style="--v:68%"></span><span class="dim" style="--v:88%"></span><span class="dim" style="--v:63%"></span><span class="dim" style="--v:61%"></span><span class="dim" style="--v:74%"></span><span class="dim" style="--v:85%"></span><span style="--v:80%"></span>
+        </div>
+        <div class="colbars-x" aria-hidden="true"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Today</span></div>
+      </div>
+      <div class="empty" data-state-only="empty">
+        <div data-pictogram="chart"></div>
+        <p>Daily sales appear here once you complete bills at the counter.</p>
+      </div>
+      <div class="card-body" data-state-only="loading"><span class="skeleton sk-block"></span></div>
+      <div class="card-body" data-state-only="error"><p class="small muted">Not available until today's figures load.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="pay-h">
+      <div class="card-header"><h2 id="pay-h">Payments today</h2></div>
+      <div class="card-body" data-state-only="default readonly">
+        <div class="bars">
+          <div class="bar-row"><span>UPI</span><span class="bar-track"><span style="--v:58%;--c:var(--pay-upi)"></span></span><span class="num">₹27,994</span></div>
+          <div class="bar-row"><span>Cash</span><span class="bar-track"><span style="--v:34%;--c:var(--pay-cash)"></span></span><span class="num">₹16,410</span></div>
+          <div class="bar-row"><span>Card</span><span class="bar-track"><span style="--v:8%;--c:var(--pay-card)"></span></span><span class="num">₹3,861</span></div>
+        </div>
+      </div>
+      <div class="card-body" data-state-only="empty"><p class="small muted">No payments yet today.</p></div>
+      <div class="card-body stack-sm" data-state-only="loading"><span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line" style="width:60%"></span></div>
+      <div class="card-body" data-state-only="error"><p class="small muted">Not available until today's figures load.</p></div>
+    </section>
+  </div>
+
+  <section class="section" aria-labelledby="mods-h">
+    <div class="section-title"><h2 id="mods-h">Your modules</h2><a class="btn btn-ghost btn-sm" href="settings.html?section=modules">Manage modules</a></div>
+    <div class="grid grid-3">
+      <a class="card module-card" href="pos.html"><span class="icon-tile"><i data-icon="scan"></i></span><span><span class="title">Counter</span><span class="desc" style="display:block">Point of sale for walk-in and saved customers</span></span></a>
+      <a class="card module-card" href="bills.html"><span class="icon-tile"><i data-icon="receipt"></i></span><span><span class="title">Bills</span><span class="desc" style="display:block">GST bills, payments and returns</span></span></a>
+      <a class="card module-card" href="customers.html"><span class="icon-tile"><i data-icon="users"></i></span><span><span class="title">Customers</span><span class="desc" style="display:block">People and businesses you bill</span></span></a>
+      <a class="card module-card" href="products.html"><span class="icon-tile"><i data-icon="package"></i></span><span><span class="title">Products</span><span class="desc" style="display:block">Prices, GST rates, HSN and barcodes</span></span></a>
+      <a class="card module-card" href="stock.html"><span class="icon-tile"><i data-icon="warehouse"></i></span><span><span class="title">Stock tracking</span><span class="desc" style="display:block">Stock at each branch, moved by every bill</span></span></a>
+      <a class="card module-card" href="reports.html"><span class="icon-tile"><i data-icon="chart"></i></span><span><span class="title">Basic reports</span><span class="desc" style="display:block">Daily sales, tax and payment totals</span></span></a>
+    </div>
+  </section>
+
+  <div class="grid grid-2 section">
+    <section class="card" aria-labelledby="co-h">
+      <div class="card-header"><h2 id="co-h">Company details</h2><a class="btn btn-ghost btn-sm" href="settings.html?section=business"><i data-icon="pencil"></i>Edit</a></div>
+      <div class="card-body">
+        <dl class="dl">
+          <dt>Legal name</dt><dd>Anbu Stores</dd>
+          <dt>GSTIN</dt><dd class="mono">33AAAAA0000A1Z5</dd>
+          <dt>Address</dt><dd>Usman Road, T. Nagar, Chennai</dd>
+          <dt>Branches</dt><dd>2 (T. Nagar, Adyar)</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="conn-h">
+      <div class="card-header"><h2 id="conn-h">How your modules connect</h2></div>
+      <ul class="list-plain list-rows">
+        <li><span>Counter</span><span class="muted small">uses Customers, Products, Bills and Stock</span></li>
+        <li><span>Bills</span><span class="muted small">update Basic reports as they're completed</span></li>
+        <li><span>Stock tracking</span><span class="muted small">moves with every sale and return</span></li>
+      </ul>
+    </section>
+  </div>
+
+</main>
+</body>
+</html>

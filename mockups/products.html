@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products · Samran One mockup</title>
+  <meta name="description" content="Samran One products: products and services with price, GST rate, HSN/SAC code, barcode and stock tracking.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+</head>
+<body data-shell="app" data-nav="products" data-title="Products" data-states="default,empty,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Products</h1>
+      <p class="lede">Products and services you sell, with their price and GST rate.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-primary" type="button" data-open-modal="new" aria-haspopup="dialog"><i data-icon="plus"></i>New product</button>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar" data-state-only="default loading error">
+    <div class="search">
+      <i data-icon="search"></i>
+      <label class="sr-only" for="product-search">Search products</label>
+      <input class="input" id="product-search" type="search" placeholder="Search by name" autocomplete="off">
+    </div>
+    <div class="spacer"></div>
+    <div class="cluster">
+      <button class="switch" id="show-archived" type="button" role="switch" aria-checked="false"></button>
+      <label class="small text-2" for="show-archived">Show archived</label>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <!-- proposal: a Barcode column (product-list.tsx shows Unit as its own column and has no barcode column) -->
+  <div class="table-wrap" data-state-only="default loading">
+    <table class="table table--stack">
+      <caption class="sr-only">Products</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">HSN/SAC</th>
+          <th scope="col" class="num">GST</th>
+          <th scope="col" class="num">Price</th>
+          <th scope="col">Barcode</th>
+          <th scope="col">Stock tracking</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody data-state-only="default">
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Bath soap 100 g</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">3401</span></td>
+          <td data-label="GST" class="num">18%</td>
+          <td data-label="Price" class="num"><span>₹42.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500073</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Biscuits 200 g</a><span class="sub">Per pack</span></td>
+          <td data-label="HSN/SAC"><span class="mono">1905</span></td>
+          <td data-label="GST" class="num">18%</td>
+          <td data-label="Price" class="num"><span>₹35.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500097</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Coconut oil 500 ml</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">1513</span></td>
+          <td data-label="GST" class="num">5%</td>
+          <td data-label="Price" class="num"><span>₹145.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500103</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Home delivery</a><span class="sub">Service, per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">9965</span></td>
+          <td data-label="GST" class="num">18%</td>
+          <td data-label="Price" class="num"><span>₹30.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm">—</td>
+          <td data-label="Stock tracking">Not tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Milk 500 ml</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">0401</span></td>
+          <td data-label="GST" class="num">0%</td>
+          <td data-label="Price" class="num"><span>₹27.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500042</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Onions (loose)</a><span class="sub">Per kg</span></td>
+          <td data-label="HSN/SAC"><span class="mono">0703</span></td>
+          <td data-label="GST" class="num">0%</td>
+          <td data-label="Price" class="num"><span>₹40.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm">—</td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Sona masoori rice 5 kg</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">1006</span></td>
+          <td data-label="GST" class="num">5%</td>
+          <td data-label="Price" class="num"><span>₹385.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500011</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Sugar 1 kg</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">1701</span></td>
+          <td data-label="GST" class="num">5%</td>
+          <td data-label="Price" class="num"><span>₹48.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500059</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Sunflower oil 1 L</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">1512</span></td>
+          <td data-label="GST" class="num">5%</td>
+          <td data-label="Price" class="num"><span>₹155.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500035</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Tea powder 250 g</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">0902</span></td>
+          <td data-label="GST" class="num">5%</td>
+          <td data-label="Price" class="num"><span>₹140.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500066</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Toor dal 1 kg</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">0713</span></td>
+          <td data-label="GST" class="num">5%</td>
+          <td data-label="Price" class="num"><span>₹168.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500028</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Toothpaste 150 g</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">3306</span></td>
+          <td data-label="GST" class="num">18%</td>
+          <td data-label="Price" class="num"><span>₹110.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500080</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="product.html">Wheat flour 5 kg</a><span class="sub">Per piece</span></td>
+          <td data-label="HSN/SAC"><span class="mono">1101</span></td>
+          <td data-label="GST" class="num">5%</td>
+          <td data-label="Price" class="num"><span>₹265.00<span class="sub">incl. GST</span></span></td>
+          <td data-label="Barcode" class="cell-hide-sm"><span class="mono">8901234500110</span></td>
+          <td data-label="Stock tracking">Tracked</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+      </tbody>
+
+      <tbody data-state-only="loading" aria-busy="true">
+        <tr>
+          <td class="cell-primary"><span class="sr-only">Loading products</span><span class="skeleton sk-line" style="width:160px"></span></td>
+          <td><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:32px;margin-inline-start:auto"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:64px;margin-inline-start:auto"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:60px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:120px"></span></td>
+          <td><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:32px;margin-inline-start:auto"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:56px;margin-inline-start:auto"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:60px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:180px"></span></td>
+          <td><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:32px;margin-inline-start:auto"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:72px;margin-inline-start:auto"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:60px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:140px"></span></td>
+          <td><span class="skeleton sk-line" style="width:40px"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:32px;margin-inline-start:auto"></span></td>
+          <td class="num"><span class="skeleton sk-line" style="width:56px;margin-inline-start:auto"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:60px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="table-footer" data-state-only="default">
+      <span>Rows 1–13</span>
+      <nav class="pagination" aria-label="List pagination">
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Previous page" disabled><i data-icon="chevron-left"></i></button>
+        <span>Page 1 of 1</span>
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Next page" disabled><i data-icon="chevron-right"></i></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Empty -->
+  <div class="card" data-state-only="empty">
+    <div class="empty">
+      <div data-pictogram="box"></div>
+      <h2>No products yet</h2>
+      <p>Add your first product or service to start billing.</p>
+      <div class="cluster"><button class="btn btn-secondary" type="button" data-open-modal="new" aria-haspopup="dialog"><i data-icon="plus"></i>Add product</button></div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="banner banner-danger" role="alert" data-state-only="error">
+    <i data-icon="alert"></i>
+    <div class="body"><span class="title">Products didn't load</span><span class="text-2">Your products are saved. Only this list is missing. Check your connection and try again.</span></div>
+    <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+  </div>
+
+  <!-- ═════ New product sheet ═════ -->
+  <div data-modal="new" hidden>
+    <div class="overlay" data-close-modal></div>
+    <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="new-h" aria-describedby="new-d">
+      <div class="sheet-header">
+        <h2 id="new-h">New product</h2>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+      </div>
+      <div class="sheet-body">
+        <p class="small muted" id="new-d">Add a product or service with its price and GST rate. You can change it later.</p>
+
+        <section class="stack" aria-labelledby="np-basics-h">
+          <h3 class="card-title" id="np-basics-h">Basics</h3>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label class="label" for="np-name">Name</label>
+              <input class="input" id="np-name" type="text" required maxlength="160" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="label" for="np-kind">Type</label>
+              <div class="select-wrap">
+                <select class="select" id="np-kind">
+                  <option selected>Product</option>
+                  <option>Service</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="np-unit">Unit</label>
+              <div class="select-wrap">
+                <select class="select" id="np-unit">
+                  <option selected>Piece</option>
+                  <option>Kilogram (kg)</option>
+                  <option>Gram (g)</option>
+                  <option>Litre</option>
+                  <option>Millilitre (ml)</option>
+                  <option>Box</option>
+                  <option>Pack</option>
+                  <option>Hour</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="stack" aria-labelledby="np-price-h">
+          <h3 class="card-title" id="np-price-h">Price and tax</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label class="label" for="np-price">Price<span class="sr-only"> in rupees</span></label>
+              <div class="affix">
+                <span class="addon" aria-hidden="true">₹</span>
+                <input class="input" id="np-price" type="text" inputmode="decimal" placeholder="0.00" required autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="np-tax">GST rate</label>
+              <div class="select-wrap">
+                <select class="select" id="np-tax">
+                  <option>0%</option>
+                  <option>5%</option>
+                  <option>12%</option>
+                  <option selected>18%</option>
+                  <option>28%</option>
+                </select>
+              </div>
+            </div>
+            <div class="switch-row span-2">
+              <div>
+                <label class="label" for="np-incl">Price includes GST</label>
+                <p class="hint" id="np-incl-hint">Turn off when GST is added on top of the price.</p>
+              </div>
+              <button class="switch" id="np-incl" type="button" role="switch" aria-checked="true" aria-describedby="np-incl-hint"></button>
+            </div>
+            <p class="hint span-2" role="status">Enter a price to see the tax split.</p>
+            <div class="field">
+              <label class="label" for="np-hsn">HSN or SAC code <span class="optional">(optional)</span></label>
+              <input class="input mono" id="np-hsn" type="text" inputmode="numeric" maxlength="8" pattern="\d{4,8}" autocomplete="off" aria-describedby="np-hsn-hint">
+              <span class="hint" id="np-hsn-hint">4 to 8 digits</span>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="stack" aria-labelledby="np-details-h">
+          <h3 class="card-title" id="np-details-h">Details</h3>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label class="label" for="np-barcode">Barcode <span class="optional">(optional)</span></label>
+              <input class="input mono" id="np-barcode" type="text" maxlength="64" autocomplete="off" aria-describedby="np-barcode-hint">
+              <span class="hint" id="np-barcode-hint">Scan it into this field or type the number under the bars.</span>
+            </div>
+            <div class="field">
+              <label class="label" for="np-brand">Brand <span class="optional">(optional)</span></label>
+              <input class="input" id="np-brand" type="text" maxlength="80" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="label" for="np-category">Category <span class="optional">(optional)</span></label>
+              <input class="input" id="np-category" type="text" maxlength="80" autocomplete="off">
+            </div>
+            <div class="switch-row span-2">
+              <div>
+                <label class="label" for="np-track">Track stock</label>
+                <p class="hint" id="np-track-hint">Count this product in stock levels. Sales reduce the stock.</p>
+              </div>
+              <button class="switch" id="np-track" type="button" role="switch" aria-checked="true" aria-describedby="np-track-hint"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="sheet-footer">
+        <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" type="button" data-open-modal="toast-added">Add product</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ═════ Toast ═════ -->
+  <div class="toast-region" data-modal="toast-added" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Product added</div><div>It's ready to sell at the counter.</div></div></div>
+  </div>
+
+</main>
+</body>
+</html>

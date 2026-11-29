@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers · Samran One mockup</title>
+  <meta name="description" content="Samran One customers: the people and businesses you bill, with search, archived customers and a new-customer form.">
+  <link rel="icon" href="../../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <script src="assets/halftone.js"></script>
+</head>
+<body data-shell="app" data-nav="customers" data-title="Customers" data-states="default,archived,empty,loading,error">
+<main id="main" class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Customers</h1>
+      <p class="lede">The people and businesses you bill.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-primary" type="button" data-open-modal="new" aria-haspopup="dialog"><i data-icon="user-plus"></i>New customer</button>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar" data-state-only="default archived loading error">
+    <div class="search">
+      <i data-icon="search"></i>
+      <label class="sr-only" for="customer-search">Search customers</label>
+      <input class="input" id="customer-search" type="search" placeholder="Name or phone number" autocomplete="off">
+    </div>
+    <div class="spacer"></div>
+    <div class="cluster" data-state-only="default loading error">
+      <button class="switch" id="show-archived" type="button" role="switch" aria-checked="false"></button>
+      <label class="small text-2" for="show-archived">Show archived</label>
+    </div>
+    <div class="cluster" data-state-only="archived">
+      <button class="switch" id="show-archived-on" type="button" role="switch" aria-checked="true"></button>
+      <label class="small text-2" for="show-archived-on">Show archived</label>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <!-- proposal: phone numbers are masked in the list (customer-list.tsx shows them in full); the full number stays on the customer page -->
+  <div class="table-wrap" data-state-only="default archived loading">
+    <table class="table table--stack">
+      <caption class="sr-only">Customers</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Phone</th>
+          <th scope="col">Email</th>
+          <th scope="col">GSTIN</th>
+          <th scope="col">State</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody data-state-only="default archived">
+        <tr>
+          <td class="cell-primary"><span class="cluster"><a class="row-link" href="customer.html">Walk-in customer</a><span class="chip chip-outline">Walk-in</span></span></td>
+          <td data-label="Phone">—</td>
+          <td data-label="Email" class="cell-hide-sm">—</td>
+          <td data-label="GSTIN">—</td>
+          <td data-label="State" class="cell-hide-sm">—</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="customer.html">Arun Kumar</a></td>
+          <td data-label="Phone"><span aria-hidden="true">•••• 1167</span><span class="sr-only">Phone ending 1167</span></td>
+          <td data-label="Email" class="cell-hide-sm">—</td>
+          <td data-label="GSTIN">—</td>
+          <td data-label="State" class="cell-hide-sm">—</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr data-state-only="archived">
+          <td class="cell-primary"><a class="row-link" href="customer.html?state=archived">Divya Raman</a></td>
+          <td data-label="Phone"><span aria-hidden="true">•••• 6623</span><span class="sr-only">Phone ending 6623</span></td>
+          <td data-label="Email" class="cell-hide-sm">—</td>
+          <td data-label="GSTIN">—</td>
+          <td data-label="State" class="cell-hide-sm">Tamil Nadu</td>
+          <td data-label="Status"><span class="chip chip-dot">Archived</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="customer.html">Fathima Begum</a></td>
+          <td data-label="Phone"><span aria-hidden="true">•••• 9902</span><span class="sr-only">Phone ending 9902</span></td>
+          <td data-label="Email" class="cell-hide-sm">—</td>
+          <td data-label="GSTIN">—</td>
+          <td data-label="State" class="cell-hide-sm">Tamil Nadu</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="customer.html">Karthik Subramanian</a></td>
+          <td data-label="Phone"><span aria-hidden="true">•••• 7781</span><span class="sr-only">Phone ending 7781</span></td>
+          <td data-label="Email" class="cell-hide-sm">karthik.s@example.com</td>
+          <td data-label="GSTIN">—</td>
+          <td data-label="State" class="cell-hide-sm">Tamil Nadu</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="customer.html">Lakshmi Narayanan</a></td>
+          <td data-label="Phone"><span aria-hidden="true">•••• 3054</span><span class="sr-only">Phone ending 3054</span></td>
+          <td data-label="Email" class="cell-hide-sm">—</td>
+          <td data-label="GSTIN">—</td>
+          <td data-label="State" class="cell-hide-sm">Tamil Nadu</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="customer.html">Priya Venkatesh</a></td>
+          <td data-label="Phone"><span aria-hidden="true">•••• 4210</span><span class="sr-only">Phone ending 4210</span></td>
+          <td data-label="Email" class="cell-hide-sm">priya.v@example.com</td>
+          <td data-label="GSTIN">—</td>
+          <td data-label="State" class="cell-hide-sm">Tamil Nadu</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><a class="row-link" href="customer.html">Sri Murugan Caterers</a></td>
+          <td data-label="Phone"><span aria-hidden="true">•••• 2208</span><span class="sr-only">Phone ending 2208</span></td>
+          <td data-label="Email" class="cell-hide-sm">orders@srimurugan.example</td>
+          <td data-label="GSTIN"><span class="mono">33BBBBB1111B1Z2</span></td>
+          <td data-label="State" class="cell-hide-sm">Tamil Nadu</td>
+          <td data-label="Status"><span class="chip chip-success chip-dot">Active</span></td>
+        </tr>
+      </tbody>
+
+      <tbody data-state-only="loading" aria-busy="true">
+        <tr>
+          <td class="cell-primary"><span class="sr-only">Loading customers</span><span class="skeleton sk-line" style="width:150px"></span></td>
+          <td><span class="skeleton sk-line" style="width:64px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:140px"></span></td>
+          <td><span class="skeleton sk-line" style="width:24px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:80px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:110px"></span></td>
+          <td><span class="skeleton sk-line" style="width:64px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:24px"></span></td>
+          <td><span class="skeleton sk-line" style="width:24px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:80px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:170px"></span></td>
+          <td><span class="skeleton sk-line" style="width:64px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:160px"></span></td>
+          <td><span class="skeleton sk-line" style="width:120px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:80px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+        <tr>
+          <td class="cell-primary"><span class="skeleton sk-line" style="width:130px"></span></td>
+          <td><span class="skeleton sk-line" style="width:64px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:24px"></span></td>
+          <td><span class="skeleton sk-line" style="width:24px"></span></td>
+          <td class="cell-hide-sm"><span class="skeleton sk-line" style="width:80px"></span></td>
+          <td><span class="skeleton sk-line" style="width:56px"></span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="table-footer" data-state-only="default">
+      <span>Rows 1–7</span>
+      <nav class="pagination" aria-label="List pagination">
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Previous page" disabled><i data-icon="chevron-left"></i></button>
+        <span>Page 1 of 1</span>
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Next page" disabled><i data-icon="chevron-right"></i></button>
+      </nav>
+    </div>
+    <div class="table-footer" data-state-only="archived">
+      <span>Rows 1–8</span>
+      <nav class="pagination" aria-label="List pagination">
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Previous page" disabled><i data-icon="chevron-left"></i></button>
+        <span>Page 1 of 1</span>
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Next page" disabled><i data-icon="chevron-right"></i></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Empty -->
+  <div class="card" data-state-only="empty">
+    <div class="empty">
+      <div data-pictogram="users"></div>
+      <h2>No customers yet</h2>
+      <p>Add the people and businesses you bill.</p>
+      <div class="cluster"><button class="btn btn-secondary" type="button" data-open-modal="new" aria-haspopup="dialog"><i data-icon="user-plus"></i>Add customer</button></div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="banner banner-danger" role="alert" data-state-only="error">
+    <i data-icon="alert"></i>
+    <div class="body"><span class="title">Customers didn't load</span><span class="text-2">Your customers are saved. Only this list is missing. Check your connection and try again.</span></div>
+    <div class="actions"><button class="btn btn-secondary btn-sm" type="button"><i data-icon="refresh"></i>Try again</button></div>
+  </div>
+
+  <!-- ═════ New customer sheet ═════ -->
+  <div data-modal="new" hidden>
+    <div class="overlay" data-close-modal></div>
+    <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="new-h" aria-describedby="new-d">
+      <div class="sheet-header">
+        <h2 id="new-h">New customer</h2>
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" data-close-modal><i data-icon="x"></i></button>
+      </div>
+      <div class="sheet-body">
+        <p class="small muted" id="new-d">Only the name is required. Add a GSTIN to show it on their tax invoices.</p>
+        <div class="form-grid">
+          <div class="field span-2">
+            <label class="label" for="nc-name">Name</label>
+            <input class="input" id="nc-name" type="text" required maxlength="160" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="label" for="nc-phone">Phone <span class="optional">(optional)</span></label>
+            <input class="input" id="nc-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="label" for="nc-email">Email <span class="optional">(optional)</span></label>
+            <input class="input" id="nc-email" type="email" maxlength="254" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="label" for="nc-gstin">GSTIN <span class="optional">(optional)</span></label>
+            <input class="input mono" id="nc-gstin" type="text" maxlength="15" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="nc-gstin-hint">
+            <span class="hint" id="nc-gstin-hint">15 characters, for business customers</span>
+          </div>
+          <div class="field">
+            <label class="label" for="nc-state">State <span class="optional">(optional)</span></label>
+            <div class="select-wrap">
+              <!-- Mockup lists a few; the real list has every state and union territory -->
+              <select class="select" id="nc-state">
+                <option selected>Not set</option>
+                <option>Andhra Pradesh (37)</option>
+                <option>Karnataka (29)</option>
+                <option>Kerala (32)</option>
+                <option>Puducherry (34)</option>
+                <option>Tamil Nadu (33)</option>
+                <option>Telangana (36)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label class="label" for="nc-address">Address <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="nc-address" rows="3" maxlength="500"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" type="button" data-open-modal="toast-added">Add customer</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ═════ Toast ═════ -->
+  <div class="toast-region" data-modal="toast-added" role="status" aria-live="polite" hidden>
+    <div class="toast"><span class="ok"><i data-icon="check"></i></span><div><div class="title">Customer added</div><div>You can now pick them at the counter.</div></div></div>
+  </div>
+
+</main>
+</body>
+</html>

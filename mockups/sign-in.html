@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Samran One mockup</title>
+  <meta name="description" content="Samran One sign-in: email sign-in card beside the brand panel.">
+  <link rel="icon" href="../../public/samran-one-mark.svg">
+  <link rel="stylesheet" href="assets/design-vars.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <script src="assets/shell.js"></script>
+  <style>
+    /* Auth split layout (page-level; shared with sign-up.html) */
+    .auth { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100dvh; }
+    .auth-brand {
+      --ht-x: 22%; --ht-y: 78%;
+      display: flex; flex-direction: column; gap: var(--s-10);
+      padding: var(--s-8) var(--s-10);
+      background: var(--primary-soft);
+      border-inline-end: 1px solid var(--border);
+    }
+    .auth-brand .brand { padding: 0; font-size: var(--fs-h3); align-self: flex-start; }
+    .auth-brand .brand img { width: 32px; height: 32px; }
+    .auth-pitch { display: grid; gap: var(--s-8); max-width: 26rem; margin-block: auto; }
+    .auth-value { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-semibold); color: var(--text); }
+    .auth-points { display: grid; gap: var(--s-4); }
+    .auth-points li { display: flex; align-items: flex-start; gap: var(--s-3); color: var(--text-2); }
+    .auth-points svg { width: 20px; height: 20px; margin-block-start: 2px; color: var(--primary); }
+    .auth-main { display: flex; flex-direction: column; gap: var(--s-6); padding: var(--s-6); }
+    .auth-top { display: flex; justify-content: flex-end; align-items: center; gap: var(--s-2); }
+    .auth-top .select-wrap { width: 11rem; }
+    .auth-center { flex: 1; display: grid; place-items: center; }
+    .auth-card { width: min(420px, 100%); display: grid; gap: var(--s-5); padding: var(--s-8); }
+    .auth-card h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+    .auth-foot { text-align: center; }
+    @media (max-width: 1023px) {
+      .auth { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+      .auth-brand { padding: var(--s-6); }
+      .auth-value { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+    }
+    @media (max-width: 767px) {
+      .auth { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+      .auth-brand { flex-direction: row; align-items: center; padding: var(--s-3) var(--s-4); border-inline-end: 0; border-block-end: 1px solid var(--border); }
+      .auth-brand .brand { font-size: 1.125rem; }
+      .auth-brand .brand img { width: 26px; height: 26px; }
+      .auth-pitch { display: none; }
+      .auth-main { padding: var(--s-4); gap: var(--s-4); }
+      .auth-center { place-items: start center; }
+      .auth-card { padding: var(--s-6) var(--s-5); }
+    }
+  </style>
+</head>
+<body data-states="default,error">
+<div class="auth">
+
+  <!-- Brand panel: the only place accent 4 (.halftone) appears outside empty-state pictograms. Collapses to a slim header on phones. -->
+  <header class="auth-brand halftone">
+    <a class="brand" href="landing.html"><img src="../../public/samran-one-mark.svg" alt="" width="32" height="32"><span>samran one</span></a>
+    <div class="auth-pitch">
+      <p class="auth-value">GST billing and stock for Indian shops.</p>
+      <ul class="list-plain auth-points">
+        <li><i data-icon="receipt"></i><span>GST bills numbered by branch and financial year</span></li>
+        <li><i data-icon="warehouse"></i><span>Stock that moves with every sale</span></li>
+        <li><i data-icon="languages"></i><span>English and Tamil</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <div class="auth-top">
+      <label class="label" for="si-lang">Language</label>
+      <div class="select-wrap">
+        <i data-icon="globe" class="lead-icon"></i>
+        <select class="select" id="si-lang">
+          <option lang="en" selected>English</option>
+          <option lang="ta">தமிழ் (Tamil)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="auth-center">
+      <!--
+        Clerk <SignIn> card, restyled through Clerk's appearance API (src/components/providers.tsx).
+        Sign-in methods (email code, password, Google, passkey and so on) come from the Clerk dashboard
+        settings, not from app code. This mockup shows email only. Copy is from src/i18n/clerk-source.json.
+      -->
+      <section class="card auth-card" aria-labelledby="si-title">
+        <div class="stack-sm">
+          <h1 id="si-title">Sign in to Samran One</h1>
+          <p class="small muted">Continue to your Samran One workspace</p>
+        </div>
+
+        <form class="stack" novalidate aria-labelledby="si-title">
+          <div class="field" data-state-only="default">
+            <label class="label" for="si-email">Email address <span class="optional">(required)</span></label>
+            <input class="input" id="si-email" name="identifier" type="email" autocomplete="email" inputmode="email" placeholder="Enter your email address" required>
+          </div>
+          <div class="field" data-state-only="error">
+            <label class="label" for="si-email-e">Email address <span class="optional">(required)</span></label>
+            <input class="input" id="si-email-e" name="identifier" type="email" autocomplete="email" inputmode="email" value="meena@anbustores" required aria-invalid="true" aria-describedby="si-email-e-msg">
+            <p class="error-text" id="si-email-e-msg"><i data-icon="alert"></i>Enter an email address in the format name@example.com</p>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="button">Continue</button>
+        </form>
+
+        <hr class="divider">
+        <p class="small text-2 auth-foot">Don’t have an account? <a href="sign-up.html">Sign up</a></p>
+      </section>
+    </div>
+
+    <p class="xsmall muted auth-foot"><a href="privacy.html">Privacy and your choices</a></p>
+  </main>
+</div>
+</body>
+</html>
